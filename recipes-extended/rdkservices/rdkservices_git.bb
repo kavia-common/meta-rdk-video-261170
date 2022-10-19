@@ -37,6 +37,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
 # Feb 23 2024
 SRCREV = "db22cddfb2ba771916f44181d16f6821b47bcc2e"
 
+SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
+
 TOOLCHAIN = "gcc"
 DISTRO_FEATURES_CHECK = "wpe_r4_4 wpe_r4"
 EXTRA_OECMAKE += "${@bb.utils.contains_any('DISTRO_FEATURES', '${DISTRO_FEATURES_CHECK}', ' -DUSE_THUNDER_R4=ON', '', d)}"

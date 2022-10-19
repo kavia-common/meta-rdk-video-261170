@@ -7,6 +7,7 @@ PV = "${RDK_RELEASE}"
 SRCREV_aamp = "${AUTOREV}"
 SRCREV_FORMAT = "aamp"
 
+inherit pkgconfig
 DEPENDS += "curl libdash libxml2 cjson iarmmgrs aampabr aampmetrics wpeframework"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'gstreamer1.0  gstreamer1.0-plugins-base', 'gstreamer gst-plugins-base', d)}"
 RDEPENDS_${PN} += "gst-plugins-rdk-aamp devicesettings"
@@ -17,6 +18,7 @@ AAMP_RELEASE_TAG_NAME ?= "6.2.1.0"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk' , '-DSKY_UK_PTS_RESTAMP_ENABLED=1', '', d)}"
 
 SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/aamp;protocol=${CMF_GIT_PROTOCOL};branch=${AAMP_RELEASE_TAG_NAME};nobranch=1;name=aamp"
+SRC_URI_append_kirkstone = " file://std_string_not_declared_kirkstone.patch"
 
 S = "${WORKDIR}/git/"
 

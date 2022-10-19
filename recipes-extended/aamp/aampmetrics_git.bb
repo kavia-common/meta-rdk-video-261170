@@ -13,7 +13,7 @@ DEPENDS = "cjson"
 
 S = "${WORKDIR}/git/"
 
-inherit cmake coverity
+inherit cmake coverity pkgconfig
 
 FILES_SOLIBSDEV = ""
 SOLIBS = ".so"

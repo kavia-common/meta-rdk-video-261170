@@ -6,9 +6,9 @@ require rmfgeneric.inc
 LICENSE = "Apache-2.0 & BSD-3-Clause & MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=1a7c83d1696f84e35c7f8efcc4ca9d72"
 
-SRCREV_rmfgeneric = "${AUTOREV}"
-
-SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/mediaframework;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=rmfgeneric"
+SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/mediaframework;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH}"
+SRCREV = "${AUTOREV}"
+#SRCREV_FORMAT = "rmfgeneric"
 
 export RDK_FSROOT_PATH = "${STAGING_DIR_TARGET}"
 export FSROOT = '='
@@ -21,7 +21,7 @@ ENABLE_GST1 = "--enable-gstreamer1=${@bb.utils.contains('DISTRO_FEATURES', 'gstr
 EXTRA_OECONF += "${ENABLE_GST1}"
 EXTRA_OECONF += "${@bb.utils.contains('DISTRO_FEATURES', 'nopod', '--enable-stubcode=yes', '--enable-stubcode=no', d)}"
 
-EXTRA_OECONF_append_client = " --enable-mediaplayersink --enable-hnsink --enable-dumpfilesink --disable-xfs"
+EXTRA_OECONF_append_client = " --enable-mediaplayersink --enable-hnsink --enable-dumpfilesink"
 EXTRA_OECONF += "--enable-yocto"
 
 EXTRA_OECONF += "${@bb.utils.contains('DISTRO_FEATURES', 'external-cas', " --enable-external-cas", "", d)}"

@@ -1,0 +1,19 @@
+diff --git a/jsonrpc/DeviceInfo.json b/jsonrpc/DeviceInfo.json
+index 5677299..946eeb5 100644
+--- a/jsonrpc/DeviceInfo.json
++++ b/jsonrpc/DeviceInfo.json
+@@ -184,6 +184,7 @@
+     "yocto": {
+       "type": "string",
+       "enum": [
++       "kirkstone",
+         "dunfell",
+         "morty",
+         "daisy"
+@@ -867,4 +868,4 @@
+       ]
+     }
+   }
+-}
+\ No newline at end of file
++}

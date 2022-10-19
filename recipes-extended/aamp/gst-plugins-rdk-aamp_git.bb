@@ -6,6 +6,7 @@ PV = "${RDK_RELEASE}"
 SRCREV_gstplug-rdk-aamp = "${AUTOREV}"
 SRCREV_FORMAT = "gstplug-rdk-aamp"
 
+inherit pkgconfig
 DEPENDS += "curl aamp"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'gstreamer1.0  gstreamer1.0-plugins-base', 'gstreamer gst-plugins-base', d)}"
 DEPENDS +=  "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-ext', '', d)}"

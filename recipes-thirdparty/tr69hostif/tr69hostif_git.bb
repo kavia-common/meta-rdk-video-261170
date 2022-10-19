@@ -5,10 +5,11 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=99e7c83e5e6f31c2cbb811e186972945"
 
 PV = "${RDK_RELEASE}"
+PV_kirkstone = "${RDK_RELEASE}+git${SRCPV}"
 
-SRCREV_tr69hostif = "${AUTOREV}"
-SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/tr69hostif;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=tr69hostif"
-SRCREV_FORMAT = "tr69hostif"
+SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/tr69hostif;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=default"
+SRCREV_default = "${AUTOREV}"
+SRCREV_FORMAT = "default"
 
 S = "${WORKDIR}/git"
 
@@ -143,7 +144,7 @@ addtask do_validate_data_model after do_install before do_package do_packagedata
 do_validate_data_model() {
         # if /etc/data-model.xml exists, verify it is well-formed and valid as per CWMP XSD
         if [ -e "${D}${sysconfdir}/data-model.xml" ]; then
-                if ${@bb.utils.contains('DISTRO_FEATURES', 'dunfell', 'true', 'false', d)}; then
+                if ${@bb.utils.contains_any('DISTRO_FEATURES', 'dunfell kirkstone', 'true', 'false', d)}; then
                         ${STAGING_BINDIR_NATIVE}/python3-native/python3 ${S}/scripts/validateDataModel.py ${D}${sysconfdir}/data-model.xml ${S}/conf/cwmp-datamodel-1-2.xsd
                 else
                         ${STAGING_BINDIR_NATIVE}/python-native/python ${S}/scripts/validateDataModel.py ${D}${sysconfdir}/data-model.xml ${S}/conf/cwmp-datamodel-1-2.xsd

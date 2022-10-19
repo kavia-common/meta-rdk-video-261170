@@ -1,7 +1,6 @@
 
 RDEPENDS_packagegroup-rdk-media-common += "\
     ${MFR} \
-    ${@bb.utils.contains("DISTRO_FEATURES", "logbacktrace", "crashlog", "" , d)} \
     "
 
 MFR_qemuall = ""

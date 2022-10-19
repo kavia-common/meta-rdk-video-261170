@@ -4,6 +4,9 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=f1dffbfd5c2eb52e0302eb6296cc3711"
 PR = "r0"
 
 require include/thunder.inc
+
+PV = "2.1+git${SRCPV}"
+
 DEPENDS = "wpeframework wpeframework-tools-native"
 
 SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch=R2;name=wpeframework-interfaces \
@@ -19,6 +22,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r2/DeviceInfo_SKU_R2.1.16.patch \
            "
 
+SRC_URI_append_kirkstone = " file://r2/kirkstone_version_r2.patch"
 # Sep 11, 2023
 SRCREV_wpeframework-interfaces = "${THUNDER_RELEASE_TAG_NAME}"
 

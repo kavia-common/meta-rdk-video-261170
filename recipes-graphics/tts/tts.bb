@@ -9,7 +9,7 @@ DEPENDS += "gstreamer1.0-plugins-base pxcore-libnode rdk-logger wpeframework wpe
 
 require recipes-graphics/pxcore-libnode/pxcore-libnode-env.inc
 
-inherit cmake
+inherit cmake pkgconfig
 
 SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/ttsengine;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH}"
 SRCREV = "${AUTOREV}"

@@ -17,6 +17,10 @@ SRC_URI = "git://github.com/rdkcentral/RDKShell;branch=master \
           "
 SRCREV = "bc6b9fd7c9bb08d7a73f3cabf35e120f630a8a09"
 
+# Adding this as patch for development phase. This can be upstreamed once kirkstone builds are verified
+FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
+SRC_URI_append_kirkstone = " file://shared_ptr_fix_kirkstone.patch"
+
 do_install() {
    install -d ${D}/home/root
    cp -a ${B}/rdkshell ${D}/home/root

@@ -3,6 +3,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=85bcfede74b96d9a58c6ea5d4b607e58"
 
 require include/thunder.inc
 
+PV = "4.2+git${SRCPV}"
 
 SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=git;branch=R4"
 SRC_URI += "file://0001-startuporder-configure-config-generator.patch"

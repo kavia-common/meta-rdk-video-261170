@@ -11,7 +11,7 @@ def is_spark_disabled(d):
     spark_disabled_b = bb.utils.contains('DISTRO_FEATURES', 'spark', '0', '1', d)
     return spark_disabled_b
 
-PV = "${RDK_RELEASE}"
+PV = "${RDK_RELEASE}+git${SRCPV}"
 SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/appmanager;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=generic"
 SRCREV_generic = "${AUTOREV}"
 SRCREV_FORMAT = "generic"
@@ -54,3 +54,5 @@ FILES_${PN} += "/home/root"
 FILES_${PN} += "/lib/rdk/*"
 
 SYSTEMD_SERVICE_${PN} = "${@bb.utils.contains('DISTRO_FEATURES', 'rdkshell', '', 'appmanager.service', d)}"
+
+INSANE_SKIP_${PN}_kirkstone += "installed-vs-shipped"

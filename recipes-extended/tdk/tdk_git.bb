@@ -5,11 +5,11 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=94800ec97dc80e9d6e0c228c2100adc2"
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
-PV = "${RDK_RELEASE}"
-SRC_URI = "${CMF_GIT_ROOT}/rdkv/tools/tdkv;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=tdk"
+PV = "${RDK_RELEASE}+git${SRCPV}"
+SRC_URI = "${CMF_GIT_ROOT}/rdkv/tools/tdkv;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=default"
 SRC_URI_append = " file://TDK.env "
-SRCREV_tdk = "${AUTOREV}"
-SRCREV_FORMAT = "tdk"
+SRCREV_default = "${AUTOREV}"
+SRCREV_FORMAT = "default"
 
 S = "${WORKDIR}/git"
 

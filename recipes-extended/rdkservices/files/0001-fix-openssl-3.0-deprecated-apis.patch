@@ -1,0 +1,46 @@
+From e4f52178c86e3026ed9b469559637562f88bbe25 Mon Sep 17 00:00:00 2001
+From: mselva006c <mani_selvaraj@comcast.com>
+Date: Thu, 2 Mar 2023 16:13:17 +0000
+Subject: [PATCH] fix openssl-3.0 deprecated apis
+
+Signed-off-by: mselva006c <mani_selvaraj@comcast.com>
+---
+ ContinueWatching/ContinueWatching.cpp | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/ContinueWatching/ContinueWatching.cpp b/ContinueWatching/ContinueWatching.cpp
+index 066311c9..5f914629 100644
+--- a/ContinueWatching/ContinueWatching.cpp
++++ b/ContinueWatching/ContinueWatching.cpp
+@@ -45,6 +45,11 @@
+ #include "openssl/sha.h"
+ #include "base64.h"
+ #include "UtilsJsonRpc.h"
++
++#if OPENSSL_VERSION_NUMBER >= 0x30000000
++#include <openssl/evp.h>
++#endif
++
+ #define SEC_OBJECTID_CW_NETFLIX_STORAGE_KEY     0x0361000003610001ULL
+ #define SEC_OBJECTID_CW_YOUTUBE_STORAGE_KEY     0x0361000003610002ULL
+ #define SEC_OBJECTID_CW_HLU_STORAGE_KEY         0x0361000003610003ULL
+@@ -726,10 +731,19 @@ namespace WPEFramework {
+ 		std::string ContinueWatchingImpl::sha256(const std::string str)
+ 		{
+ 			unsigned char hash[SHA256_DIGEST_LENGTH];
++#if OPENSSL_VERSION_NUMBER >= 0x30000000
++			const EVP_MD *md = EVP_sha256();
++                        EVP_MD_CTX *mdctx = EVP_MD_CTX_new();
++                        EVP_DigestInit_ex(mdctx, md, NULL);
++                        EVP_DigestUpdate(mdctx, str.c_str() , str.size());
++                        EVP_DigestFinal_ex(mdctx, hash, NULL);
++                        EVP_MD_CTX_free(mdctx);
++#else
+ 			SHA256_CTX sha256Ctx;
+ 			SHA256_Init(&sha256Ctx);
+ 			SHA256_Update(&sha256Ctx, str.c_str(), str.size());
+ 			SHA256_Final(hash, &sha256Ctx);
++#endif
+ 			std::stringstream strStream;
+ 			/* Iterate through hash & convert each byte to 2-char wide hex */
+ 			for(int i = 0; i < SHA256_DIGEST_LENGTH; i++) {

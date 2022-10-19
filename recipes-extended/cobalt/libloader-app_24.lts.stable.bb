@@ -26,6 +26,7 @@ PR = "20"
 SRCREV_cobalt = "24.lts.${PR}"
 SRCREV_starboard = "${STARBOARD_SRCREV_24}"
 SRCREV_FORMAT = "cobalt_starboard"
+PV .= "+git${SRCPV}"
 
 do_fetch[vardeps] += " SRCREV_FORMAT SRCREV_cobalt SRCREV_starboard"
 S = "${WORKDIR}/git"

@@ -5,12 +5,12 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/audiocapturemgr;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=audiocapturemgr"
-PV = "${RDK_RELEASE}"
+SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/audiocapturemgr;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=default"
+PV = "${RDK_RELEASE}+git${SRCPV}"
 
-SRCREV_audiocapturemgr = "${AUTOREV}"
+SRCREV_default = "${AUTOREV}"
 
-SRCREV_FORMAT = "audiocapturemgr"
+SRCREV_FORMAT = "default"
 DEPENDS = "virtual/media-utils iarmbus iarmmgrs libunpriv"
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 DEPENDS += "safec-common-wrapper"

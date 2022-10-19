@@ -17,3 +17,5 @@ CFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'flex2_rdk', ' -D_SKQ_
 DEPENDS = "iarmbus iarmmgrs dbus glib-2.0"
 RDEPENDS_${PN} += "iarmmgrs"
 inherit autotools pkgconfig coverity
+
+INSANE_SKIP_${PN}_append_kirkstone = " useless-rpaths"

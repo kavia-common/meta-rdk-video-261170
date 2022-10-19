@@ -19,7 +19,7 @@ SRCREV = "${@bb.utils.contains('DISTRO_FEATURES', 'rialto_head', '${AUTOREV}', '
 DEPENDS = "openssl jsoncpp protobuf protobuf-native"
 
 S = "${WORKDIR}/git"
-inherit cmake coverity features_check
+inherit pkgconfig cmake coverity features_check
 
 EXTRA_OECMAKE += " ${@bb.utils.contains("IMAGE_FEATURES", "prod", "-DRIALTO_BUILD_TYPE=Release", "-DRIALTO_BUILD_TYPE=Debug", d)} "
 
@@ -50,3 +50,12 @@ REQUIRED_DISTRO_FEATURES = "enable_rialto"
 RDEPENDS_${PN} += "protobuf mongoose"
 
 IMAGE_INSTALL_append = " rialto"
+
+#Needed for Kirkstone packagegroup error
+DEBIAN_NOAUTONAME_${PN} = "1"
+DEBIAN_NOAUTONAME_${PN}-dev = "1"
+DEBIAN_NOAUTONAME_${PN}-dbg = "1"
+DEBIAN_NOAUTONAME_${PN}-client = "1" 
+DEBIAN_NOAUTONAME_${PN}-server = "1"
+DEBIAN_NOAUTONAME_${PN}-servermanager-lib = "1"
+DEBIAN_NOAUTONAME_${PN}-servermanager = "1"

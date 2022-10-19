@@ -15,7 +15,7 @@ do_install_append_hybrid() {
       install -d ${D}${systemd_unitdir}/system
       install -m 0644 ${WORKDIR}/partners_defaults_webcfg_video.json ${D}/etc
       install -m 0644 ${WORKDIR}/webconfig.service ${D}${systemd_unitdir}/system
-      (python ${WORKDIR}/metadata_parser.py ${WORKDIR}/webconfig_video_metadata.json ${D}/etc/webconfig.properties ${MACHINE})
+      (${PYTHON} ${WORKDIR}/metadata_parser.py ${WORKDIR}/webconfig_video_metadata.json ${D}/etc/webconfig.properties ${MACHINE})
     fi
 }
 
@@ -26,7 +26,7 @@ do_install_append_client() {
       install -d ${D}${systemd_unitdir}/system
       install -m 0644 ${WORKDIR}/partners_defaults_webcfg_video.json ${D}/etc
       install -m 0644 ${WORKDIR}/webconfig.service ${D}${systemd_unitdir}/system
-      (python ${WORKDIR}/metadata_parser.py ${WORKDIR}/webconfig_video_metadata.json ${D}/etc/webconfig.properties ${MACHINE})
+      (${PYTHON} ${WORKDIR}/metadata_parser.py ${WORKDIR}/webconfig_video_metadata.json ${D}/etc/webconfig.properties ${MACHINE})
     fi
 }
 

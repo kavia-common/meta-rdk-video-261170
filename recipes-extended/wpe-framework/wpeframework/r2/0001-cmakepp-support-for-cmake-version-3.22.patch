@@ -1,0 +1,1091 @@
+From 02baa12de01829533fdcbe3fc194fc674f9c5c7a Mon Sep 17 00:00:00 2001
+From: mselva006c <mani_selvaraj@comcast.com>
+Date: Thu, 2 Feb 2023 17:09:10 +0000
+Subject: [PATCH] cmakepp support for cmake version 3.22
+The standard cmake command override is not supported in camke version
+3.22. Renamed "return" macro to "retun_dup" in cmakepp to fix the build
+errors.
+
+Signed-off-by: mselva006c <mani_selvaraj@comcast.com>
+---
+ cmake/config.cmake                            |  4 ++--
+ cmake/config/collections/list_pop_back.cmake  |  2 +-
+ cmake/config/collections/list_pop_front.cmake |  2 +-
+ .../config/collections/list_push_front.cmake  |  2 +-
+ .../return/{return.cmake => return_dup.cmake} |  9 ++++----
+ cmake/config/core/return/return_math.cmake    |  2 +-
+ cmake/config/core/return/return_ref.cmake     |  2 +-
+ cmake/config/core/return/return_refs.cmake    |  2 +-
+ cmake/config/core/return/return_truth.cmake   |  4 ++--
+ cmake/config/events/event_addhandler.cmake    |  2 +-
+ cmake/config/events/event_cancel.cmake        |  2 +-
+ cmake/config/events/event_clear.cmake         |  2 +-
+ cmake/config/events/event_emit.cmake          |  2 +-
+ cmake/config/events/event_handlers.cmake      |  2 +-
+ cmake/config/events/event_new.cmake           |  4 ++--
+ cmake/config/events/event_removehandler.cmake |  2 +-
+ cmake/config/events/events_track.cmake        |  4 ++--
+ cmake/config/events/is_event.cmake            |  8 +++----
+ cmake/config/filesystem/path/path_vary.cmake  |  2 +-
+ cmake/config/formats/json/json.cmake          |  2 +-
+ cmake/config/formats/json/json_indented.cmake |  2 +-
+ cmake/config/formats/json/json_read.cmake     |  2 +-
+ cmake/config/formats/json/json_write.cmake    |  2 +-
+ .../function/function_import_table.cmake      |  2 +-
+ cmake/config/map/core/map_append.cmake        |  2 +-
+ cmake/config/map/core/map_append_string.cmake |  2 +-
+ cmake/config/map/core/map_has.cmake           |  2 +-
+ cmake/config/map/core/map_remove.cmake        |  4 ++--
+ cmake/config/map/dfs_callback.cmake           |  6 ++---
+ .../config/map/helpers/map_capture_new.cmake  |  2 +-
+ cmake/config/map/helpers/map_clear.cmake      |  2 +-
+ .../config/map/helpers/map_copy_shallow.cmake |  2 +-
+ cmake/config/map/helpers/map_has_all.cmake    |  4 ++--
+ cmake/config/map/helpers/map_has_any.cmake    |  4 ++--
+ cmake/config/map/helpers/map_isempty.cmake    |  4 ++--
+ cmake/config/map/helpers/map_match.cmake      | 14 ++++++------
+ .../map/helpers/map_match_properties.cmake    |  4 ++--
+ cmake/config/map/helpers/map_overwrite.cmake  |  2 +-
+ cmake/config/map/helpers/map_path_get.cmake   |  2 +-
+ cmake/config/map/helpers/map_pick.cmake       |  2 +-
+ cmake/config/map/helpers/map_pick_regex.cmake |  2 +-
+ .../config/map/helpers/map_set_default.cmake  |  4 ++--
+ .../map/operations/map_clone_shallow.cmake    |  4 ++--
+ cmake/config/map/operations/map_equal.cmake   | 22 +++++++++----------
+ cmake/config/map/operations/map_merge.cmake   |  2 +-
+ cmake/config/map/operations/map_union.cmake   |  2 +-
+ cmake/config/quickmap/key.cmake               |  2 +-
+ cmake/config/quickmap/val.cmake               |  2 +-
+ cmake/config/ref/address_new.cmake            |  2 +-
+ cmake/config/ref/address_set_new.cmake        |  2 +-
+ cmake/config/ref/address_type_get.cmake       |  2 +-
+ cmake/config/ref/address_type_matches.cmake   |  6 ++---
+ cmake/config/ref/is_address.cmake             |  6 ++---
+ cmake/config/stack/stack_pop.cmake            |  2 +-
+ cmake/config/string/string_take_regex.cmake   |  4 ++--
+ cmake/modules/CmakeHelperFunctions.cmake      | 18 +++++++--------
+ 56 files changed, 105 insertions(+), 104 deletions(-)
+ rename cmake/config/core/return/{return.cmake => return_dup.cmake} (76%)
+ 
+diff --git a/cmake/config.cmake b/cmake/config.cmake
+index 73699bab..302f4cec 100644
+--- a/cmake/config.cmake
++++ b/cmake/config.cmake
+@@ -6,7 +6,7 @@ cmake_minimum_required(VERSION 2.8.7)
+ 
+ get_property(is_included GLOBAL PROPERTY INCLUDE_GUARD)
+ if(is_included)
+-  _return()
++  _return_dup()
+ endif()
+ set_property(GLOBAL PROPERTY INCLUDE_GUARD true)
+ 
+@@ -31,7 +31,7 @@ file(TO_CMAKE_PATH "${TMP_DIR}" TMP_DIR)
+ 
+ # dummy function which is overwritten and in this form just returns the temp_dir
+ function(config_dir key)
+-	return("${TMP_DIR}")
++	return_dup("${TMP_DIR}")
+ endfunction()
+ 
+ ## includes all cmake files of cmakepp 
+diff --git a/cmake/config/collections/list_pop_back.cmake b/cmake/config/collections/list_pop_back.cmake
+index eb63a590..c43fda14 100644
+--- a/cmake/config/collections/list_pop_back.cmake
++++ b/cmake/config/collections/list_pop_back.cmake
+@@ -2,7 +2,7 @@
+ function(list_pop_back __list_pop_back_lst)
+ 
+   if("${${__list_pop_back_lst}}_" STREQUAL "_")
+-    return()
++    return_dup()
+   endif()
+   list(LENGTH "${__list_pop_back_lst}" len)
+   math(EXPR len "${len} - 1")
+diff --git a/cmake/config/collections/list_pop_front.cmake b/cmake/config/collections/list_pop_front.cmake
+index f5de2357..31c38edb 100644
+--- a/cmake/config/collections/list_pop_front.cmake
++++ b/cmake/config/collections/list_pop_front.cmake
+@@ -4,7 +4,7 @@ function(list_pop_front  __list_pop_front_lst)
+ 
+   list(LENGTH "${__list_pop_front_lst}" len)
+   if("${len}" EQUAL 0)
+-    return()
++    return_dup()
+   endif()
+ 
+   list(GET ${__list_pop_front_lst} 0 res)
+diff --git a/cmake/config/collections/list_push_front.cmake b/cmake/config/collections/list_push_front.cmake
+index a5c4d6bd..d2b75caf 100644
+--- a/cmake/config/collections/list_push_front.cmake
++++ b/cmake/config/collections/list_push_front.cmake
+@@ -1,5 +1,5 @@
+ # adds a value at the beginning of the list
+ function(list_push_front __list_push_front_lst value)
+   set(${__list_push_front_lst} ${value} ${${__list_push_front_lst}} PARENT_SCOPE)   
+-  return(true)
++  return_dup(true)
+ endfunction()
+\ No newline at end of file
+diff --git a/cmake/config/core/return/return.cmake b/cmake/config/core/return/return_dup.cmake
+similarity index 76%
+rename from cmake/config/core/return/return.cmake
+rename to cmake/config/core/return/return_dup.cmake
+index 52841f2e..9b7a4b0e 100644
+--- a/cmake/config/core/return/return.cmake
++++ b/cmake/config/core/return/return_dup.cmake
+@@ -1,8 +1,9 @@
+-## 
++##
+ ##
+ ## when not to use: if your data degrades when evaluated by a macro
+ ## for example escapes are resolved
+-macro(return)
++macro(return_dup)
+   set(__ans "${ARGN}" PARENT_SCOPE)
+-	_return()
+-endmacro()
+\ No newline at end of file
++  return()
++endmacro()
++
+diff --git a/cmake/config/core/return/return_math.cmake b/cmake/config/core/return/return_math.cmake
+index 6282bf8f..911dd106 100644
+--- a/cmake/config/core/return/return_math.cmake
++++ b/cmake/config/core/return/return_math.cmake
+@@ -1,5 +1,5 @@
+ 
+   macro(return_math expr)
+     math(EXPR __return_math_res "${expr}")
+-    return(${__return_math_res})
++    return_dup(${__return_math_res})
+   endmacro()
+diff --git a/cmake/config/core/return/return_ref.cmake b/cmake/config/core/return/return_ref.cmake
+index 0e042040..0b1d4fa6 100644
+--- a/cmake/config/core/return/return_ref.cmake
++++ b/cmake/config/core/return/return_ref.cmake
+@@ -2,6 +2,6 @@
+ # this inderection is needed when returning escaped string, else macro will evaluate the string
+ macro(return_ref __return_ref_ref)
+   set(__ans "${${__return_ref_ref}}" PARENT_SCOPE)
+-  _return()
++  return()
+ endmacro()
+ 
+diff --git a/cmake/config/core/return/return_refs.cmake b/cmake/config/core/return/return_refs.cmake
+index a7fed9d0..ac0f4532 100644
+--- a/cmake/config/core/return/return_refs.cmake
++++ b/cmake/config/core/return/return_refs.cmake
+@@ -6,5 +6,5 @@ macro(return_refs)
+     list(APPEND __ans "${${arg}}")
+   endforeach()
+   set(__ans "${__ans}" PARENT_SCOPE)
+-  _return()
++  _return_dup()
+ endmacro()
+\ No newline at end of file
+diff --git a/cmake/config/core/return/return_truth.cmake b/cmake/config/core/return/return_truth.cmake
+index ec2cc686..d192ede4 100644
+--- a/cmake/config/core/return/return_truth.cmake
++++ b/cmake/config/core/return/return_truth.cmake
+@@ -1,6 +1,6 @@
+ macro(return_truth)
+   if(${ARGN})
+-    return(true)
++    return_dup(true)
+   endif()
+-  return(false)
++  return_dup(false)
+ endmacro()
+diff --git a/cmake/config/events/event_addhandler.cmake b/cmake/config/events/event_addhandler.cmake
+index bc6c7258..9368f46d 100644
+--- a/cmake/config/events/event_addhandler.cmake
++++ b/cmake/config/events/event_addhandler.cmake
+@@ -13,6 +13,6 @@ function(event_addhandler event handler)
+   ## then only append function 
+   map_append_unique("${event}" handlers "${handler}")
+  
+-  return(${handler})  
++  return_dup(${handler})  
+ endfunction()
+ 
+diff --git a/cmake/config/events/event_cancel.cmake b/cmake/config/events/event_cancel.cmake
+index b04ce160..e42a2ed2 100644
+--- a/cmake/config/events/event_cancel.cmake
++++ b/cmake/config/events/event_cancel.cmake
+@@ -4,5 +4,5 @@
+ ## after this handler.
+ function(event_cancel)
+   address_set(${__current_event_cancel} true)
+-  return()
++  return_dup()
+ endfunction()
+\ No newline at end of file
+diff --git a/cmake/config/events/event_clear.cmake b/cmake/config/events/event_clear.cmake
+index 13a6b4ea..8d3dc1c5 100644
+--- a/cmake/config/events/event_clear.cmake
++++ b/cmake/config/events/event_clear.cmake
+@@ -12,6 +12,6 @@ function(event_clear event)
+     event_removehandler("${event}" "${handler}")
+   endforeach()  
+ 
+-  return()
++  return_dup()
+ endfunction()
+ 
+diff --git a/cmake/config/events/event_emit.cmake b/cmake/config/events/event_emit.cmake
+index 56addc2e..735d0ecd 100644
+--- a/cmake/config/events/event_emit.cmake
++++ b/cmake/config/events/event_emit.cmake
+@@ -19,7 +19,7 @@ function(event_emit event)
+ 
+ 
+   if(NOT event)
+-    return()
++    return_dup()
+   endif()
+ 
+ 
+diff --git a/cmake/config/events/event_handlers.cmake b/cmake/config/events/event_handlers.cmake
+index 42bcd9ca..2113e05c 100644
+--- a/cmake/config/events/event_handlers.cmake
++++ b/cmake/config/events/event_handlers.cmake
+@@ -6,7 +6,7 @@ function(event_handlers event)
+   ans(event)
+ 
+   if(NOT event)
+-    return()
++    return_dup()
+   endif()
+ 
+   map_tryget(${event} handlers)
+diff --git a/cmake/config/events/event_new.cmake b/cmake/config/events/event_new.cmake
+index 946a1cbd..3aa1ab17 100644
+--- a/cmake/config/events/event_new.cmake
++++ b/cmake/config/events/event_new.cmake
+@@ -54,7 +54,7 @@ function(event_new)
+   ans(events)
+   map_set(${events} "${event_id}" ${event})
+ 
+-  return(${event})  
++  return_dup(${event})  
+ endfunction()
+ 
+ ## faster version (does not use curry but a custom implementation)
+@@ -112,7 +112,7 @@ function(event_new)
+   ans(events)
+   map_set(${events} "${event_id}" ${event})
+ 
+-  return(${event})  
++  return_dup(${event})  
+ endfunction()
+ 
+ 
+diff --git a/cmake/config/events/event_removehandler.cmake b/cmake/config/events/event_removehandler.cmake
+index e1b1b03f..d34c2e62 100644
+--- a/cmake/config/events/event_removehandler.cmake
++++ b/cmake/config/events/event_removehandler.cmake
+@@ -8,7 +8,7 @@ function(event_removehandler event handler)
+   ans(event)
+   
+   if(NOT event)
+-    return(false)
++    return_dup(false)
+   endif()
+ 
+ 
+diff --git a/cmake/config/events/events_track.cmake b/cmake/config/events/events_track.cmake
+index 4ad2eef6..000ea2f8 100644
+--- a/cmake/config/events/events_track.cmake
++++ b/cmake/config/events/events_track.cmake
+@@ -20,7 +20,7 @@ function(events_track)
+       map_set(\${event_args} event \${event})
+       map_append(${map} \${event_id} \${event_args})
+       map_append(${map} event_ids \${event_id})
+-      return(\${event_args})
++      return_dup(\${event_args})
+     endfunction()
+   ")
+ 
+@@ -28,5 +28,5 @@ function(events_track)
+     event_addhandler(${event} ${function_name})
+   endforeach()
+ 
+-  return(${map})
++  return_dup(${map})
+ endfunction()
+\ No newline at end of file
+diff --git a/cmake/config/events/is_event.cmake b/cmake/config/events/is_event.cmake
+index 54562f23..a078caee 100644
+--- a/cmake/config/events/is_event.cmake
++++ b/cmake/config/events/is_event.cmake
+@@ -7,19 +7,19 @@ function(is_event event)
+   is_address("${event}")
+   ans(is_ref)
+   if(NOT is_ref)
+-    return()
++    return_dup()
+   endif()
+   is_callable("${event}")
+   ans(is_callable)
+   if(NOT is_callable)
+-    return(false)
++    return_dup(false)
+   endif()
+ 
+   map_has(${event} event_id)
+   ans(has_event_id)
+   if(NOT has_event_id)
+-    return(false)
++    return_dup(false)
+   endif()
+ 
+-  return(true)
++  return_dup(true)
+ endfunction()
+\ No newline at end of file
+diff --git a/cmake/config/filesystem/path/path_vary.cmake b/cmake/config/filesystem/path/path_vary.cmake
+index 3336b736..693d5073 100644
+--- a/cmake/config/filesystem/path/path_vary.cmake
++++ b/cmake/config/filesystem/path/path_vary.cmake
+@@ -13,7 +13,7 @@ function(path_vary path)
+     set(path "${base}/${name}${rnd}${ext}")
+     
+     if(NOT EXISTS "${path}")
+-      return("${path}")
++      return_dup("${path}")
+     endif()
+ 
+ 
+diff --git a/cmake/config/formats/json/json.cmake b/cmake/config/formats/json/json.cmake
+index 1cb8580f..8fb330f3 100644
+--- a/cmake/config/formats/json/json.cmake
++++ b/cmake/config/formats/json/json.cmake
+@@ -42,7 +42,7 @@ function(json)
+       ans(node)
+       map_append_string(${context} json "${node}")
+     endif()
+-    return()
++    return_dup()
+ 
+   endfunction()
+ 
+diff --git a/cmake/config/formats/json/json_indented.cmake b/cmake/config/formats/json/json_indented.cmake
+index 58989df1..b9458a61 100644
+--- a/cmake/config/formats/json/json_indented.cmake
++++ b/cmake/config/formats/json/json_indented.cmake
+@@ -83,7 +83,7 @@ function(json_indented)
+           map_append_string(${context} json "${node}")
+         endif()
+     endif()
+-    return()
++    return_dup()
+   endfunction()
+ 
+    map()
+diff --git a/cmake/config/formats/json/json_read.cmake b/cmake/config/formats/json/json_read.cmake
+index 981beec8..6691bc90 100644
+--- a/cmake/config/formats/json/json_read.cmake
++++ b/cmake/config/formats/json/json_read.cmake
+@@ -5,7 +5,7 @@ function(json_read file)
+     path("${file}")
+     ans(file)
+     if(NOT EXISTS "${file}")
+-      return()
++      return_dup()
+     endif()
+     checksum_file("${file}")
+     ans(cache_key)
+diff --git a/cmake/config/formats/json/json_write.cmake b/cmake/config/formats/json/json_write.cmake
+index 66aa585b..dbed43fe 100644
+--- a/cmake/config/formats/json/json_write.cmake
++++ b/cmake/config/formats/json/json_write.cmake
+@@ -6,5 +6,5 @@
+     json_indented(${obj})
+     ans(data)
+     file(WRITE "${file}" "${data}")
+-    return()
++    return_dup()
+   endfunction()
+\ No newline at end of file
+diff --git a/cmake/config/function/function_import_table.cmake b/cmake/config/function/function_import_table.cmake
+index 3a9077d9..8123e9b6 100644
+--- a/cmake/config/function/function_import_table.cmake
++++ b/cmake/config/function/function_import_table.cmake
+@@ -10,7 +10,7 @@ function(function_import_table map function_name)
+     set(ifs "${ifs}elseif(\"${key}\" STREQUAL \"\${switch}\" )\n${command_name}(\"\${ARGN}\")\nreturn_ans()\n")
+   endforeach()
+   set(ifs "${ifs}endif()\n")
+-set("evl" "function(${function_name} switch)\n${ifs}\nreturn()\nendfunction()")
++set("evl" "function(${function_name} switch)\n${ifs}\nreturn_dup()\nendfunction()")
+    # message(${evl})
+   set_ans("")
+    
+diff --git a/cmake/config/map/core/map_append.cmake b/cmake/config/map/core/map_append.cmake
+index dab87d17..2404a6cd 100644
+--- a/cmake/config/map/core/map_append.cmake
++++ b/cmake/config/map/core/map_append.cmake
+@@ -3,7 +3,7 @@ function(map_append map key)
+   get_property(isset GLOBAL PROPERTY "${map}.${key}" SET)
+ 	if(NOT isset)
+ 		map_set(${map} ${key} ${ARGN})
+-		return()
++		return_dup()
+ 	endif()
+   set_property(GLOBAL APPEND PROPERTY "${map}.${key}" ${ARGN})
+ endfunction()
+diff --git a/cmake/config/map/core/map_append_string.cmake b/cmake/config/map/core/map_append_string.cmake
+index 47c8688c..e034d279 100644
+--- a/cmake/config/map/core/map_append_string.cmake
++++ b/cmake/config/map/core/map_append_string.cmake
+@@ -3,7 +3,7 @@ function(map_append_string map key str)
+   get_property(isset GLOBAL PROPERTY "${map}.${key}" SET)
+   if(NOT isset)
+     map_set(${map} ${key} "${str}")
+-    return()
++    return_dup()
+   endif()
+   get_property(property_val GLOBAL PROPERTY "${map}.${key}" )
+   set_property(GLOBAL PROPERTY "${map}.${key}" "${property_val}${str}")
+diff --git a/cmake/config/map/core/map_has.cmake b/cmake/config/map/core/map_has.cmake
+index 8ec92247..2c69299c 100644
+--- a/cmake/config/map/core/map_has.cmake
++++ b/cmake/config/map/core/map_has.cmake
+@@ -3,7 +3,7 @@
+ 
+ function(map_has this key )  
+   get_property(res GLOBAL PROPERTY "${this}.${key}" SET)
+-  return(${res})
++  return_dup(${res})
+ endfunction()
+ 
+ # faster way of accessing map.  however fails if key contains escape sequences, escaped vars or @..@ substitutions
+diff --git a/cmake/config/map/core/map_remove.cmake b/cmake/config/map/core/map_remove.cmake
+index 2fe51f85..116dbb62 100644
+--- a/cmake/config/map/core/map_remove.cmake
++++ b/cmake/config/map/core/map_remove.cmake
+@@ -5,7 +5,7 @@ function(map_remove map key)
+   ## set value to "" without updating key
+   map_set_hidden("${map}" "${key}")
+   if(NOT has_key)
+-    return(false)
++    return_dup(false)
+   endif()
+   get_property(keys GLOBAL PROPERTY "${map}.__keys__")
+   list(LENGTH keys len)
+@@ -14,5 +14,5 @@ function(map_remove map key)
+   endif()
+   list(REMOVE_ITEM keys "${key}")
+   set_property(GLOBAL PROPERTY "${map}.__keys__" "${keys}")
+-  return(true)
++  return_dup(true)
+ endfunction()
+\ No newline at end of file
+diff --git a/cmake/config/map/dfs_callback.cmake b/cmake/config/map/dfs_callback.cmake
+index 04955969..eb624132 100644
+--- a/cmake/config/map/dfs_callback.cmake
++++ b/cmake/config/map/dfs_callback.cmake
+@@ -80,7 +80,7 @@ function(dfs_callback callback)
+         endforeach()
+         dfs_callback_emit(list_end)
+       endif()
+-      return()
++      return_dup()
+     endif()
+ 
+     map_tryget(${visited} "${node}")
+@@ -88,7 +88,7 @@ function(dfs_callback callback)
+ 
+     if(was_visited)
+       dfs_callback_emit("visited_reference")
+-      return()
++      return_dup()
+     else()
+       dfs_callback_emit("unvisited_reference")
+     endif()
+@@ -138,7 +138,7 @@ endfunction()
+    set(path)
+     dfs_callback_inner("${ARGN}")
+    # endforeach()
+-    return()
++    return_dup()
+   endfunction()
+   dfs_callback("${callback}" ${ARGN})
+   return_ans()
+diff --git a/cmake/config/map/helpers/map_capture_new.cmake b/cmake/config/map/helpers/map_capture_new.cmake
+index 61fa5101..733a4d4e 100644
+--- a/cmake/config/map/helpers/map_capture_new.cmake
++++ b/cmake/config/map/helpers/map_capture_new.cmake
+@@ -16,5 +16,5 @@ function(map_capture_new)
+   map_new()
+   ans(__map_capture_new_map)
+   map_capture(${__map_capture_new_map} ${ARGN})
+-  return(${__map_capture_new_map})
++  return_dup(${__map_capture_new_map})
+ endfunction()
+\ No newline at end of file
+diff --git a/cmake/config/map/helpers/map_clear.cmake b/cmake/config/map/helpers/map_clear.cmake
+index 37aa05ec..641fe0e3 100644
+--- a/cmake/config/map/helpers/map_clear.cmake
++++ b/cmake/config/map/helpers/map_clear.cmake
+@@ -7,5 +7,5 @@ function(map_clear map)
+   foreach(key ${keys})
+     map_remove("${map}" "${key}")
+   endforeach()
+-  return()
++  return_dup()
+ endfunction()
+\ No newline at end of file
+diff --git a/cmake/config/map/helpers/map_copy_shallow.cmake b/cmake/config/map/helpers/map_copy_shallow.cmake
+index 0b564eae..3cc7ff97 100644
+--- a/cmake/config/map/helpers/map_copy_shallow.cmake
++++ b/cmake/config/map/helpers/map_copy_shallow.cmake
+@@ -9,6 +9,6 @@ function(map_copy_shallow target source)
+     ans(val)
+     map_set("${target}" "${key}" "${val}")
+   endforeach()
+-  return()
++  return_dup()
+ endfunction()
+ 
+diff --git a/cmake/config/map/helpers/map_has_all.cmake b/cmake/config/map/helpers/map_has_all.cmake
+index 2cdcc40f..2ea525d8 100644
+--- a/cmake/config/map/helpers/map_has_all.cmake
++++ b/cmake/config/map/helpers/map_has_all.cmake
+@@ -7,9 +7,9 @@ function(map_has_all map)
+     map_has("${map}" "${key}")
+     ans(has_key)
+     if(NOT has_key)
+-      return(false)
++      return_dup(false)
+     endif()
+   endforeach()
+-  return(true)
++  return_dup(true)
+ 
+ endfunction()
+diff --git a/cmake/config/map/helpers/map_has_any.cmake b/cmake/config/map/helpers/map_has_any.cmake
+index 09dc6c88..8640a877 100644
+--- a/cmake/config/map/helpers/map_has_any.cmake
++++ b/cmake/config/map/helpers/map_has_any.cmake
+@@ -6,9 +6,9 @@ function(map_has_any map)
+     map_has("${map}" "${key}")
+     ans(has_key)
+     if(has_key)
+-      return(true)
++      return_dup(true)
+     endif()
+   endforeach()
+-  return(false)
++  return_dup(false)
+ 
+ endfunction()
+\ No newline at end of file
+diff --git a/cmake/config/map/helpers/map_isempty.cmake b/cmake/config/map/helpers/map_isempty.cmake
+index 2828a027..57ad8a9b 100644
+--- a/cmake/config/map/helpers/map_isempty.cmake
++++ b/cmake/config/map/helpers/map_isempty.cmake
+@@ -4,8 +4,8 @@
+     ans(keys)
+     list(LENGTH keys len)
+     if(len)
+-      return(false)
++      return_dup(false)
+     else()
+-      return(true)
++      return_dup(true)
+     endif()
+   endfunction()
+diff --git a/cmake/config/map/helpers/map_match.cmake b/cmake/config/map/helpers/map_match.cmake
+index 5b39aabf..c2f8ef19 100644
+--- a/cmake/config/map/helpers/map_match.cmake
++++ b/cmake/config/map/helpers/map_match.cmake
+@@ -3,7 +3,7 @@
+   ## recursively checks submaps
+   function(map_match lhs rhs)
+     if("${lhs}_" STREQUAL "${rhs}_")
+-      return(true)
++      return_dup(true)
+     endif()
+ 
+ 
+@@ -11,7 +11,7 @@
+     list(LENGTH rhs rhs_length)
+ 
+     if(NOT "${lhs_length}" EQUAL "${rhs_length}")
+-      return(false)
++      return_dup(false)
+     endif()
+   
+     if(${lhs_length} GREATER 1)
+@@ -28,10 +28,10 @@
+         map_match("${lhs_value}" "${rhs_value}")
+         ans(is_match)
+         if(NOT is_match)
+-          return(false)
++          return_dup(false)
+         endif()
+       endwhile()
+-      return(true)
++      return_dup(true)
+     endif() 
+ 
+     is_map("${rhs}")
+@@ -42,7 +42,7 @@
+ 
+   
+     if(NOT lhs_ismap OR NOT rhs_ismap)
+-      return(false)
++      return_dup(false)
+     endif()
+ 
+ 
+@@ -59,11 +59,11 @@
+       ans(values_match)
+ 
+       if(NOT values_match)
+-        return(false)
++        return_dup(false)
+       endif()
+ 
+     endwhile()
+ 
+-    return(true)
++    return_dup(true)
+ 
+   endfunction()
+\ No newline at end of file
+diff --git a/cmake/config/map/helpers/map_match_properties.cmake b/cmake/config/map/helpers/map_match_properties.cmake
+index 5b7dd1ac..d9a689dd 100644
+--- a/cmake/config/map/helpers/map_match_properties.cmake
++++ b/cmake/config/map/helpers/map_match_properties.cmake
+@@ -10,9 +10,9 @@ function(map_match_properties map attrs)
+     ans(pred)
+    # message("matching ${map}'s ${key} '${val}' with ${pred}")
+     if(NOT "${val}" MATCHES "${pred}")
+-      return(false)
++      return_dup(false)
+     endif()
+   endforeach()
+-  return(true)
++  return_dup(true)
+ endfunction()
+ 
+diff --git a/cmake/config/map/helpers/map_overwrite.cmake b/cmake/config/map/helpers/map_overwrite.cmake
+index 9298b1c1..75e80169 100644
+--- a/cmake/config/map/helpers/map_overwrite.cmake
++++ b/cmake/config/map/helpers/map_overwrite.cmake
+@@ -12,5 +12,5 @@
+       map_iterator_break(it)
+       map_set("${lhs}" "${it.key}" "${it.value}")
+     endwhile()
+-    return(${lhs})
++    return_dup(${lhs})
+   endfunction()
+diff --git a/cmake/config/map/helpers/map_path_get.cmake b/cmake/config/map/helpers/map_path_get.cmake
+index ca074a0a..4788c757 100644
+--- a/cmake/config/map/helpers/map_path_get.cmake
++++ b/cmake/config/map/helpers/map_path_get.cmake
+@@ -8,7 +8,7 @@ function(map_path_get map)
+   set(current "${map}")
+   foreach(arg ${args}) 
+     if(NOT current)
+-      return()
++      return_dup()
+    endif()
+    map_tryget("${current}" "${arg}")
+    ans(current)
+diff --git a/cmake/config/map/helpers/map_pick.cmake b/cmake/config/map/helpers/map_pick.cmake
+index eebb6da0..120e3a1c 100644
+--- a/cmake/config/map/helpers/map_pick.cmake
++++ b/cmake/config/map/helpers/map_pick.cmake
+@@ -9,5 +9,5 @@ function(map_pick map)
+ 
+       map_set("${res}" "${key}" "${val}")
+     endforeach()
+-    return("${res}")
++    return_dup("${res}")
+ endfunction()
+diff --git a/cmake/config/map/helpers/map_pick_regex.cmake b/cmake/config/map/helpers/map_pick_regex.cmake
+index 3a12f95d..459505cf 100644
+--- a/cmake/config/map/helpers/map_pick_regex.cmake
++++ b/cmake/config/map/helpers/map_pick_regex.cmake
+@@ -9,7 +9,7 @@ function(map_pick_regex map)
+     foreach(key ${keys})
+       if("${key}" MATCHES "${regex}")
+         list(APPEND pick_keys "${key}")
+-      endforeach()
++      endif()
+     endforeach()
+   endforeach()
+   list(REMOVE_DUPLICATES pick_keys)
+diff --git a/cmake/config/map/helpers/map_set_default.cmake b/cmake/config/map/helpers/map_set_default.cmake
+index 7da58864..66c4cb81 100644
+--- a/cmake/config/map/helpers/map_set_default.cmake
++++ b/cmake/config/map/helpers/map_set_default.cmake
+@@ -6,8 +6,8 @@
+ function(map_set_default map prop)
+   map_has("${map}" "${prop}")
+   if(__ans)
+-    return(false)
++    return_dup(false)
+   endif()
+   map_set("${map}" "${prop}" ${ARGN})
+-  return(true)
++  return_dup(true)
+ endfunction()
+diff --git a/cmake/config/map/operations/map_clone_shallow.cmake b/cmake/config/map/operations/map_clone_shallow.cmake
+index 3996b097..e2913c1e 100644
+--- a/cmake/config/map/operations/map_clone_shallow.cmake
++++ b/cmake/config/map/operations/map_clone_shallow.cmake
+@@ -12,7 +12,7 @@ function(map_clone_shallow original)
+       ans(value)
+       map_set("${result}" "${key}" "${value}")
+     endforeach()
+-    return(${result})
++    return_dup(${result})
+   endif()
+ 
+   is_address("${original}")
+@@ -25,7 +25,7 @@ function(map_clone_shallow original)
+     address_new(${type})
+     ans(result)
+     address_set(${result} ${res})
+-    return(${result})
++    return_dup(${result})
+   endif()
+ 
+   # everythign else is a value type and can be returned
+diff --git a/cmake/config/map/operations/map_equal.cmake b/cmake/config/map/operations/map_equal.cmake
+index 73772b2b..9e3ff6c8 100644
+--- a/cmake/config/map/operations/map_equal.cmake
++++ b/cmake/config/map/operations/map_equal.cmake
+@@ -15,7 +15,7 @@ function(map_equal lhs rhs)
+ 	list(LENGTH rhs rhs_length)
+ 
+ 	if(NOT "${lhs_length}" EQUAL "${rhs_length}")
+-		return(false)
++		return_dup(false)
+ 	endif()
+ 
+ 
+@@ -28,15 +28,15 @@ function(map_equal lhs rhs)
+ 			map_equal("${lhs_item}" "${rhs_item}" ${visited})
+ 			ans(res)
+ 			if(NOT res)
+-				return(false)
++				return_dup(false)
+ 			endif()
+ 		endforeach()
+-		return(true)
++		return_dup(true)
+ 	endif()
+ 
+ 	# compare strings values of lhs and rhs and return if they are equal
+ 	if("${lhs}" STREQUAL "${rhs}")
+-		return(true)
++		return_dup(true)
+ 	endif()
+ 
+ 	# else lhs and rhs might be maps
+@@ -45,14 +45,14 @@ function(map_equal lhs rhs)
+ 	ans(lhs_ismap)
+ 
+ 	if(NOT lhs_ismap)
+-		return(false)
++		return_dup(false)
+ 	endif()
+ 
+ 	is_map(${rhs})	
+ 	ans(rhs_ismap)
+ 
+ 	if(NOT rhs_ismap)
+-		return(false)
++		return_dup(false)
+ 	endif()
+ 
+ 	# if already visited return true as a parent call will correctly 
+@@ -60,13 +60,13 @@ function(map_equal lhs rhs)
+ 	map_tryget(${visited} ${lhs})
+ 	ans(lhs_isvisited)
+ 	if(lhs_isvisited)
+-		return(true)
++		return_dup(true)
+ 	endif()
+ 
+ 	map_tryget(${visited} ${rhs})
+ 	ans(rhs_isvisited)
+ 	if(rhs_isvisited)
+-		return(true)
++		return_dup(true)
+ 	endif()
+ 
+ 	# set visited to true
+@@ -84,7 +84,7 @@ function(map_equal lhs rhs)
+ 	ans(keys_equal)
+ 
+ 	if(NOT keys_equal)		
+-		return(false)
++		return_dup(false)
+ 	endif()
+ 
+ 	# compare each property of lhs and rhs recursively
+@@ -98,11 +98,11 @@ function(map_equal lhs rhs)
+ 		map_equal("${lhs_property_value}" "${rhs_property_value}" ${visited})		
+ 		ans(val_equal)
+ 		if(NOT val_equal)
+-			return(false)
++			return_dup(false)
+ 		endif()
+ 	endforeach()
+ 
+ 	## everything is equal -> return true
+-	return(true)
++	return_dup(true)
+ endfunction()
+ 
+diff --git a/cmake/config/map/operations/map_merge.cmake b/cmake/config/map/operations/map_merge.cmake
+index d355dd7c..a687056a 100644
+--- a/cmake/config/map/operations/map_merge.cmake
++++ b/cmake/config/map/operations/map_merge.cmake
+@@ -30,6 +30,6 @@ function(map_merge )
+ 			endif()
+ 		endforeach()
+ 	endforeach()
+-	return(${res})
++	return_dup(${res})
+ endfunction()
+ 
+diff --git a/cmake/config/map/operations/map_union.cmake b/cmake/config/map/operations/map_union.cmake
+index e7bc9a1a..758ec9bd 100644
+--- a/cmake/config/map/operations/map_union.cmake
++++ b/cmake/config/map/operations/map_union.cmake
+@@ -18,6 +18,6 @@ function(map_union)
+ 			map_set(${res} ${key} ${val})
+ 		endforeach()
+ 	endforeach()
+-	return(${res})
++	return_dup(${res})
+ endfunction()
+ 
+diff --git a/cmake/config/quickmap/key.cmake b/cmake/config/quickmap/key.cmake
+index 11a94799..e4228c3d 100644
+--- a/cmake/config/quickmap/key.cmake
++++ b/cmake/config/quickmap/key.cmake
+@@ -33,5 +33,5 @@ function(key key)
+ 
+   map_set("${current_ref}" "${key}" "")
+   stack_push(quickmap "${current_ref}.${key}")
+-  return()
++  return_dup()
+ endfunction()
+diff --git a/cmake/config/quickmap/val.cmake b/cmake/config/quickmap/val.cmake
+index 1d43e7a8..e7bbeb0e 100644
+--- a/cmake/config/quickmap/val.cmake
++++ b/cmake/config/quickmap/val.cmake
+@@ -23,7 +23,7 @@ function(val)
+   ans(current_ref)
+   
+   if(NOT current_ref)
+-    return()
++    return_dup()
+   endif()
+   ## todo check if map 
+   address_append("${current_ref}" ${args})
+diff --git a/cmake/config/ref/address_new.cmake b/cmake/config/ref/address_new.cmake
+index 22828328..a35f4c71 100644
+--- a/cmake/config/ref/address_new.cmake
++++ b/cmake/config/ref/address_new.cmake
+@@ -9,7 +9,7 @@ function(address_new)
+ 		#	set(type "${ARGV0}")
+ 			address_set(":${index}.__type__" "${ARGV0}")
+ 		endif()
+-		return(":${index}")
++		return_dup(":${index}")
+ 	endfunction()
+ 
+ 	address_new(${ARGN})
+diff --git a/cmake/config/ref/address_set_new.cmake b/cmake/config/ref/address_set_new.cmake
+index 8a08117c..b0f6a4df 100644
+--- a/cmake/config/ref/address_set_new.cmake
++++ b/cmake/config/ref/address_set_new.cmake
+@@ -2,5 +2,5 @@ function(address_set_new)
+ 	address_new()
+   ans(res)
+ 	address_set(${res} "${ARGN}")
+-  return(${res})
++  return_dup(${res})
+ endfunction()
+\ No newline at end of file
+diff --git a/cmake/config/ref/address_type_get.cmake b/cmake/config/ref/address_type_get.cmake
+index 9d59d120..07664938 100644
+--- a/cmake/config/ref/address_type_get.cmake
++++ b/cmake/config/ref/address_type_get.cmake
+@@ -2,7 +2,7 @@ function(address_type_get ref)
+ 	is_address(${ref})
+   ans(is_ref)
+ 	if(NOT is_ref)
+-		return()
++		return_dup()
+ 	endif()
+ 	address_get("${ref}.__type__")
+   ans(type)
+diff --git a/cmake/config/ref/address_type_matches.cmake b/cmake/config/ref/address_type_matches.cmake
+index d9e8c00d..7ebff715 100644
+--- a/cmake/config/ref/address_type_matches.cmake
++++ b/cmake/config/ref/address_type_matches.cmake
+@@ -3,13 +3,13 @@ function(address_type_matches ref expectedType)
+ 	ans(isref)
+ 
+ 	if(NOT isref)
+-		return(false)
++		return_dup(false)
+ 	endif()
+ 	
+ 	address_type_get(${ref})
+   ans(type)
+ 	if(NOT "${type}" STREQUAL "${expectedType}" )
+-		return(false)
++		return_dup(false)
+ 	endif()
+-	return(true)
++	return_dup(true)
+ endfunction()
+\ No newline at end of file
+diff --git a/cmake/config/ref/is_address.cmake b/cmake/config/ref/is_address.cmake
+index b72d08b0..531b6148 100644
+--- a/cmake/config/ref/is_address.cmake
++++ b/cmake/config/ref/is_address.cmake
+@@ -1,13 +1,13 @@
+ function(is_address ref)
+   list(LENGTH ref len)
+   if(NOT ${len} EQUAL 1)
+-    return(false)
++    return_dup(false)
+   endif()
+ 	string(REGEX MATCH "^:" res "${ref}" )
+ 	if(res)
+-		return(true)
++		return_dup(true)
+ 	endif()
+-	return(false)
++	return_dup(false)
+ endfunction()
+ 
+ ## faster - does not work in all cases
+diff --git a/cmake/config/stack/stack_pop.cmake b/cmake/config/stack/stack_pop.cmake
+index 00fa6b90..9b098fe0 100644
+--- a/cmake/config/stack/stack_pop.cmake
++++ b/cmake/config/stack/stack_pop.cmake
+@@ -3,7 +3,7 @@ function(stack_pop stack)
+   map_tryget("${stack}" back)
+   ans(current_index)
+   if(NOT current_index)
+-    return()
++    return_dup()
+   endif()
+   map_tryget("${stack}" "${current_index}")
+   ans(res)
+diff --git a/cmake/config/string/string_take_regex.cmake b/cmake/config/string/string_take_regex.cmake
+index d1fc5703..93adff08 100644
+--- a/cmake/config/string/string_take_regex.cmake
++++ b/cmake/config/string/string_take_regex.cmake
+@@ -17,7 +17,7 @@ function(string_take_regex str_name regex)
+     set(${str_name} "${res}" PARENT_SCOPE)
+     return_ref(match)
+   endif()
+-  return()
++  return_dup()
+ endfunction()
+ 
+ # faster version
+@@ -25,7 +25,7 @@ function(string_take_regex_replace str_name regex replace)
+   string_take_regex(${str_name} "${regex}")
+   ans(match)
+   if("${match}_" STREQUAL _)
+-    return()
++    return_dup()
+   endif()
+   set(${str_name} "${${str_name}}" PARENT_SCOPE)
+   string(REGEX REPLACE "${regex}" "${replace}" match "${match}")
+diff --git a/cmake/modules/CmakeHelperFunctions.cmake b/cmake/modules/CmakeHelperFunctions.cmake
+index dc2430d7..d6ffd022 100644
+--- a/cmake/modules/CmakeHelperFunctions.cmake
++++ b/cmake/modules/CmakeHelperFunctions.cmake
+@@ -46,7 +46,7 @@ endfunction()
+ function(get_if_link_libraries libs dirs target)
+     if(NOT TARGET ${target})
+       message(SEND_ERROR "There is no target named '${target}'")
+-      return()
++      return_dup()
+     endif()
+ 
+     set(_link_libraries "${${libs}}")
+@@ -173,7 +173,7 @@ endfunction()
+ function(get_if_compile_defines _result _target)
+     if(NOT TARGET ${_target})
+       message(SEND_ERROR "There is no target named '${_target}'")
+-      return()
++      return_dup()
+     endif()
+ 
+     set(_compile_defines "${${_result}}")
+@@ -211,7 +211,7 @@ endfunction()
+ function(get_if_compile_options _result _target)
+     if(NOT TARGET ${_target})
+       message(SEND_ERROR "There is no target named '${_target}'")
+-      return()
++      return_dup()
+     endif()
+ 
+     set(_compile_options "${${_result}}" )
+@@ -249,7 +249,7 @@ endfunction()
+ function(get_if_include_dirs _result _target)
+     if(NOT TARGET ${_target})
+       message(SEND_ERROR "There is no target named '${_target}'")
+-      return()
++      return_dup()
+     endif()
+ 
+     set(_include_dirs "${${_result}}")
+@@ -331,13 +331,13 @@ function(InstallCMakeConfig)
+             
+         if(NOT EXISTS "${_config_template}")
+             message(SEND_ERROR "Config file generation failed, template '${_config_template}' not found")
+-            return()
++            return_dup()
+         endif()
+     elseif(EXISTS "${Argument_TEMPLATE}")
+         set(_config_template  ${Argument_TEMPLATE})
+     else()
+         message(SEND_ERROR "Cmake config file generation, template '${_config_template}' not found")
+-        return()
++        return_dup()
+     endif()
+ 
+     # add manual dependecies to look for... 
+@@ -479,13 +479,13 @@ function(InstallPackageConfig)
+ 
+         if(NOT EXISTS "${_pc_template}")
+             message(SEND_ERROR "PC file generation failed, template '${_pc_template}' not found")
+-            return()
++            return_dup()
+         endif()
+     elseif(EXISTS "${Argument_TEMPLATE}")
+         set(_pc_template  ${Argument_TEMPLATE})
+     else()
+         message(SEND_ERROR "PC file generation, template '${_template}' not found")
+-        return()
++        return_dup()
+     endif()
+ 
+     set(DESCRIPTION "${Argument_DESCRIPTION}")
+@@ -646,7 +646,7 @@ endfunction(print_properties)
+ function(print_target_properties tgt)
+     if(NOT TARGET ${tgt})
+       message("There is no target named '${tgt}'")
+-      return()
++      return_dup()
+     endif()
+ 
+     foreach (prop ${CMAKE_PROPERTY_LIST})

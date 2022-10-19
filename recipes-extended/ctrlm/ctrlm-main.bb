@@ -14,22 +14,22 @@ PROVIDES = "ctrlm"
 RPROVIDES_${PN} = "ctrlm"
 
 
-inherit autotools pkgconfig pythonnative syslog-ng-config-gen
+inherit autotools pkgconfig ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "python3native", "pythonnative", d)} syslog-ng-config-gen
 SYSLOG-NG_FILTER = "ctrlm"
 SYSLOG-NG_SERVICE_ctrlm = "ctrlm-hal-rf4ce.service ctrlm-main.service"
 SYSLOG-NG_DESTINATION_ctrlm = "ctrlm_log.txt"
 SYSLOG-NG_LOGRATE_ctrlm = "medium"
 
-PV = "${RDK_RELEASE}"
-SRC_URI        = "${CMF_GIT_ROOT}/rdk/components/generic/control;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=ctrlm-main"
+PV = "${RDK_RELEASE}+git${SRCPV}"
+SRC_URI        = "${CMF_GIT_ROOT}/rdk/components/generic/control;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=default"
 SRC_URI_append = " file://ctrlm-main.service"
 SRC_URI_append = " file://1_rf4ce.conf"
 SRC_URI_append = " file://ctrlm-hal-rf4ce.service"
 
 RECIPEDIR := "${THISDIR}/files"
 
-SRCREV_ctrlm-main = "${AUTOREV}"
-SRCREV_FORMAT = "ctrlm-main"
+SRCREV_default = "${AUTOREV}"
+SRCREV_FORMAT = "default"
 
 S = "${WORKDIR}/git"
 
@@ -217,8 +217,6 @@ do_install_append() {
     if [ "${CTRLM_GENERIC}" = "true" ]; then
        install -m 0644 ${RECIPEDIR}/ctrlm-hal-rf4ce.service ${D}${systemd_unitdir}/system/
     fi
-
-    install -d ${D}/usr/local/bin
 }
 
 addtask clean_oem_config after do_unpack before do_configure

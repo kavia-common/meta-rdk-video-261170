@@ -13,7 +13,7 @@ RDEPENDS_${PN} += "devicesettings"
 RDEPENDS_${PN} += "rdkat"
 DEPENDS_remove_daisy = " rsync-native "
 
-inherit cmake
+inherit cmake pkgconfig
 
 SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/injectedbundle;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH}"
 SRCREV = "${AUTOREV}"

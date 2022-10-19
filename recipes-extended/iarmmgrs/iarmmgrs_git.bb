@@ -4,11 +4,11 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0 & ISC"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=1d8db96e7ee90f3821eb5e7e913a7b2a"
 
-PV = "${RDK_RELEASE}"
+PV = "${RDK_RELEASE}+git${SRCPV}"
 
-SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/iarmmgrs;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=iarmmgrs"
-SRCREV_iarmmgrs = "${AUTOREV}"
-SRCREV_FORMAT = "iarmmgrs"
+SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/iarmmgrs;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=default"
+SRCREV_default = "${AUTOREV}"
+SRCREV_FORMAT = "default"
 
 S = "${WORKDIR}/git"
 
@@ -21,7 +21,7 @@ DEPENDS="qtbase curl yajl dbus iarmbus rdk-logger hdmicecheader devicesettings v
 DEPENDS_append_client = " virtual/mfrlib"
 RDEPENDS_${PN} += " devicesettings rfc"
 RDEPENDS_${PN}_client_morty += " virtual/mfrlib"
-RDEPENDS_${PN}_dunfell += "${VIRTUAL-RUNTIME_mfrlib} devicesettings"
+RDEPENDS_${PN}_append = " ${VIRTUAL-RUNTIME_mfrlib} devicesettings"
 
 ENABLE_PWRMGR2="${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr2', 'true', 'false', d)}"
 
@@ -165,7 +165,7 @@ do_install() {
         install -D -m 0644 ${S}/conf/pwrmgr2.conf ${D}${systemd_unitdir}/system/dsmgr.service.d/dsmgr2.conf
     fi
     install -d ${D}${base_libdir}/udev/rules.d/
-    install -m 0755 ${S}/ir/59-ir-keyboard.rules ${D}${base_libdir}/udev/rules.d/
+    install -m 0644 ${S}/ir/59-ir-keyboard.rules ${D}${base_libdir}/udev/rules.d/
     ln -rsf ${D}${libdir}/libuinput.so.0.0.0  ${D}${base_libdir}/libuinput.so
 
     if [ "${@bb.utils.contains('PACKAGECONFIG', 'mfr', 'mfr', '', d)}" != "" ]; then

@@ -55,7 +55,7 @@ def get_spark_git_details(d):
     spark_details_s = bb.utils.contains('DISTRO_FEATURES', 'enable_spark_tip', 'git://github.com/rdkcentral/pxCore;branch=master', 'git://github.com/rdkcentral/pxCore;branch=master', d)
     return spark_details_s
 
-inherit cmake pythonnative
+inherit pkgconfig cmake pythonnative
 
 PV = "2.x+git${SRCPV}"
 
@@ -82,7 +82,9 @@ SRC_URI += "file://archive.patch \
             "
 
 SRC_URI += "file://0001-disable-extra-main.patch "
-
+SRC_URI_append_kirkstone = " file://Add_Declarations_for_gcc-11.patch \
+                             file://Fix_C-Linkage_in_gcc11.patch \
+"
 
 SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'build_spark_rtremote', ' file://rtremote.conf ', '', d)}"
 SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'spark', '', ' file://spark_noengine.diff ', d)}"

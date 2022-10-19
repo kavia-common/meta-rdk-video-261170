@@ -8,6 +8,8 @@ S = "${WORKDIR}/git/essos"
 
 DEPENDS = "wayland virtual/egl libxkbcommon"
 
+FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
+
 REQUIRED_DISTRO_FEATURES += "wayland"
 
 inherit autotools pkgconfig features_check

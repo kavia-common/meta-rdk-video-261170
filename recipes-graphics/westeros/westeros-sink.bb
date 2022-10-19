@@ -6,6 +6,8 @@ LICENSE = "LGPLv2.1"
 
 S = "${WORKDIR}/git/westeros-sink"
 
+PSEUDO_IGNORE_PATHS .= ",${WORKDIR}/git/westeros-sink"
+
 LICENSE_LOCATION = "${S}/../LICENSE"
 
 inherit autotools pkgconfig

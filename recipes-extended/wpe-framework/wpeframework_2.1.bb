@@ -10,6 +10,8 @@ DEPENDS += "breakpad-wrapper"
 # Need gst-svp-ext which is an abstracting lib for metadata
 DEPENDS +=  "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-ext', '', d)}"
 
+PV = "2.1+git${SRCPV}"
+
 SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=git;branch=R2;name=thunder"
 
 # Jun 30, 2023
@@ -36,7 +38,10 @@ SRC_URI += "file://r2/0003-OCDM-increase-RPC-comm-timeout.patch \
            file://r2/wpeframework_version_r2.1.patch \
            "
 
-inherit systemd update-rc.d pythonnative
+# 0001-cmakepp-support-for-cmake-version-3.22.patch - can be removed once we migrate to thunder version R4, where python is used to generate the config.
+SRC_URI_append_kirkstone = " file://r2/0001-cmakepp-support-for-cmake-version-3.22.patch"
+
+inherit systemd update-rc.d ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "python3native", "pythonnative", d)}
 
 WPEFRAMEWORK_PERSISTENT_PATH = "/opt/persistent/rdkservices"
 WPEFRAMEWORK_SYSTEM_PREFIX = "OE"
