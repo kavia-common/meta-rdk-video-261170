@@ -21,7 +21,6 @@ SRC_URI += "file://23/0004-Build-fix-for-ARM64.patch"
 PR = "5"
 SRCREV_cobalt = "23.lts.${PR}"
 SRCREV_starboard = "${STARBOARD_SRCREV}"
-
 SRCREV_FORMAT = "cobalt_starboard"
 
 do_fetch[vardeps] += " SRCREV_FORMAT SRCREV_cobalt SRCREV_starboard"

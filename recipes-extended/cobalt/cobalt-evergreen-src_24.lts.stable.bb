@@ -7,7 +7,7 @@ LIC_FILES_CHKSUM = " \
 "
 
 inherit features_check
-REQUIRED_DISTRO_FEATURES = "cobalt-24"
+CONFLICT_DISTRO_FEATURES = "cobalt-23"
 
 TOOLCHAINS_DIR = "starboard-toolchains"
 CLANG_BUILD_REVISION = "16-init-17653-g39da55e8-2"
@@ -18,8 +18,8 @@ SRC_URI += "https://commondatastorage.googleapis.com/chromium-browser-clang/Linu
 
 SRC_URI[clang.sha256sum] = "b4afdf625aa4b72c5d188ed28a13dd352a881a2a4149542f0c903698d0498017"
 
-PV = "4.10.2"
-SRCREV_cobalt = "24.lts.10"
+PV = "4.20.2"
+SRCREV_cobalt = "24.lts.20"
 do_fetch[vardeps] += " SRCREV_FORMAT SRCREV_cobalt"
 
 DEPENDS  = "ninja-native bison-native openssl-native gn-native ccache-native"
