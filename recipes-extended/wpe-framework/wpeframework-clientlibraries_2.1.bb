@@ -18,6 +18,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://0001-fixing-netflix-ocdm-playback-failure.patch \
            file://r2//R2_compilation_error_Hash.patch \
            file://r2/0001-Add-a-new-metrics-punch-through-on-the-OCDM-framework_2.1.patch \
+           file://0001-add-svp-header-to-data-before-decryption.patch \
            "
 
 # Sep 11, 2023
