@@ -16,8 +16,9 @@ SRC_URI += "${STARBOARD_SRC_URI};protocol=${CMF_GIT_PROTOCOL};destsuffix=starboa
 SRC_URI += "file://23/0001-Include-RDK-platforms.patch"
 SRC_URI += "file://23/0002-Fix-crashpad-build.patch"
 SRC_URI += "file://23/0003-breakpad-add-mapping-info.patch"
+SRC_URI += "file://23/0004-Build-fix-for-ARM64.patch"
 
-PR = "4"
+PR = "5"
 SRCREV_cobalt = "23.lts.${PR}"
 SRCREV_starboard = "${STARBOARD_SRCREV}"
 
@@ -26,7 +27,8 @@ SRCREV_FORMAT = "cobalt_starboard"
 do_fetch[vardeps] += " SRCREV_FORMAT SRCREV_cobalt SRCREV_starboard"
 S = "${WORKDIR}/git"
 
-DEPENDS += "virtual/egl essos wpeframework-clientlibraries gstreamer1.0 gstreamer1.0-plugins-base"
+DEPENDS += "virtual/egl essos gstreamer1.0 gstreamer1.0-plugins-base"
+DEPENDS += " wpeframework wpeframework-interfaces wpeframework-clientlibraries"
 DEPENDS += " ninja-native bison-native openssl-native gn-native ccache-native"
 DEPENDS += " python3-six-native python3-urllib3-native"
 
@@ -34,27 +36,34 @@ RDEPENDS_${PN} += "gstreamer1.0-plugins-base-app gstreamer1.0-plugins-base-playb
 
 TUNE_CCARGS_remove = "-fno-omit-frame-pointer -fno-optimize-sibling-calls"
 
-COBALT_PLATFORM ?= ""
-COBALT_PLATFORM_arm ?= "rdk-arm"
-COBALT_PLATFORM_rpi ?= "rdk-rpi"
+def get_cobalt_platform(d):
+    target_arch = d.getVar('TARGET_ARCH', True)
+    if target_arch == 'aarch64':
+        return 'rdk-arm64'
+    elif "rpi" in d.getVar('MACHINEOVERRIDES', True):
+        return 'rdk-rpi'
+    elif target_arch == 'arm':
+        return 'rdk-arm'
+    else:
+        bb.fatal("Unsupported target architecture: {}".format(target_arch))
+
+COBALT_PLATFORM ?= "${@get_cobalt_platform(d)}"
 COBALT_BUILD_TYPE ?= "${@bb.utils.contains('DISTRO_FEATURES', 'cobalt-qa', 'qa', 'gold', d)}"
 
 PACKAGECONFIG ?= "cryptography ${COBALT_BUILD_TYPE}"
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'opencdm', 'opencdm', '', d)}"
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'thunder_security_disable', '', 'securityagent', d)}"
-PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'cobalt-evergreen-full', '', 'lite', d)}"
 
 PACKAGECONFIG[opencdm]       = "rdk_enable_ocdm=true,rdk_enable_ocdm=false,,"
 PACKAGECONFIG[securityagent] = "rdk_enable_securityagent=true,rdk_enable_securityagent=false,,"
 PACKAGECONFIG[cryptography]  = "rdk_enable_cryptography=true,rdk_enable_cryptography=false,,"
-PACKAGECONFIG[lite]          = "sb_evergreen_compatible_enable_lite=true,sb_evergreen_compatible_enable_lite=false,,"
 PACKAGECONFIG[qa]            = ",,nodejs-native,"
 PACKAGECONFIG[gold]          = ""
 PACKAGECONFIG[nplb]          = ""
 
 GN_ARGS_EXTRA ?= ""
 GN_ARGS_EXTRA_append = " sb_is_evergreen_compatible=true"
-GN_ARGS_EXTRA_append = " rdk_arm_call_convention=\"${@bb.utils.contains('TUNE_FEATURES', 'callconvention-hard', 'hardfp', 'softfp', d)}\""
+GN_ARGS_EXTRA_append_arm = " rdk_arm_call_convention=\"${@bb.utils.contains('TUNE_FEATURES', 'callconvention-hard', 'hardfp', 'softfp', d)}\""
 GN_ARGS_EXTRA_append = " ${PACKAGECONFIG_CONFARGS}"
 
 inherit python3native pkgconfig breakpad-wrapper
