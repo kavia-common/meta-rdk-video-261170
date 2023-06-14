@@ -17,11 +17,20 @@ CXXFLAGS_append += " -std=c++17"
 DEPENDS += "safec-common-wrapper"
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 
-inherit pkgconfig syslog-ng-config-gen
+inherit pkgconfig syslog-ng-config-gen logrotate
 SYSLOG-NG_FILTER = "netsrvmgr"
 SYSLOG-NG_SERVICE_netsrvmgr = "netsrvmgr.service"
 SYSLOG-NG_DESTINATION_netsrvmgr = "netsrvmgr.log"
 SYSLOG-NG_LOGRATE_netsrvmgr = "high"
+
+LOGROTATE_NAME="netsrvmgr"
+LOGROTATE_LOGNAME_netsrvmgr="netsrvmgr.log"
+#HDD_ENABLE
+LOGROTATE_SIZE_netsrvmgr="512000"
+LOGROTATE_ROTATION_netsrvmgr="3"
+#HDD_DISABLE
+LOGROTATE_SIZE_MEM_netsrvmgr="512000"
+LOGROTATE_ROTATION_MEM_netsrvmgr="3"
 
 CXXFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' `pkg-config --cflags libsafec`', ' -fPIC', d)}"
 CXXFLAGS_append_client = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' `pkg-config --cflags libsafec`', ' -fPIC', d)}"

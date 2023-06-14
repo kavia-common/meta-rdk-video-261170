@@ -24,11 +24,20 @@ do_compile[noexec] = "1"
 
 RDEPENDS_${PN}-dev = ""
 
-inherit systemd coverity syslog-ng-config-gen
+inherit systemd coverity syslog-ng-config-gen logrotate
 SYSLOG-NG_FILTER = "appmanager"
 SYSLOG-NG_SERVICE_appmanager = "appmanager.service"
 SYSLOG-NG_DESTINATION_appmanager = "appmanager.log"
 SYSLOG-NG_LOGRATE_appmanager = "low"
+
+LOGROTATE_NAME="appmanager"
+LOGROTATE_LOGNAME_appmanager="appmanager.log"
+#HDD_ENABLE
+LOGROTATE_SIZE_appmanager="1572864"
+LOGROTATE_ROTATION_appmanager="1"
+#HDD_DISABLE
+LOGROTATE_SIZE_MEM_appmanager="1572864"
+LOGROTATE_ROTATION_MEM_appmanager="1"
 
 do_install(){
 	

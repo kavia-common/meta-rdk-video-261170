@@ -12,7 +12,7 @@ PROVIDES = "ctrlm"
 RPROVIDES_${PN} = "ctrlm"
 
 
-inherit autotools pkgconfig ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "python3native", "pythonnative", d)} syslog-ng-config-gen
+inherit autotools pkgconfig ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "python3native", "pythonnative", d)} syslog-ng-config-gen logrotate
 SYSLOG-NG_FILTER = "ctrlm"
 SYSLOG-NG_SERVICE_ctrlm = "ctrlm-hal-rf4ce.service ctrlm-main.service"
 SYSLOG-NG_DESTINATION_ctrlm = "ctrlm_log.txt"
@@ -20,6 +20,15 @@ SYSLOG-NG_LOGRATE_ctrlm = "medium"
 
 PV = "${RDK_RELEASE}+git${SRCPV}"
 SRC_URI        = "${CMF_GIT_ROOT}/rdk/components/generic/control;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=default"
+LOGROTATE_NAME="ctrlm_log"
+LOGROTATE_LOGNAME_ctrlm_log="ctrlm_log.txt"
+#HDD_DISABLE
+LOGROTATE_SIZE_MEM_ctrlm_log="1572864"
+LOGROTATE_ROTATION_MEM_ctrlm_log="3"
+#HDD_ENABLE
+LOGROTATE_SIZE_ctrlm_log="20971520"
+LOGROTATE_ROTATION_ctrlm_log="25"
+
 SRC_URI_append = " file://ctrlm-main.service"
 SRC_URI_append = " file://1_rf4ce.conf"
 SRC_URI_append = " file://ctrlm-hal-rf4ce.service"

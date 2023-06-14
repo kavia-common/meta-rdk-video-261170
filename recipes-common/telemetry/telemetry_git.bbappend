@@ -1,9 +1,17 @@
-inherit syslog-ng-config-gen
+inherit syslog-ng-config-gen logrotate
 SYSLOG-NG_FILTER = "telemetry2_0"
 SYSLOG-NG_SERVICE_telemetry2_0 = "telemetry2_0.service"
 SYSLOG-NG_DESTINATION_telemetry2_0 = "telemetry2_0.txt.0"
 SYSLOG-NG_LOGRATE_telemetry2_0 = "high"
 
+LOGROTATE_NAME="telemetry2"
+LOGROTATE_LOGNAME_telemetry2="telemetry2_0.txt.0"
+#HDD_ENABLE
+LOGROTATE_SIZE_telemetry2="512000"
+LOGROTATE_ROTATION_telemetry2="3"
+#HDD_DISABLE
+LOGROTATE_SIZE_MEM_telemetry2="512000"
+LOGROTATE_ROTATION_MEM_telemetry2="3"
 
 DEPENDS += " webconfig-framework mountutils libsyswrapper"
 

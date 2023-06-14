@@ -11,7 +11,7 @@ LDFLAGS += "-lsystemd"
 
 RDEPENDS_${PN} = "iarm-event-sender"
 
-inherit syslog-ng-config-gen
+inherit syslog-ng-config-gen logrotate
 SYSLOG-NG_FILTER = "xupnp xcal-device"
 SYSLOG-NG_SERVICE_xupnp = "xupnp.service"
 SYSLOG-NG_DESTINATION_xupnp = "xdiscovery.log"
@@ -19,6 +19,20 @@ SYSLOG-NG_LOGRATE_xupnp = "medium"
 SYSLOG-NG_SERVICE_xcal-device = "xcal-device.service"
 SYSLOG-NG_DESTINATION_xcal-device = "xdevice.log"
 SYSLOG-NG_LOGRATE_xcal-device = "medium"
+
+LOGROTATE_NAME="xdevice xdiscovery"
+LOGROTATE_LOGNAME_xdevice="xdevice.log"
+LOGROTATE_LOGNAME_xdiscovery="xdiscovery.log"
+#HDD_ENABLE
+LOGROTATE_SIZE_xdevice="512000"
+LOGROTATE_ROTATION_xdevice="3"
+LOGROTATE_SIZE_xdiscovery="1572864"
+LOGROTATE_ROTATION_xdiscovery="3"
+#HDD_DISABLE
+LOGROTATE_SIZE_MEM_xdevice="512000"
+LOGROTATE_ROTATION_MEM_xdevice="3"
+LOGROTATE_SIZE_MEM_xdiscovery="1572864"
+LOGROTATE_ROTATION_MEM_xdiscovery="3"
 
 do_install_append() {
         install -d ${D}${systemd_unitdir}/system ${D}${sysconfdir} ${D}${sysconfdir}/Xupnp
