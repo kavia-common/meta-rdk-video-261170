@@ -73,8 +73,9 @@ CPPFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'wifi', bb.utils.contains('
 
 do_install_append() {
         install -d ${D}${bindir}
-        install -d ${D}${sysconfdir}
+        install -d ${D}${sysconfdir}/netsrvmgr
         install -d ${D}${systemd_unitdir}/system
+        install -d ${D}${base_libdir}/rdk
 
         sed -i '/CONNECTIVITY_ENDPOINT_1/c CONNECTIVITY_ENDPOINT_1=${CONNECTIVITY_ENDPOINT_1}' ${S}/conf/netsrvmgr.conf
         sed -i '/CONNECTIVITY_ENDPOINT_2/c CONNECTIVITY_ENDPOINT_2=${CONNECTIVITY_ENDPOINT_2}' ${S}/conf/netsrvmgr.conf
@@ -86,7 +87,9 @@ do_install_append() {
 
         install -m 0644 ${S}/conf/netsrvmgr.conf ${D}${sysconfdir}
         install -m 0644 ${S}/conf/netsrvmgr_Telemetry_LoggingParams.json ${D}${sysconfdir}
-        
+        install -m 0755 ${S}/udhcpc.script ${D}${sysconfdir}/netsrvmgr/
+        install -m 0644 ${S}/udhcpc_interface@.service ${D}${systemd_unitdir}/system
+
         install -m 0644 ${S}/netsrvmgr.service ${D}${systemd_unitdir}/system
 
         if ${@bb.utils.contains('DISTRO_FEATURES', 'USE_WIFI_HAL_GENERIC', 'true', 'false', d)}; then
@@ -105,7 +108,6 @@ do_install_append() {
             sed -i "s/\(CONFIG_DISABLE_CONNECTIVITY_TEST=\).*/\1$PNI_CONFIG_DISABLE_CONNECTIVITY_TEST/" ${D}${systemd_unitdir}/system/pni_controller.service
             sed -i "s/\(CONFIG_ALLOW_PNI_TO_DISABLE_WIFI=\).*/\1$PNI_CONFIG_ALLOW_PNI_TO_DISABLE_WIFI/" ${D}${systemd_unitdir}/system/pni_controller.service
 
-            install -d ${D}${base_libdir}/rdk
             install -m 0755 ${S}/pni_controller.sh ${D}${base_libdir}/rdk/
             install -m 0755 ${S}/wifi_addr_reset.sh ${D}${base_libdir}/rdk/
             install -m 0755 ${S}/get_wifi_channel_utilization.sh ${D}${base_libdir}/rdk/
@@ -113,13 +115,16 @@ do_install_append() {
 
 }
 
-PACKAGE_BEFORE_PN += "${PN}-pni-controller ${PN}-pni-settings-loader"
+PACKAGE_BEFORE_PN += "${PN}-pni-controller ${PN}-pni-settings-loader ${PN}-single-interface-service"
 
 RDEPENDS_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'wifi', '${PN}-pni-controller ${PN}-pni-settings-loader', '', d)}"
+RDEPENDS_${PN} += "${PN}-single-interface-service"
 RDEPENDS_${PN}-pni-controller += "bash"
 RDEPENDS_${PN} += "bash"
+RDEPENDS_${PN}-single-interface-service += "bash"
 
 SYSTEMD_PACKAGES += "${@bb.utils.contains('DISTRO_FEATURES', 'wifi', '${PN}-pni-controller ${PN}-pni-settings-loader', '', d)}"
+SYSTEMD_PACKAGES += "${PN}-single-interface-service"
 
 SYSTEMD_SERVICE_${PN} += "netsrvmgr.service"
 FILES_${PN} += "${bindir}/*"
@@ -128,6 +133,11 @@ FILES_${PN} += "${sysconfdir}/netsrvmgr_Telemetry_LoggingParams.json"
 FILES_${PN} += "${systemd_unitdir}/system/netsrvmgr.service"
 FILES_${PN} += "${base_libdir}/rdk/wifi_addr_reset.sh"
 FILES_${PN} += "${base_libdir}/rdk/get_wifi_channel_utilization.sh"
+
+SYSTEMD_SERVICE_${PN}-single-interface-service += "udhcpc_interface@.service"
+SYSTEMD_AUTO_ENABLE_${PN}-single-interface-service = "disable"
+FILES_${PN}-single-interface-service += "${systemd_unitdir}/system/udhcpc_interface@.service"
+FILES_${PN}-single-interface-service += "${sysconfdir}/netsrvmgr/udhcpc.script"
 
 SYSTEMD_SERVICE_${PN}-pni-controller += "pni_controller.service"
 SYSTEMD_AUTO_ENABLE_${PN}-pni-controller = "disable"
