@@ -82,7 +82,7 @@ MFR_LIB_NAME ?= "-lRDKMfrLib"
 # export _ENABLE_WAKEUP_KEY=-D_ENABLE_WAKEUP_KEY
 # export USE_GREEN_PEAK_RF4CE_INTERFACE=-DUSE_GREEN_PEAK_RF4CE_INTERFACE
 # export _ENABLE_RESET_LOGIC=-D_ENABLE_RESET_LOGIC
-CFLAGS += "-D_ENABLE_RESET_LOGIC -D_ENABLE_WAKEUP_KEY -DENABLE_SD_NOTIFY"
+CFLAGS += "-D_ENABLE_RESET_LOGIC -D_ENABLE_WAKEUP_KEY -DENABLE_SD_NOTIFY -DDSMGR_LOGGER_ENABLED"
 
 # note: we really on 'make -e' to control LDFLAGS and CFLAGS from here. This is
 # far from ideal, but this is to workaround the current component Makefile
@@ -93,7 +93,7 @@ CFLAGS += "-D_ENABLE_RESET_LOGIC -D_ENABLE_WAKEUP_KEY -DENABLE_SD_NOTIFY"
 # green peak header files which is now residing @ rf4ce. Reference:
 # JIRA: XRE-6537.
 #
-LDFLAGS += " -lpthread -lglib-2.0 -ldbus-1 -lIARMBus -lsystemd -lsecure_wrapper -lprivilege"
+LDFLAGS += " -lrdkloggers -lpthread -lglib-2.0 -ldbus-1 -lIARMBus -lsystemd -lsecure_wrapper -lprivilege"
 CFLAGS += "-std=c++11 -fPIC -D_REENTRANT -Wall -I./include ${INCLUDE_DIRS}"
 
 CFLAGS_append_client = " -DMEDIA_CLIENT"

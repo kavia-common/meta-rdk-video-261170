@@ -50,11 +50,12 @@ INCLUDE_DIRS = " \
 
 # note: we really on 'make -e' to control LDFLAGS and CFLAGS from here. This is
 # far from ideal, but this is to workaround the current component Makefile
-LDFLAGS += "-lpthread -lglib-2.0 -L. -lIARMBus -ldl "
+LDFLAGS += "-lrdkloggers -lpthread -lglib-2.0 -L. -lIARMBus -ldl "
 CFLAGS += "-fPIC -D_REENTRANT -Wall ${INCLUDE_DIRS}"
 CFLAGS += "-DRDK_DSHAL_NAME="\""libds-hal.so.0\""""
 CFLAGS += " -DYOCTO_BUILD"
 CFLAGS += " -DDS_AUDIO_SETTINGS_PERSISTENCE"
+CFLAGS += " -DDSMGR_LOGGER_ENABLED"
 
 # added support for rfc
 CFLAGS += "-I${STAGING_INCDIR}/wdmp-c"
