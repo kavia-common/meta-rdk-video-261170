@@ -15,6 +15,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://r2/0001-SecurityUtilityApp-input-args-support.patch \
            file://r2/0001-OCDM-enhancement-for-BCOM-ocdm-adapter.patch \
            file://0001-OCDM-enhancement-for-rdk-ocdm-adapter.patch \
+           file://0001-fixing-netflix-ocdm-playback-failure.patch \
            "
 
 # Sep 29, 2022
