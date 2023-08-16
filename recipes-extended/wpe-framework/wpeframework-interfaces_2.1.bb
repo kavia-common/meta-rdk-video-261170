@@ -16,6 +16,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r2/0001-RDK-40478-Run-AirplayDaemon-as-thunder-plugin.patch \
            file://r2/0001-Add-TextToSpeech-Interface.patch \
            file://0001-add-PersistLoadWatermark.patch \
+           file://r2/0110-OMWAPPI-910-Increase-subsamples-limit-for-4k-content_new.patch \
            "
 
 # Sep 29, 2022
