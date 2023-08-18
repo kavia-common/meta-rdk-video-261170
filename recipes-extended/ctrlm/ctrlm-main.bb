@@ -25,9 +25,6 @@ SRC_URI        = "${CMF_GIT_ROOT}/rdk/components/generic/control;protocol=${CMF_
 SRC_URI_append = " file://ctrlm-main.service"
 SRC_URI_append = " file://1_rf4ce.conf"
 SRC_URI_append = " file://ctrlm-hal-rf4ce.service"
-SRC_URI_append = " file://restart_ctrlm.sh"
-SRC_URI_append = " file://ctrlm_db_dump.sh"
-SRC_URI_append = " file://ctrlm_sig_quit.sh"
 
 RECIPEDIR := "${THISDIR}/files"
 
@@ -36,11 +33,7 @@ SRCREV_FORMAT = "ctrlm-main"
 
 S = "${WORKDIR}/git"
 
-FILES_${PN} += "${systemd_unitdir}/system/ctrlm-main.service \
-                /usr/local/bin/restart_ctrlm.sh \
-                /usr/local/bin/ctrlm_db_dump.sh \
-                /usr/local/bin/ctrlm_sig_quit.sh \
-               "
+FILES_${PN} += "${systemd_unitdir}/system/ctrlm-main.service "
 FILES_${PN} += "${@bb.utils.contains('EXTRA_OECONF', '--enable-rf4ce', '${systemd_unitdir}/system/ctrlm-main.service.d/1_rf4ce.conf', '', d)}"
 
 SYSTEMD_PACKAGES += " ctrlm-main"
@@ -222,9 +215,6 @@ do_install_append() {
     fi
 
     install -d ${D}/usr/local/bin
-    install -m 0744 ${RECIPEDIR}/restart_ctrlm.sh ${D}/usr/local/bin
-    install -m 0744 ${RECIPEDIR}/ctrlm_db_dump.sh ${D}/usr/local/bin
-    install -m 0744 ${RECIPEDIR}/ctrlm_sig_quit.sh ${D}/usr/local/bin
 }
 
 addtask clean_oem_config after do_unpack before do_configure
