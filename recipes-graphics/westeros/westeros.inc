@@ -6,8 +6,8 @@ SRC_URI = "${WESTEROS_URI}"
 SRCREV = "${WESTEROS_SRCREV}"
 
 WESTEROS_URI ?= "${CMF_GIT_ROOT}/components/opensource/westeros;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_MASTER_BRANCH};name=westeros"
-# Tip of westeros master as of July 13, 2023
-WESTEROS_SRCREV = "1be43ad7d8c50bd752b79384c2d0ea9b1faf14ae"
+# Tip of westeros master as of Aug 14, 2023
+WESTEROS_SRCREV = "7a360aeba315725003e86f339bb06e629aa7353e"
 
 LICENSE_LOCATION ?= "${S}/LICENSE"
 LIC_FILES_CHKSUM = "file://${LICENSE_LOCATION};md5=8fb65319802b0c15fc9e0835350ffa02"
