@@ -118,7 +118,8 @@ do_install_append() {
     if ${@bb.utils.contains('PACKAGECONFIG', 'nplb', 'true', 'false', d)}; then
         install -m 0755 out/${COBALT_PLATFORM}_devel/nplb ${D}${bindir}
         install -m 0755 out/${COBALT_PLATFORM}_devel/nplb_evergreen_compat_tests ${D}${bindir}
-        cp -arv --no-preserve=ownership out/${COBALT_PLATFORM}_devel/content ${D}${datadir}/
+        install -d ${D}${datadir}/content/data/test
+        cp -arv --no-preserve=ownership out/${COBALT_PLATFORM}_devel/content/data/test ${D}${datadir}/content/data/
     fi
 }
 
@@ -129,3 +130,11 @@ FILES_${PN} += "${datadir}/content/*"
 FILES_SOLIBSDEV = ""
 INSANE_SKIP_${PN} += "dev-so"
 INSANE_SKIP_${PN}-dbg += "dev-so"
+
+PACKAGES =+ "${PN}-nplb"
+PROVIDES += "${PN}-nplb"
+FILES_${PN}-nplb  = "${bindir}/nplb*"
+
+PACKAGES =+ "${PN}-nplb-test-data"
+PROVIDES += "${PN}-nplb-test-data"
+FILES_${PN}-nplb-test-data = "${datadir}/content/data/test/*"
