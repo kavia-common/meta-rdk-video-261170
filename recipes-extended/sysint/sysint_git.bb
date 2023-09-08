@@ -434,6 +434,10 @@ do_install_append_container() {
         install -m 0644 ${S}/../systemd_units/lxc-usb-event-trigger.path ${D}${systemd_unitdir}/system
 }
 
+do_install_append_lxcsecure() {
+        install -m 0644 ${S}/../systemd_units/netflix-download-lxc.path ${D}${systemd_unitdir}/system
+}
+
 do_install_append_rdkzram() {
         install -m 0755 ${S}/../lib/rdk/init-zram.sh ${D}${base_libdir}/rdk
         install -m 0644 ${S}/../systemd_units/zram.service ${D}${systemd_unitdir}/system
@@ -531,6 +535,8 @@ SYSTEMD_SERVICE_${PN}_append_mediaclient = " ip-setup-monitor.service"
 SYSTEMD_SERVICE_${PN}_append_container = " xre-dump-log.path"
 SYSTEMD_SERVICE_${PN}_append_container = " lxc-usb-event-trigger.service"
 SYSTEMD_SERVICE_${PN}_append_container = " lxc-usb-event-trigger.path"
+
+SYSTEMD_SERVICE_${PN}_append_lxcsecure = " netflix-download-lxc.path"
 
 SYSTEMD_SERVICE_${PN}_append_hybrid = " htmldiag-pre.service"
 
