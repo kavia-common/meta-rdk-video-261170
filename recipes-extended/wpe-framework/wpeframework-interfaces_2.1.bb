@@ -16,6 +16,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://0001-add-PersistLoadWatermark.patch \
            file://r2/0110-OMWAPPI-910-Increase-subsamples-limit-for-4k-content_new.patch \
            file://r2/hdrtypes_displayinfo_R2.patch \
+           file://r2/0001-Add-a-new-metrics-punch-through-on-the-OCDM-interface_2.1.patch \
            "
 
 # Sep 11, 2023
