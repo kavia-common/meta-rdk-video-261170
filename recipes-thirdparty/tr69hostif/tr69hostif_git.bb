@@ -18,7 +18,6 @@ DEPENDS = "iarmbus iarmmgrs e2fsprogs libsoup-2.4 libsyswrapper yajl \
 	  "
 DEPENDS_append = " rdk-logger libparodus parodus"
 DEPENDS_append_client = " netsrvmgr"
-DEPENDS_append_client = "${@bb.utils.contains('DISTRO_FEATURES', 'tr69agent',' tr69agent-headers','', d)}"
 
 DEPENDS += "safec-common-wrapper"
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
@@ -93,12 +92,10 @@ INCLUDE_DIRS += "\
 	-I${PKG_CONFIG_SYSROOT_DIR}/usr/include/rdk/iarmmgrs/power \
 	-I${PKG_CONFIG_SYSROOT_DIR}/usr/include/rdk/iarmmgrs-hal \
 	-I${PKG_CONFIG_SYSROOT_DIR}/usr/include \
-	-I${PKG_CONFIG_SYSROOT_DIR}/usr/include/rdk/tr69agent \
 	"
 
 CPPFLAGS += "${INCLUDE_DIRS}"
 CPPFLAGS_append_client = " -DMEDIA_CLIENT "
-CPPFLAGS_append_client = " ${@bb.utils.contains('DISTRO_FEATURES', 'tr69agent',' -DTR69AGENT_SUPPORT ','', d)}"
 # C++11 is required
 CXXFLAGS += "-std=c++11"
 CXXFLAGS += " -DYAJL_V2"

@@ -347,7 +347,6 @@ do_install_append_hybrid() {
         rm -f ${D}${base_libdir}/rdk/isMocaNetworkUp.sh
         rm -f ${D}${base_libdir}/rdk/firmwareDwnld.sh
         rm -f ${D}${base_libdir}/rdk/firmwareDwnld_Wifi.sh
-        rm -f ${D}${base_libdir}/rdk/tr69FWDnld.sh
 
         install -D -m 0644 ${S}/../systemd_units/update-device-details.conf ${D}${systemd_unitdir}/system/update-device-details.service.d/update-device-details.conf
         if [ "${STG_TYPE}" != "SDCARD" ]; then
@@ -415,8 +414,6 @@ do_install_append_client() {
             mv ${D}${base_libdir}/rdk/iptables_init_xi ${D}${base_libdir}/rdk/iptables_init
         fi
         sed -i '/moca.service/d' ${D}${systemd_unitdir}/system/iptables.service
-
-	install -m 0755 ${S}/../etc/init.d/tr69-agent ${D}${sysconfdir}
 
 	# Remove script to get mocaIndex for syssnmpagent
         rm -f ${D}${base_libdir}/rdk/getMocaIndex.sh
