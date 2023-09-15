@@ -38,6 +38,9 @@ SYSLOG-NG_SERVICE_applications_append_hybrid = " udhcp.service "
 SYSLOG-NG_SERVICE_dropbear = "dropbear.service"
 SYSLOG-NG_DESTINATION_dropbear = "dropbear.log"
 SYSLOG-NG_LOGRATE_dropbear = "medium"
+SYSLOG-NG_SERVICE_checkforinterface = "checkforinterface.service"
+SYSLOG-NG_DESTINATION_checkforinterface = "dropbear.log"
+SYSLOG-NG_LOGRATE_checkforinterface = "medium"
 SYSLOG-NG_SERVICE_systemd = "init.scope"
 SYSLOG-NG_DESTINATION_systemd = "system.log"
 SYSLOG-NG_LOGRATE_systemd = "high"
@@ -367,6 +370,8 @@ do_install_append_client() {
 	install -m 0644 ${S}/../systemd_units/ntp-event.path ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/../systemd_units/ntp-time-checker.service ${D}${systemd_unitdir}/system
 	install -m 0644 ${S}/../systemd_units/dropbear_mediaclient.service ${D}${systemd_unitdir}/system/dropbear.service
+        install -m 0644 ${S}/../systemd_units/checkforinterface.service ${D}${systemd_unitdir}/system
+
         if [ "${WIFI_ENABLED}" = "false" ] ; then
           install -m 0644 ${S}/../systemd_units/eth-connection-stats.service ${D}${systemd_unitdir}/system
           install -m 0644 ${S}/../systemd_units/eth-connection-stats.timer ${D}${systemd_unitdir}/system
@@ -522,6 +527,7 @@ SYSTEMD_SERVICE_${PN}_append_client = " dnsmerge-upnp.path"
 SYSTEMD_SERVICE_${PN}_append_client = " dnsmerge@.service"
 SYSTEMD_SERVICE_${PN}_append_client = " ${@bb.utils.contains('DISTRO_FEATURES', 'flex2_rdk', 'dnsmerge-dibbler.path', ' ', d)}"
 SYSTEMD_SERVICE_${PN}_append_client = " schedule_maintenance.service"
+SYSTEMD_SERVICE_${PN}_append_client = " checkforinterface.service"
 
 SYSTEMD_SERVICE_${PN}_append_mediaclient = " ip-setup-monitor.service"
 
