@@ -13,7 +13,7 @@ Index: git/interfaces/ITextToSpeech.h
 ===================================================================
 --- /dev/null
 +++ git/interfaces/ITextToSpeech.h
-@@ -0,0 +1,123 @@
+@@ -0,0 +1,125 @@
 +
 +#ifndef __ITEXTTOSPEECH_H
 +#define __ITEXTTOSPEECH_H
@@ -97,6 +97,7 @@ Index: git/interfaces/ITextToSpeech.h
 +        virtual uint32_t SetFallbackText(const string scenario,const string value) = 0;
 +        virtual uint32_t SetAPIKey(const string apikey) = 0;
 +        virtual uint32_t SetPrimaryVolDuck(const uint8_t prim) = 0;
++        virtual uint32_t SetACL(const string method,const string apps) = 0;
 +
 +        // @brief Retrieve tts configuration attributes
 +        // @param config tts configuration
@@ -108,10 +109,11 @@ Index: git/interfaces/ITextToSpeech.h
 +        virtual uint32_t ListVoices(const string language,RPC::IStringIterator*& voices/* @out */) const = 0;
 +
 +        // @brief Speaks text provided
-+        // @param text for conversion
++        // @param callsign for conversion
++        // @param text of the app
 +        // @param speechid returns id for the text
 +        // @param status return status
-+        virtual uint32_t Speak(const string text,uint32_t &speechid/* @out */,TTSErrorDetail &status/* @out */) = 0;
++        virtual uint32_t Speak(const string callsign,const string text,uint32_t &speechid/* @out */,TTSErrorDetail &status/* @out */) = 0;
 +
 +        // @brief Cancel the speech
 +        // @param speechid id of text to be cancelled
