@@ -58,7 +58,7 @@ PACKAGECONFIG[moca] = "--enable-rdk-moca-hal=yes,--enable-rdk-moca-hal=no,,"
 PACKAGECONFIG[wifi] = "--enable-rdk-wifi-hal=yes,--enable-rdk-wifi-hal=no,virtual/wifi-hal,virtual/wifi-hal"
 PACKAGECONFIG[lostfound] = "--enable-lost-found=yes,--enable-lost-found=no,lostandfound,lostandfound"
 PACKAGECONFIG[telemetry_2_0] = "--enable-telemetry_2_0=yes,--enable-telemetry_2_0=no,telemetry,telemetry"
-EXTRA_OECONF_append_client = " --enable-nlmonitor --enable-iarm --enable-route-support"
+EXTRA_OECONF_append_client = " --enable-nlmonitor --enable-iarm --enable-route-support=no"
 EXTRA_OECONF_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'WIFI_CLIENT_ROAMING', ' --enable-client-roaming', '', d)}"
 BREAKPAD_BIN_append = " netsrvmgr"
 inherit autotools systemd pkgconfig coverity
