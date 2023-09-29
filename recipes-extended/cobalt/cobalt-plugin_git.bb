@@ -6,7 +6,7 @@ require starboard_revision.inc
 
 TOOLCHAIN = "gcc"
 
-SRC_URI = "${STARBOARD_SRC_URI};protocol=${CMF_GIT_PROTOCOL};branch=master"
+SRC_URI = "${STARBOARD_SRC_URI};protocol=${CMF_GIT_PROTOCOL};nobranch=1"
 
 SRCREV = "${STARBOARD_SRCREV}"
 
@@ -32,9 +32,7 @@ def get_cobalt_config(d):
        return 'libcobalt'
     if bb.utils.contains('DISTRO_FEATURES', 'cobalt-evergreen-full', True, False, d):
        return 'evegreencompatible'
-    if bb.utils.contains('DISTRO_FEATURES', 'cobalt_enable_evergreen_lite', True, False, d):
-       return 'evegreencompatible evegreenlite'
-    return 'libcobalt'
+    return 'evegreencompatible evegreenlite'
 
 PACKAGECONFIG_append = " ${@get_cobalt_config(d)}"
 

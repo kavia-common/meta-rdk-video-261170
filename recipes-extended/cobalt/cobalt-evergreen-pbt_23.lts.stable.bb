@@ -1,5 +1,5 @@
 SUMMARY = "Evergreen Cobalt Core library."
-HOMEPAGE = "https://cobalt.googlesource.com/"
+HOMEPAGE = "https://cobalt.dev"
 
 LICENSE = "BSD-3-Clause"
 # See https://github.com/youtube/cobalt/blob/master/LICENSE for governing license.

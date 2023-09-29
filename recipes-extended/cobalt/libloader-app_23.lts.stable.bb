@@ -1,5 +1,5 @@
 SUMMARY = "Evergreen Cobalt loader_app library."
-HOMEPAGE = "https://cobalt.googlesource.com/"
+HOMEPAGE = "https://cobalt.dev"
 
 LICENSE = "BSD-3-Clause & Apache-2.0-with-LLVM-exception"
 LIC_FILES_CHKSUM = " \
@@ -11,7 +11,7 @@ require starboard_revision.inc
 
 TOOLCHAIN = "gcc"
 
-SRC_URI  = "git://cobalt.googlesource.com/cobalt.git;protocol=https;name=cobalt;branch=23.lts.stable"
+SRC_URI  = "git://github.com/youtube/cobalt.git;protocol=https;name=cobalt;branch=23.lts.stable"
 SRC_URI += "${STARBOARD_SRC_URI};protocol=${CMF_GIT_PROTOCOL};destsuffix=starboard;name=starboard;branch=master"
 SRC_URI += "file://23/0001-Include-RDK-platforms.patch"
 SRC_URI += "file://23/0002-Fix-crashpad-build.patch"
