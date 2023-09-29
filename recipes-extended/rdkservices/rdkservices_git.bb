@@ -29,8 +29,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            file://0002-Adding-Support-For-R4.patch \
           "
 
-# Sep 28 2023
-SRCREV = "dbbc795d504b97af100a0cb3b3b41a61385d1cc1"
+# Sep 29 2023
+SRCREV = "4356a4f3fd61887cb5df93abc9c5182aee48c3f3"
 
 TOOLCHAIN = "gcc"
 EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4', ' -DUSE_THUNDER_R4=ON', '', d)}"
