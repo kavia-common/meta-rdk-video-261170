@@ -36,6 +36,7 @@ SRC_URI += "file://r4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch \
             file://r4/DELIA-56519_wpeframework_fix_R4.patch \
             file://r4/R4.3.2_Wait_for_Open_in_Communication_Channel.patch \
             file://r4/RDKTV-24021.patch \
+            file://r4/ONEM-31782_R4.patch \
             "
 
 inherit systemd update-rc.d pythonnative
