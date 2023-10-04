@@ -183,6 +183,7 @@ MONITOR_PLUGIN_ARGS                ?= " \
 "
 
 EXTRA_OECMAKE += " \
+    -DPYTHON_EXECUTABLE=${STAGING_BINDIR_NATIVE}/python3-native/python3 \
     -DBUILD_REFERENCE=${SRCREV} \
     -DBUILD_SHARED_LIBS=ON \
     -DSECAPI_LIB=sec_api \

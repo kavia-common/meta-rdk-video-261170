@@ -37,6 +37,7 @@ SRC_URI += "file://r4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch \
             file://r4/R4.3.2_Wait_for_Open_in_Communication_Channel.patch \
             file://r4/RDKTV-24021.patch \
             file://r4/ONEM-31782_R4.patch \
+            file://r4/linking_messaging_library.patch \
             "
 
 inherit systemd update-rc.d pythonnative
@@ -112,8 +113,6 @@ EXTRA_OECMAKE += " \
     -DPYTHON_EXECUTABLE=${STAGING_BINDIR_NATIVE}/python3-native/python3 \
     -DIDLE_TIME=${WPEFRAMEWORK_IDLE_TIME} \
     -DTHREADPOOL_COUNT=${WPEFRAMEWORK_THREADPOOL_COUNT} \
-    -DEXCEPTION_CATCHING=ON \
-    -DWARNING_REPORTING=ON \
     -DHIDE_NON_EXTERNAL_SYMBOLS=OFF \
     -DEXIT_REASONS=${WPEFRAMEWORK_EXIT_REASONS} \
     -DMESSAGING=ON \
