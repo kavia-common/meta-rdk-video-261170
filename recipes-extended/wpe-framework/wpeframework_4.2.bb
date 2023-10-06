@@ -120,6 +120,8 @@ EXTRA_OECMAKE += " \
     -DUMASK=001 \
 "
 
+EXTRA_OECMAKE += " -DLEGACY_CONFIG_GENERATOR=OFF"
+
 do_install_append() {
     if ${@bb.utils.contains("DISTRO_FEATURES", "systemd", "true", "false", d)}
     then
