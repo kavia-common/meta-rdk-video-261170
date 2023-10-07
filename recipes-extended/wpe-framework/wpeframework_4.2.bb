@@ -38,6 +38,7 @@ SRC_URI += "file://r4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch \
             file://r4/RDKTV-24021.patch \
             file://r4/ONEM-31782_R4.patch \
             file://r4/linking_messaging_library.patch \
+            file://r4/Enable_Thunder_Logging_R4.patch \
             "
 
 inherit systemd update-rc.d pythonnative
