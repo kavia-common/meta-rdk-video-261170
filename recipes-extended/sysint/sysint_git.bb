@@ -114,7 +114,6 @@ do_install() {
 	install -m 0644 ${S}/../etc/*.properties ${D}${sysconfdir}
 	install -m 0644 ${S}/../etc/*.conf ${D}${sysconfdir}
         install -m 0644 ${S}/../etc/env_setup.sh ${D}${sysconfdir}
-	install -m 0755 ${S}/../lib/rdk/zcip.script ${D}${sysconfdir}
 
 	install -d ${D}/var/spool/cron
 
@@ -251,6 +250,9 @@ do_install() {
         rm -rf ${D}${base_libdir}/rdk/runSnmp.sh
         rm -rf ${D}${base_libdir}/rdk/runRMFStreamer
         rm -rf ${D}${base_libdir}/rdk/runVodClientApp
+        rm -rf ${D}${base_libdir}/rdk/zcip.sh
+        rm -rf ${D}${base_libdir}/rdk/zcip.script
+
 	#
         # removing unused files for comcast component
         rm -rf ${D}${base_libdir}/rdk/adddefaultgateway.sh
@@ -362,7 +364,6 @@ do_install_append_client() {
         install -d ${D}/HrvInitScripts
         ln -sf /lib/rdk/hrvInitCleanup.sh ${D}/HrvInitScripts/
         install -m 0644 ${S}/../systemd_units/dibbler_client.service ${D}${systemd_unitdir}/system/dibbler.service
-	install -m 0644 ${S}/../systemd_units/virtual-moca-iface.service ${D}${systemd_unitdir}/system
 	install -m 0644 ${S}/../systemd_units/restart-timesyncd.service ${D}${systemd_unitdir}/system
 	install -m 0644 ${S}/../systemd_units/restart-timesyncd.path ${D}${systemd_unitdir}/system
 	install -m 0644 ${S}/../systemd_units/ntp-event.service ${D}${systemd_unitdir}/system
@@ -511,7 +512,6 @@ SYSTEMD_SERVICE_${PN}_append_hybrid = " lightsleep.service"
 SYSTEMD_SERVICE_${PN}_append_hybrid = " lightsleep.path"
 SYSTEMD_SERVICE_${PN}_append_client = " dibbler.service"
 SYSTEMD_SERVICE_${PN}_append_client = " ip-setup-monitor.service"
-SYSTEMD_SERVICE_${PN}_append_client = " virtual-moca-iface.service"
 SYSTEMD_SERVICE_${PN}_append_client = " rdnssd.service"
 SYSTEMD_SERVICE_${PN}_append_client = " restart-timesyncd.path"
 SYSTEMD_SERVICE_${PN}_append_client = " ntp-event.service"
