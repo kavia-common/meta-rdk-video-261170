@@ -5,7 +5,7 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
 DEPENDS = "systemd"
 
-SRC_URI = "${RDK_COMPONENTS_ROOT_GIT}/generic/thunderstartupservices/generic;protocol=${RDK_GIT_PROTOCOL};branch=stable2 \
+SRC_URI = "${RDK_COMPONENTS_ROOT_GIT}/generic/thunderstartupservices/generic;protocol=${RDK_GIT_PROTOCOL};branch=${RDK_GIT_BRANCH} \
     file://0001-add-dependencies.patch;patchdir=${WORKDIR}/git \
 "
 
@@ -13,7 +13,9 @@ SRCREV = "${AUTOREV}"
 S = "${WORKDIR}/git/systemd/system"
 
 SERVICES_COMMON = "\
+    wpeframework-avinput.service \
     wpeframework-deviceinfo.service \
+    wpeframework-authservice.service \
     wpeframework-deviceprovisioning.service \
     wpeframework-displayinfo.service \
     wpeframework-eastereggs.service \
