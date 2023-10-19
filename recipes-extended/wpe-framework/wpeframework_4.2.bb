@@ -59,6 +59,9 @@ PACKAGECONFIG ?= " \
 
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'DOBBY_CONTAINERS','processcontainers processcontainers_dobby', '',d)}"
 
+PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'thunder_startup_services', 'com pluginactivator', '', d)}"
+PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'wpeframework_systemd_notify', 'sdnotify', '', d)}"
+
 # Buildtype
 # Maybe we need to couple this to a Yocto feature
 PACKAGECONFIG[debug]          = "-DCMAKE_BUILD_TYPE=Debug,,"
@@ -82,6 +85,12 @@ PACKAGECONFIG[processcontainers_dobby]    = "-DPROCESSCONTAINERS_DOBBY=ON,,dobby
 PACKAGECONFIG[websource]       = "-DPLUGIN_WEBSERVER=ON,,"
 PACKAGECONFIG[webkitbrowser]   = "-DPLUGIN_WEBKITBROWSER=ON,,"
 PACKAGECONFIG[websocket]       = "-DWEBSOCKET=ON,,"
+
+PACKAGECONFIG[com] = "-DCOM=ON,,,"
+PACKAGECONFIG[pluginactivator] = "-DBUILD_PLUGIN_ACTIVATOR=ON,,,"
+PACKAGECONFIG[sdnotify] = ",,systemd,"
+
+SRC_URI += "${@bb.utils.contains('PACKAGECONFIG', 'sdnotify', 'file://wpeframework-sd_notify.patch ', '', d)}"
 
 # FIXME, determine this a little smarter
 # Provision event is required for libprovision and provision plugin
@@ -142,6 +151,12 @@ do_install_append() {
 
     install -d ${D}${sysconfdir}/wpeframework
     install -m 0644 ${WORKDIR}/WPEFramework.env ${D}${sysconfdir}/wpeframework
+}
+
+do_install_append() {
+    if [ "${@bb.utils.contains('PACKAGECONFIG', 'sdnotify', 'true', 'false', d)}" = "true" ]; then
+        sed -i -e 's/\[Service\]/\[Service\]\nType=notify/' ${D}${systemd_system_unitdir}/wpeframework.service
+    fi
 }
 
 SYSTEMD_SERVICE_${PN} = "wpeframework.service"
