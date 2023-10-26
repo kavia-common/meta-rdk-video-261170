@@ -30,7 +30,7 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
           "
 
 # Oct 27 2023
-SRCREV = "fac2272a7c1d8d6b0884a961f400be6e0c20b141"
+SRCREV = "b1145354f46791e2e1f70002373d3ba97aeb586f"
 
 TOOLCHAIN = "gcc"
 EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4', ' -DUSE_THUNDER_R4=ON', '', d)}"
