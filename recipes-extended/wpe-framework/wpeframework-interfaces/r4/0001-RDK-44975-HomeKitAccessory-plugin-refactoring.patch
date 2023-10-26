@@ -1,0 +1,393 @@
+Index: git/interfaces/Ids.h
+===================================================================
+--- git.orig/interfaces/Ids.h
++++ git/interfaces/Ids.h
+@@ -347,6 +347,8 @@ namespace Exchange {
+         ID_AIRPLAY_NOTIFICATION                      = ID_AIRPLAY +1,
+         ID_AIRPLAYDAEMON                             = ID_AIRPLAY +2,
+         ID_AIRPLAYDAEMON_NOTIFICATION                = ID_AIRPLAY +3,
++	ID_HOMEKITTV				     = ID_AIRPLAY +4,
++	ID_HOMEKITTV_NOTIFICATION	             = ID_AIRPLAY +5,
+ 
+         ID_WATERMARK                                 = 0x00000500,
+         ID_WATERMARK_NOTIFICATION                    = ID_WATERMARK +1
+Index: git/interfaces/IHomeKitTV.h
+===================================================================
+--- /dev/null
++++ git/interfaces/IHomeKitTV.h
+@@ -0,0 +1,43 @@
++#pragma once
++
++#include "Module.h"
++
++namespace WPEFramework {
++    namespace Exchange {
++
++        struct EXTERNAL IHomeKitTV : virtual public Core::IUnknown {
++            enum { ID = ID_HOMEKITTV};
++
++            virtual ~IHomeKitTV() { }
++
++            enum foregroundreason : uint16_t {
++                AIRPLAY_FROM_HOME_BUTTON = 1,
++                AIRPLAY_INPUT_SOURCE = 2
++            };
++            enum state : uint16_t {
++                STARTED = 1,
++                STOPPED = 2
++            };
++
++            struct EXTERNAL INotification : virtual public Core::IUnknown {
++                enum { ID = ID_HOMEKITTV_NOTIFICATION };
++                virtual void StateChange(const IHomeKitTV::state state) = 0;
++                virtual void Exit(const uint32_t exitCode) = 0;
++                virtual void dispatchOnAppStateChangeRequest(const string& params) = 0;
++                virtual void dispatchOnEnabledStatusChanged(const string& params) = 0;
++                virtual void dispatchOnInputSourceChanged(const string& params) = 0;
++                virtual void dispatchAirplayErrorEvent(const string& params) = 0;
++		virtual void dispatchOnConnectionStatusChanged(const string& params) = 0;
++            };
++
++            virtual void Register(IHomeKitTV::INotification* homeKitTV) = 0;
++            virtual void Unregister(IHomeKitTV::INotification* homeKitTV) = 0;
++            virtual void FactoryReset() = 0;
++            virtual uint32_t requestAppLaunch(const string& origin, const string& reason, string& result /* @out */) = 0;
++	    virtual uint32_t setCurrentInputSource(const string& inputsource /* @in */, string& response /* @out */) = 0;
++	        virtual bool getEnabledStatus() = 0;
++	        virtual bool getConnectionStatus() = 0;
++	    virtual uint32_t setAppContainerIPAddress(const string& ipaddress) = 0;
++        };
++    }
++}
+Index: git/jsonrpc/HomeKitTV.json
+===================================================================
+--- /dev/null
++++ git/jsonrpc/HomeKitTV.json
+@@ -0,0 +1,327 @@
++{
++    "$schema": "interface.schema.json",
++    "jsonrpc": "2.0",
++    "info": {
++        "title": "HomeKitTV API",
++        "class": "HomeKitTVJSONRPC",
++        "description": "HomeKitTV service JSON-RPC interface"
++    },
++    "common": {
++        "$ref": "common.json"
++    },
++    "include": {
++        "statecontrol": {
++            "$ref": "StateControl.json#"
++        }
++    },
++    "definitions": {
++        "requestapplaunch": {
++            "summary": "HomeKitTV command to bring HomeKitTV to foreground",
++            "type": "string",
++            "enum": [
++                "HomeScreenButton",
++                "InputSourceSelected"
++            ]
++        },
++        "state": {
++            "summary": "Daemon plugin state",
++            "type": "string",
++            "enum": [
++                "started",
++                "stopped"
++            ]
++        }
++    },
++    "properties": {
++        "getEnabledStatus": {
++            "summary": "Airplay On/Off",
++            "readonly": true,
++            "params": {
++                "type": "object",
++                "properties": {
++                    "enabled": {
++                        "type": "boolean",
++                        "example": true
++                    },
++                    "success": {
++                        "type": "boolean",
++                        "example": true,
++                        "description": "Indicates whether the request succeeded."
++                    }
++                },
++                "required": [
++                    "success",
++                    "enabled"
++                ]
++            },
++            "errors": [
++                {
++                    "description": "General error",
++                    "$ref": "#/common/errors/general"
++                }
++            ]
++        },
++        "getConnectionStatus": {
++            "summary": "Request whether the AirPlay capable Apple companion device is paired (true) or unpaired (false) with this HomeKit Television Accessory device.",
++            "readonly": true,
++            "params": {
++                "type": "object",
++                "properties": {
++                    "paired": {
++                        "type": "boolean",
++                        "example": true
++                    },
++                    "success": {
++                        "type": "boolean",
++                        "example": true,
++                        "description": "Indicates whether the request succeeded."
++                    }
++                },
++                "required": [
++                    "success",
++                    "paired"
++                ]
++            },
++            "errors": [
++                {
++                    "description": "General error",
++                    "$ref": "#/common/errors/general"
++                }
++            ]
++        },
++	"setAppContainerIPAddress": {
++		"summary": "Set the Airplay Application containers IP address to Daemon side",
++		"params": {
++			"type": "object",
++			"properties": {
++				"ipaddress": {
++					"description": "IP Address of Application container",
++					"type": "string",
++					"example": "127.0.0.1"
++				}
++			},
++			"required": [
++				"ipaddress"
++			]
++		},
++		"errors": [
++			{
++				"description": "General error",
++				"$ref": "#/common/errors/general"
++			}
++		]
++	}		
++    },
++    "methods": {
++        "setCurrentInputSource": {
++            "summary": "Request Airplay to set the current Input-Source",
++            "params": {
++                "type": "object",
++                "properties": {
++                    "sourceName": {
++                        "description": "Selected Input-Source using IR Remote.",
++                        "type": "string",
++                        "example": "HDMI1,AirPlay,ImmersiveUI"
++                    }
++                },
++		"required": [
++		    "sourceName"
++		]
++            },
++            "result": {
++		"type": "object",
++		"properties": {
++	             "success": {
++			  "type": "boolean",
++		          "example": true
++			}
++		    },
++		"required": [
++			"success"
++		]
++            },
++            "errors": [
++                {
++                    "description": "Airplay is unavailable",
++                    "$ref": "#/common/errors/unavailable"
++                },
++                {
++                    "description": "Command is not set",
++                    "$ref": "#/common/errors/unknownkey"
++                }
++            ]
++        },
++	"requestAppLaunch": {
++		"summary": "Requests Airplay Daemon to launch specific page of Airplay App",
++		"params": {
++			"type": "object",
++			"properties": {
++			"origin": {
++				"description": "Origin of the launch Request",
++				"type": "string",
++				"example": "EPG"
++			},
++			"reason": {
++				"description": "Reason to request Airplay app UI, e.g., to display Airplay curtain page or Airlay & HomeKit settings",
++				"type": "string",
++				"example": "HomeScreenButton"
++			}
++		},
++		"required": [
++			"origin",
++			"reason"
++		]
++	},
++	"result": {
++		"type": "object",
++		"properties": {
++			"success": {
++				"type": "boolean",
++				"example": true
++			}
++		},
++		"required": [
++			"success"
++		]
++	},
++	"errors": [
++		{
++			"description": "Airplay is unavailable",
++			"$ref": "#/common/errors/unavailable"
++		},
++		{
++			"description": "Command is not set",
++			"$ref": "#/common/errors/unknownkey"
++		}
++	]
++	}
++    },
++    "events": {
++        "onAppStateChangeRequest": {
++            "summary": "Event raised to request state change of the Airplay Application to starting-section, resuming-section, suspending-close, and stopping-destroy",
++                "params": {
++                    "type": "object",
++                    "properties": {
++			"origin": {
++			    "description": "Origin of app state change request",
++			    "type": "string",
++			    "example": "EPG, Airplay"
++			},
++			"intent": {
++			    "description": "App State change intent object",
++			    "type": "object",
++			    "properties": {
++				"action": {
++				    "description": "Intent action",
++				    "type": "string",
++				    "example": "section"
++				},
++				"data": {
++				    "description": "Intent's data",
++				    "type": "object",
++				    "properties": {
++					"sectionName": {
++					     "description": "String representing launch parameters",
++					     "type": "string",
++					     "example": "argv0:--cwd=/tmp"
++					}
++				    }
++				},
++				"context": {
++				    "description": "App State Change Intent Context Object",
++				    "type": "object",
++				    "properties": {
++					"source": {
++					    "description": "String representing the reason for triggering the section",
++					    "type": "string",
++					    "example": "HomeScreenButton, InputSourceSelected"
++					}
++				    }
++			        }
++			    }
++                        }
++		    },
++                    "required": [
++                        "origin",
++                        "intent"
++                    ]
++                }
++	    },
++            "onEnabledStatusChanged": {
++                "summary": "Event raised to send Airplay status changed to On or Off",
++                "params": {
++                    "type": "object",
++                    "properties": {
++                        "enabled": {
++                            "description": "Airplay setting status changed between On or Off",
++                            "type": "boolean",
++                            "example": "true"
++                        }
++                    },
++                    "required": [
++                        "enabled"
++                    ]
++                }
++            },
++            "onInputSourceChanged": {
++                "summary": "Event raised to send selected Inputsource details",
++                "params": {
++                    "type": "object",
++                    "properties": {
++                        "sourceType": {
++                            "description": "Type of inputsource hdmi, composite, Airplay",
++                            "type": "string",
++                            "example": "HDMI, COMPOSITE, AIRPLAY"
++                        },
++                        "portId": {
++                            "description": "Port ID of Input source",
++                            "type": "number",
++                            "example": 1
++                        }
++                    },
++                    "required": [
++                        "sourceType",
++                        "portId"
++                    ]
++                }
++            },
++            "onairplayerror": {
++                "summary": "Event raised to send failure events",
++                "params": {
++                    "type": "object",
++                    "properties": {
++                        "errordata": {
++                            "description": "Details of the failure",
++                            "type": "string",
++                            "example": "Network lost"
++                        },
++                        "errorid": {
++                            "description": "Failure code",
++                            "type": "number",
++                            "example": 10
++                        }
++                    },
++                    "required": [
++                        "errordata",
++                        "errorid"
++                    ]
++                }
++            },
++            "onConnectionStatusChanged": {
++                "summary": "Event raised to notify pairing status changed",
++                "params": {
++                    "type": "object",
++                    "properties": {
++                        "paired": {
++                            "description": "HomeKit Pairing status",
++                            "type": "boolean",
++                            "example": "true, false"
++                        }
++                    },
++                    "required": [
++                        "paired"
++                    ]
++                }
++            }
++     }
++}
