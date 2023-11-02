@@ -1,3 +1,12 @@
+######################################################################
+# RIALTO
+######################################################################
+#
+# Rialto provides a solution to implement the AV (audio and video) pipelines of containerised native applications
+# and browsers without exposing hardware-specific handles and critical system resources inside the application containers
+#
+# Please contact DL-Rialto@sky.uk if you want to change this file or in case of problems
+
 SUMMARY = "Rialto-gstreamer"
 LICENSE = "LGPLv2.1"
 LIC_FILES_CHKSUM = "file://COPYING.LGPL;md5=23c2a5e0106b99d75238986559bb5fc6"

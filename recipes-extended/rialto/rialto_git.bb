@@ -1,3 +1,12 @@
+######################################################################
+# RIALTO
+######################################################################
+#
+# Rialto provides a solution to implement the AV (audio and video) pipelines of containerised native applications
+# and browsers without exposing hardware-specific handles and critical system resources inside the application containers
+#
+# Please contact DL-Rialto@sky.uk if you want to change this file or in case of problems
+
 SUMMARY = "Rialto"
 LICENSE  = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=327e572d11c37963726ba0b02d30cf2c"
@@ -11,6 +20,8 @@ DEPENDS = "openssl jsoncpp protobuf protobuf-native"
 
 S = "${WORKDIR}/git"
 inherit cmake coverity features_check
+
+EXTRA_OECMAKE += " ${@bb.utils.contains("IMAGE_FEATURES", "prod", "-DRIALTO_BUILD_TYPE=Release", "-DRIALTO_BUILD_TYPE=Debug", d)} "
 
 PACKAGES =+ "${PN}-client ${PN}-server ${PN}-servermanager-lib ${PN}-servermanager"
 
@@ -28,6 +39,7 @@ FILES_${PN}-server += "${bindir}/RialtoServer"
 
 FILES_${PN}-servermanager += "${bindir}/RialtoServerManagerSim"
 RDEPENDS_${PN}-servermanager += "${PN}-server"
+RDEPENDS_rialto-servermanager-lib += " rdk-gstreamer-utils"
 
 FILES_${PN}-servermanager-lib += "${libdir}/libRialtoServerManager.so.*"
 
