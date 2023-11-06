@@ -23,11 +23,6 @@ SYSLOG-NG_SERVICE_netsrvmgr = "netsrvmgr.service"
 SYSLOG-NG_DESTINATION_netsrvmgr = "netsrvmgr.log"
 SYSLOG-NG_LOGRATE_netsrvmgr = "high"
 
-#define connectivity endpoints
-CONNECTIVITY_ENDPOINT_1= "http://clients3.google.com/generate_204"
-CONNECTIVITY_ENDPOINT_2= "http://gstatic.com/generate_204"
-CONNECTIVITY_ENDPOINT_3= "http://edge-http.microsoft.com/captiveportal/generate_204"
-
 CXXFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' `pkg-config --cflags libsafec`', ' -fPIC', d)}"
 CXXFLAGS_append_client = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' `pkg-config --cflags libsafec`', ' -fPIC', d)}"
 
