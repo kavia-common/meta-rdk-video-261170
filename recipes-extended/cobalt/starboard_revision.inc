@@ -1,4 +1,4 @@
 STARBOARD_SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/cobalt"
 
-# Oct 04, 2023
-STARBOARD_SRCREV = "0eb3f9d3e5012b3696e2965c0cf5c6f7c1fc8da5"
+# Nov 6, 2023
+STARBOARD_SRCREV = "19e5a0df9979519ae6b75de5b400b1b48dc58ec8"
