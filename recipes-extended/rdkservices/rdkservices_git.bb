@@ -8,7 +8,7 @@ PV = "3.0+git${SRCPV}"
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig
 
-SRC_URI = "git://github.com/rwarier/rdkservices.git;protocol=git;branch=main \
+SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main \
            file://0002-RDK-28534-Comcast-Security-Agent-changes.patch \
            file://index.html \
            file://osmc-devinput-remote.json \
@@ -30,7 +30,7 @@ SRC_URI = "git://github.com/rwarier/rdkservices.git;protocol=git;branch=main \
           "
 
 # Oct 31 2023
-SRCREV = "c0fd58a8564e35000f36382c4ac4a27a74b0a043"
+SRCREV = "791611e649049f430879a98b40edbd626ea31129"
 
 TOOLCHAIN = "gcc"
 EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4', ' -DUSE_THUNDER_R4=ON', '', d)}"
