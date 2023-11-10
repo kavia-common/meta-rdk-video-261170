@@ -17,7 +17,6 @@ require recipes-extended/tdk/tdk.inc
 TDK_DL_PACK:= "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_rdm', '${PN}-dl', '', d)}"
 PACKAGE_BEFORE_PN += "${TDK_DL_PACK}"
 
-DEPENDS = "${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'gstreamer1.0', 'gstreamer', d)}"
 ENABLE_GST1 = "--enable-gstreamer1=${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'yes', 'no', d)}"
 EXTRA_OECONF += "${ENABLE_GST1}"
 
@@ -25,13 +24,23 @@ EXTRA_OECONF += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_firebolt_compli
 EXTRA_OECONF += "--enable-xupnp"
 EXTRA_OECONF += " --enable-westeroshal"
 
-DEPENDS += "iarmbus devicesettings rdk-logger jsoncpp jsonrpc westeros aamp"
-DEPENDS_append_client = " iarmmgrs servicemanager netsrvmgr moca-hal"
-DEPENDS_append_hybrid = " iarmmgrs servicemanager xupnp virtual/dtcpmgr"
-DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES','tdk_benchmark','libxml2', '',d)}"
+EXTRA_OECONF += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone',' --disable-defaultComponents', ' --enable-defaultComponents', d)}"
 
-RDEPENDS_${PN} += " jsoncpp jsonrpc bash "
-RDEPENDS_${PN}_dunfell  += " jsoncpp jsonrpc bash devicesettings"
+DEPENDS = "${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', ' gstreamer1.0 gstreamer1.0-plugins-base ', 'gstreamer', d)}"
+
+#Standalone compilation of TDK with tdk_standalone distro
+DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone',' tdk-libraries ', ' ', d)}"
+
+#Waymetric compilation
+DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', ' tdk_standalone enable_firebolt_compliance_tdk ',' waymetric ', ' ', d)}"
+
+#Compilation of TDK without tdk_standalone distro
+DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' iarmbus devicesettings rdk-logger iarmmgrs servicemanager westeros aamp ', d)}"
+DEPENDS_append_client = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' netsrvmgr moca-hal ', d)}"
+DEPENDS_append_hybrid = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' xupnp virtual/dtcpmgr ', d)}"
+
+DEPENDS += " libxml2  jsoncpp jsonrpc "
+RDEPENDS_${PN}  += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone' , ' bash ' , ' jsoncpp jsonrpc bash devicesettings ', d)}"
 
 # This variable used as the condition for compiling TDK components
 # for hybrid and client devices
@@ -174,7 +183,34 @@ do_install_append () {
         install -m 755 ${S}/FireboltCompliance_Validation/scripts/ExecuteSuite.sh ${D}${TDK_TARGETDIR}/opensourcecomptest/
         install -m 755 ${S}/FireboltCompliance_Validation/scripts/SecurityTestTDK.sh ${D}${TDK_TARGETDIR}/
     fi
+    #Incase of separate compilation of tdk using tdk_standalone distro , copy dependent libraries or binaries to ${D}
+    if ${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', 'true', 'false', d)}; then
+        install -d ${D}/additional_libs
+        install -d ${D}/additional_bins
+        #json-rpc cpp libraries
+        cp ${RECIPE_SYSROOT}/usr/lib/libjsonrpccpp*so* ${D}/additional_libs
+        cp ${RECIPE_SYSROOT}/usr/lib/libmicrohttpd*so* ${D}/additional_libs
+        cp ${RECIPE_SYSROOT}/usr/lib/libhiredis*so* ${D}/additional_libs
+        #gst check libraries
+        cp ${RECIPE_SYSROOT}/usr/lib/libgstcheck*so* ${D}/additional_libs
+        #waymetric app
+        if ${@bb.utils.contains('DISTRO_FEATURES', 'enable_firebolt_compliance_tdk', 'true', 'false', d)}; then
+            cp ${RECIPE_SYSROOT}/usr/lib/waymetric ${D}/additional_bins
+        fi
+    fi
 }
+
+do_create_tdk_package() {
+    if ${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', 'true', 'false', d)}; then
+        cd ${D}
+        tar -czvf TDK_Package.tar.gz *
+        rm -rf additional_libs
+        rm -rf additional_bins
+        mv TDK_Package.tar.gz  ../
+    fi
+}
+
+addtask do_create_tdk_package after do_install before do_populate_sysroot
 
 do_install_append_client() {
     install -m 755 ${S}/NetSrvMgr_stub/scripts/* ${D}${TDK_TARGETDIR}/scripts/
