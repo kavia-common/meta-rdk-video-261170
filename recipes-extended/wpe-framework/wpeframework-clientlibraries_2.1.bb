@@ -24,6 +24,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://r2/0001-Add-a-new-metrics-punch-through-on-the-OCDM-framework_2.1.patch \
            file://0001-add-svp-header-to-data-before-decryption.patch \
            file://r2/0001-CSXIONE-69-Cryptography-CipherNetflix.patch \
+           file://0001-remove-decrypt-ex-method-in-rdk-adapter.patch \
            "
 
 # Sep 11, 2023

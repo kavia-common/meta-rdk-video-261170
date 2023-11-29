@@ -1,6 +1,6 @@
-From 9a8d65952b0df2105f48410435db50d274cc3030 Mon Sep 17 00:00:00 2001
+From 87ad5559eb63bcd9e440843cc068fdba06fa12f7 Mon Sep 17 00:00:00 2001
 From: kkanag314 <krishnapriya_kanagaraj@comcast.com>
-Date: Fri, 28 Jul 2023 14:06:07 +0000
+Date: Fri, 22 Dec 2023 12:57:11 +0000
 Subject: [PATCH] fixing netflix ocdm playback failure
 
 ---
@@ -8,7 +8,7 @@ Subject: [PATCH] fixing netflix ocdm playback failure
  1 file changed, 22 insertions(+), 2 deletions(-)
 
 diff --git a/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp b/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
-index c975830..3b2d2b9 100644
+index c9f27ab..2883a44 100644
 --- a/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
 +++ b/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
 @@ -60,6 +60,18 @@ EXTERNAL OpenCDMError opencdm_gstreamer_transform_caps(GstCaps** caps)
@@ -30,7 +30,7 @@ index c975830..3b2d2b9 100644
  OpenCDMError opencdm_gstreamer_session_decrypt(struct OpenCDMSession* session, GstBuffer* buffer, GstBuffer* subSample, const uint32_t subSampleCount,
                                                  GstBuffer* IV, GstBuffer* keyID, uint32_t initWithLast15)
  {
-@@ -274,9 +286,9 @@ OpenCDMError opencdm_gstreamer_session_decrypt_ex(struct OpenCDMSession* session
+@@ -258,9 +270,9 @@ OpenCDMError opencdm_gstreamer_session_decrypt_ex(struct OpenCDMSession* session
  
         GstProtectionMeta* protectionMeta = reinterpret_cast<GstProtectionMeta*>(gst_buffer_get_protection_meta(buffer));
         if (protectionMeta != nullptr) {
@@ -42,13 +42,13 @@ index c975830..3b2d2b9 100644
             gst_buffer_add_protection_meta (buffer, crypto_info);
         }
   
-@@ -360,6 +372,14 @@ OpenCDMError opencdm_gstreamer_session_decrypt_buffer(struct OpenCDMSession* ses
+@@ -344,6 +356,14 @@ OpenCDMError opencdm_gstreamer_session_decrypt_buffer(struct OpenCDMSession* ses
              uint8_t *mappedIV = reinterpret_cast<uint8_t* >(ivMap.data);
              uint32_t mappedIVSize = static_cast<uint32_t >(ivMap.size);
  
 +            unsigned InitWithLast15 = 0;
 +            if (!gst_structure_get_uint(protectionMeta->info, "initWithLast15", &InitWithLast15)) {
-+                printf("No InitWithLast15 value.\n");
++                TRACE_L1("opencdm_gstreamer_session_decrypt_buffer: Missing initWithLast15 value.");
 +            }
 +            if (InitWithLast15 == 1) {
 +                swapIVBytes(mappedIV,mappedIVSize);

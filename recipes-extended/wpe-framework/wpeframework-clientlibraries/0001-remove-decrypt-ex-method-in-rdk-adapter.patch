@@ -1,0 +1,209 @@
+From d260496a29ed3f5fc561b9fc74fd12e3e4c5ace1 Mon Sep 17 00:00:00 2001
+From: kkanag314 <krishnapriya_kanagaraj@comcast.com>
+Date: Thu, 25 Jan 2024 08:07:14 +0000
+Subject: [PATCH] remove decrypt ex method in rdk adapter
+
+---
+ Source/ocdm/adapter/open_cdm_adapter.h       |  19 ---
+ Source/ocdm/adapter/rdk/open_cdm_adapter.cpp | 125 +++++++------------
+ 2 files changed, 44 insertions(+), 100 deletions(-)
+
+diff --git a/Source/ocdm/adapter/open_cdm_adapter.h b/Source/ocdm/adapter/open_cdm_adapter.h
+index 19ac4af..138ef41 100644
+--- a/Source/ocdm/adapter/open_cdm_adapter.h
++++ b/Source/ocdm/adapter/open_cdm_adapter.h
+@@ -58,25 +58,6 @@ extern "C" {
+     EXTERNAL OpenCDMError opencdm_gstreamer_session_decrypt(struct OpenCDMSession* session, GstBuffer* buffer, GstBuffer* subSample, const uint32_t subSampleCount,
+                                                    GstBuffer* IV, GstBuffer* keyID, uint32_t initWithLast15);
+ 
+-/**
+- * \brief Performs decryption based on adapter implementation.
+- *
+- * This method accepts encrypted data and will typically decrypt it out-of-process (for security reasons). The actual data copying is performed
+- * using a memory-mapped file (for performance reasons). If the DRM system allows access to decrypted data (i.e. decrypting is not
+- * performed in a TEE), the decryption is performed in-place.
+- * \param session \ref OpenCDMSession instance.
+- * \param buffer Gstreamer buffer containing encrypted data and related meta data. If applicable, decrypted data will be stored here after this call returns.
+- * \param subSample Gstreamer buffer containing subsamples size which has been parsed from protection meta data.
+- * \param subSampleCount count of subsamples
+- * \param IV Gstreamer buffer containing initial vector (IV) used during decryption.
+- * \param keyID Gstreamer buffer containing keyID to use for decryption
+- * \param initWithLast15 Init flag
+- * \param caps GstCaps structure
+- * \return Zero on success, non-zero on error.
+- */
+-    EXTERNAL OpenCDMError opencdm_gstreamer_session_decrypt_ex(struct OpenCDMSession* session, GstBuffer* buffer, GstBuffer* subSample, const uint32_t subSampleCount,
+-                                                   GstBuffer* IV, GstBuffer* keyID, uint32_t initWithLast15, GstCaps* caps = NULL);
+-
+ /**
+  * \brief Performs decryption based on adapter implementation.
+  *
+diff --git a/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp b/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
+index b5bce6b..5a8ff6f 100644
+--- a/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
++++ b/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
+@@ -232,60 +232,10 @@ OpenCDMError opencdm_gstreamer_session_decrypt(struct OpenCDMSession* session, G
+     return (result);
+ }
+ 
+-OpenCDMError opencdm_gstreamer_session_decrypt_ex(struct OpenCDMSession* session, GstBuffer* buffer, GstBuffer* subSampleBuffer, const uint32_t subSampleCount,
+-                                                 GstBuffer* IV, GstBuffer* keyID, uint32_t initWithLast15, GstCaps* caps)
+-{
+-    OpenCDMError result (ERROR_INVALID_SESSION);
+-
+-    if(session != nullptr) {
+-       if(subSampleBuffer == NULL && IV == NULL && keyID == NULL) {
+-           // no encrypted data, skip decryption...
+-           // But still need to transform buffer for SVP support
+-           media_type mediaType = Data;
+-           if(caps != nullptr){
+-              gchar *capsStr = gst_caps_to_string (caps);
+-              if(capsStr != nullptr) {
+-                 WPEFramework::Plugin::CapsParser capsParser;
+-                 capsParser.Parse(reinterpret_cast<const uint8_t*>(capsStr), strlen(capsStr));
+-                 switch (capsParser.GetMediaType()) {
+-                    case CDMi::MediaType::Video:
+-                    mediaType = Video;
+-                    break;
+-                    case CDMi::MediaType::Audio:
+-                    mediaType = Audio;
+-                    break;
+-                    case CDMi::MediaType::Data:
+-                    mediaType = Data;
+-                    break;
+-                    default:
+-                    mediaType = Data;
+-                    break;
+-                 }
+-                 g_free(capsStr);
+-              }
+-           }
+-           gst_buffer_svp_transform_from_cleardata(session->GetSVPContext(), buffer, mediaType);
+-           return(ERROR_NONE);
+-       }
+-
+-       GstProtectionMeta* protectionMeta = reinterpret_cast<GstProtectionMeta*>(gst_buffer_get_protection_meta(buffer));
+-       if (protectionMeta != nullptr) {
+-           gst_structure_set (protectionMeta->info, "subsample_count", G_TYPE_UINT, subSampleCount, "subsamples", GST_TYPE_BUFFER, subSampleBuffer, "iv", GST_TYPE_BUFFER, IV, "kid", GST_TYPE_BUFFER, keyID, "initWithLast15", G_TYPE_UINT, initWithLast15, NULL);
+-       } else {
+-           GstStructure *crypto_info = gst_structure_new ("protection_meta_info","subsample_count", G_TYPE_UINT, subSampleCount, "subsamples", GST_TYPE_BUFFER, subSampleBuffer, "iv", GST_TYPE_BUFFER, IV, "kid", GST_TYPE_BUFFER, keyID, "initWithLast15", G_TYPE_UINT, initWithLast15, NULL);
+-           gst_buffer_add_protection_meta (buffer, crypto_info);
+-       }
+- 
+-       return opencdm_gstreamer_session_decrypt_buffer(session,buffer,caps);
+-    } else {
+-       return result;
+-    }
+-}
+-
+ OpenCDMError opencdm_gstreamer_session_decrypt_buffer(struct OpenCDMSession* session, GstBuffer* buffer, GstCaps* caps) {
+ 
+     OpenCDMError result (ERROR_INVALID_SESSION);
+-
++    
+     if (session != nullptr) {
+ 
+         GstMapInfo dataMap;
+@@ -346,7 +296,7 @@ OpenCDMError opencdm_gstreamer_session_decrypt_buffer(struct OpenCDMSession* ses
+             }
+             GstBuffer* IV = gst_value_get_buffer(value);
+             GstMapInfo ivMap;
+-            if (gst_buffer_map(IV, &ivMap, (GstMapFlags) GST_MAP_READ) == false) {
++            if (IV != nullptr && gst_buffer_map(IV, &ivMap, (GstMapFlags) GST_MAP_READ) == false) {
+                 TRACE_L1("opencdm_gstreamer_session_decrypt_buffer: Invalid IV buffer.");
+                 gst_buffer_unmap(buffer, &dataMap);
+                 gst_buffer_unmap(subSample, &sampleMap);
+@@ -390,34 +340,6 @@ OpenCDMError opencdm_gstreamer_session_decrypt_buffer(struct OpenCDMSession* ses
+             mappedKeyID = reinterpret_cast<uint8_t* >(keyIDMap.data);
+             mappedKeyIDSize = static_cast<uint32_t >(keyIDMap.size);
+ 
+-            //Get Encryption Scheme and Pattern
+-            EncryptionScheme encScheme = AesCtr_Cenc;
+-            EncryptionPattern pattern = {0, 0};
+-            const char* cipherModeBuf = gst_structure_get_string(protectionMeta->info, "cipher-mode");
+-            if(g_strcmp0(cipherModeBuf,"cbcs") == 0) {
+-                encScheme = AesCbc_Cbcs;
+-            }
+-            gst_structure_get_uint(protectionMeta->info, "crypt_byte_block", &pattern.encrypted_blocks);
+-            gst_structure_get_uint(protectionMeta->info, "skip_byte_block", &pattern.clear_blocks);
+-
+-            //Create a SubSampleInfo Array with mapping
+-            SubSampleInfo * subSampleInfoPtr = nullptr;
+-            uint32_t total_encrypted_bytes = 0;
+-            if (subSample != nullptr) {
+-                GstByteReader* reader = gst_byte_reader_new(mappedSubSample, mappedSubSampleSize);
+-                subSampleInfoPtr = reinterpret_cast<SubSampleInfo*>(malloc(subSampleCount * sizeof(SubSampleInfo)));
+-                for (unsigned int position = 0; position < subSampleCount; position++) {
+-
+-                    gst_byte_reader_get_uint16_be(reader, &subSampleInfoPtr[position].clear_bytes);
+-                    gst_byte_reader_get_uint32_be(reader, &subSampleInfoPtr[position].encrypted_bytes);
+-                    total_encrypted_bytes += subSampleInfoPtr[position].encrypted_bytes;
+-                }
+-                gst_byte_reader_set_pos(reader, 0);
+-                gst_byte_reader_free(reader);
+-            } else {
+-                 total_encrypted_bytes = mappedDataSize;
+-            }
+-
+             std::string perfString(__FUNCTION__);
+             //Get Stream Properties from GstCaps
+             MediaProperties *spPtr = nullptr;
+@@ -453,13 +375,54 @@ OpenCDMError opencdm_gstreamer_session_decrypt_buffer(struct OpenCDMSession* ses
+                             perfString += "_Unknown";
+                         break;
+                     }
+-                    spPtr = &streamProperties;
++
++                    if (subSample == nullptr && IV == nullptr && keyID == nullptr) {
++                       perfString += "_clearData";
++                    }
++
++                    spPtr = &streamProperties;
+                     g_free(capsStr);
+                 } else {
+                     perfString += "_NoGstCaps";
+                     printf("Could not convert caps to string\n");
+                 }
+             }
++            RDKPerf perf(perfString.c_str());
++
++            if (subSample == nullptr && IV == nullptr && keyID == nullptr) {
++            // no encrypted data, skip decryption...
++            // But still need to transform buffer for SVP support
++                gst_buffer_svp_transform_from_cleardata(session->GetSVPContext(), buffer, mediaType);
++                return(ERROR_NONE);
++            }
++
++            //Get Encryption Scheme and Pattern
++            EncryptionScheme encScheme = AesCtr_Cenc;
++            EncryptionPattern pattern = {0, 0};
++            const char* cipherModeBuf = gst_structure_get_string(protectionMeta->info, "cipher-mode");
++            if(g_strcmp0(cipherModeBuf,"cbcs") == 0) {
++                encScheme = AesCbc_Cbcs;
++            }
++            gst_structure_get_uint(protectionMeta->info, "crypt_byte_block", &pattern.encrypted_blocks);
++            gst_structure_get_uint(protectionMeta->info, "skip_byte_block", &pattern.clear_blocks);
++
++            //Create a SubSampleInfo Array with mapping
++            SubSampleInfo * subSampleInfoPtr = nullptr;
++            uint32_t total_encrypted_bytes = 0;
++            if (subSample != nullptr) {
++                GstByteReader* reader = gst_byte_reader_new(mappedSubSample, mappedSubSampleSize);
++                subSampleInfoPtr = reinterpret_cast<SubSampleInfo*>(malloc(subSampleCount * sizeof(SubSampleInfo)));
++                for (unsigned int position = 0; position < subSampleCount; position++) {
++
++                    gst_byte_reader_get_uint16_be(reader, &subSampleInfoPtr[position].clear_bytes);
++                    gst_byte_reader_get_uint32_be(reader, &subSampleInfoPtr[position].encrypted_bytes);
++                    total_encrypted_bytes += subSampleInfoPtr[position].encrypted_bytes;
++                }
++                gst_byte_reader_set_pos(reader, 0);
++                gst_byte_reader_free(reader);
++            } else {
++                 total_encrypted_bytes = mappedDataSize;
++            }
+ 
+             SampleInfo sampleInfo;
+             sampleInfo.subSample = subSampleInfoPtr;
+-- 
+2.17.1
+

@@ -20,6 +20,7 @@ CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-lla
 
 SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/aamp;protocol=${CMF_GIT_PROTOCOL};branch=${AAMP_RELEASE_TAG_NAME};nobranch=1;name=aamp"
 SRC_URI_append_kirkstone = " file://std_string_not_declared_kirkstone.patch"
+SRC_URI += "file://0001-invoking-decrypt-buffer-API-to-pass-sample-info.patch"
 
 S = "${WORKDIR}/git/"
 
