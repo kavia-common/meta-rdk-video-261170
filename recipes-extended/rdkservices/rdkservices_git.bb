@@ -29,8 +29,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            file://0001-Add-a-new-metrics-punch-through-on-the-OCDM-framework-rdkservice.patch \
           "
 
-# Nov 28 2023
-SRCREV = "cc8b8a5d52f66f76e5d14a3d86613ca46f1419ca"
+# Nov 30 2023
+SRCREV = "85f94a5e8f685fe9daa08b422c0dfaf169a35eb8"
 
 TOOLCHAIN = "gcc"
 EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4', ' -DUSE_THUNDER_R4=ON', '', d)}"
