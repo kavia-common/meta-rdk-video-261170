@@ -68,6 +68,7 @@ do_install() {
     install -m 644 ${S}/src/attributes/ctrlm_attr.h ${D}${includedir}/ctrlm_private
     install -m 644 ${S}/src/attributes/ctrlm_attr_general.h ${D}${includedir}/ctrlm_private
     install -m 644 ${S}/src/attributes/ctrlm_attr_voice.h ${D}${includedir}/ctrlm_private
+    install -m 644 ${S}/src/attributes/ctrlm_version.h ${D}${includedir}/ctrlm_private
     install -m 644 ${S}/src/database/ctrlm_database.h ${D}${includedir}/ctrlm_private
     install -m 644 ${S}/src/database/ctrlm_db_attr.h ${D}${includedir}/ctrlm_private
     install -m 644 ${S}/src/rfc/ctrlm_rfc.h ${D}${includedir}/ctrlm_private
@@ -85,6 +86,7 @@ do_install() {
     install -m 644 ${S}/src/thunder/ctrlm_thunder_plugin.h ${D}${includedir}/ctrlm_private
     install -m 644 ${S}/src/thunder/ctrlm_thunder_controller.h ${D}${includedir}/ctrlm_private
     install -m 644 ${S}/src/ipc/ctrlm_rcp_ipc_iarm_thunder.h ${D}${includedir}/ctrlm_private
+    install -m 644 ${S}/src/ipc/ctrlm_rcp_ipc_event.h ${D}${includedir}/ctrlm_private
 }
 
 ALLOW_EMPTY_${PN} = "1"
