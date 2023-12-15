@@ -1,0 +1,32 @@
+From e3debd9dc513c1c2c8d5d9bbc67357de0cff78fd Mon Sep 17 00:00:00 2001
+From: nrajan002c <nambirajan_ganesan@comcast.com>
+Date: Thu, 14 Dec 2023 14:25:14 +0000
+Subject: [PATCH] Performance Metrics Compilation fix
+
+Signed-off-by: nrajan002c <nambirajan_ganesan@comcast.com>
+---
+ PerformanceMetrics/PerformanceMetrics.h | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/PerformanceMetrics/PerformanceMetrics.h b/PerformanceMetrics/PerformanceMetrics.h
+index f1364cb5..d71bc2b1 100644
+--- a/PerformanceMetrics/PerformanceMetrics.h
++++ b/PerformanceMetrics/PerformanceMetrics.h
+@@ -75,6 +75,14 @@ namespace Plugin {
+ 
+                 _parent.PluginDeactivated(*service);
+             }
++            void Activation (const string&, PluginHost::IShell* service) override
++            {
++                ASSERT(service != nullptr);
++            }
++            void Deactivation (const string&, PluginHost::IShell* service) override
++            {
++                ASSERT(service != nullptr);
++            }
+             void Unavailable(const string&, PluginHost::IShell*) override
+             {
+             }
+-- 
+2.17.1
+
