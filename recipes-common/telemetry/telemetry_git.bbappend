@@ -20,3 +20,4 @@ do_install_append () {
 SYSTEMD_SERVICE_${PN} += "telemetry2_0.path"
 SYSTEMD_SERVICE_${PN} += "telemetry2_0.service"
 EXTRA_OECONF += " --enable-mountutils"
+EXTRA_OECONF_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'gtestapp', ' --enable-gtestapp', '', d)}"
