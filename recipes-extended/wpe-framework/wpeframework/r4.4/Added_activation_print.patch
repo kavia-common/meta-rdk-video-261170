@@ -1,0 +1,101 @@
+diff --git a/Source/WPEFramework/PluginServer.cpp b/Source/WPEFramework/PluginServer.cpp
+index 04bae677..f1cbe6a2 100644
+--- a/Source/WPEFramework/PluginServer.cpp
++++ b/Source/WPEFramework/PluginServer.cpp
+@@ -346,6 +346,7 @@ namespace PluginHost
+
+             if (_handler == nullptr) {
+                 SYSLOG(Logging::Startup, (_T("Loading of plugin [%s]:[%s], failed. Error [%s]"), className.c_str(), callSign.c_str(), ErrorMessage().c_str()));
++                printf("TT Loading of plugin [%s]:[%s], failed. Error [%s]\n", className.c_str(), callSign.c_str(), ErrorMessage().c_str());
+                 result = Core::ERROR_UNAVAILABLE;
+
+                 Unlock();
+@@ -353,6 +354,7 @@ namespace PluginHost
+                 // See if the preconditions have been met..
+             } else if (_precondition.IsMet() == false) {
+                 SYSLOG(Logging::Startup, (_T("Activation of plugin [%s]:[%s], postponed, preconditions have not been met, yet."), className.c_str(), callSign.c_str()));
++                printf("TT Activation of plugin [%s]:[%s], postponed, preconditions have not been met, yet.\n", className.c_str(), callSign.c_str());
+                 result = Core::ERROR_PENDING_CONDITIONS;
+                 _reason = why;
+                 State(PRECONDITION);
+@@ -377,6 +379,7 @@ namespace PluginHost
+                     }
+
+                     TRACE(Activity, (_T("Delta preconditions: %s"), feedback.c_str()));
++                    printf("TT Activation plugin [%s]:[%s]\n", className.c_str(), callSign.c_str());
+                 }
+
+                 Unlock();
+@@ -390,7 +393,7 @@ namespace PluginHost
+                 }
+
+                 TRACE(Activity, (_T("Activation plugin [%s]:[%s]"), className.c_str(), callSign.c_str()));
+-
++                printf("TT Activation plugin [%s]:[%s]\n", className.c_str(), callSign.c_str());
+                 _administrator.Initialize(callSign, this);
+
+                 State(ACTIVATION);
+@@ -403,6 +406,7 @@ namespace PluginHost
+                     result = Core::ERROR_GENERAL;
+
+                     SYSLOG(Logging::Startup, (_T("Activation of plugin [%s]:[%s], failed. Error [%s]"), className.c_str(), callSign.c_str(), ErrorMessage().c_str()));
++                    printf("TT Activation of plugin [%s]:[%s], failed. Error [%s]\n", className.c_str(), callSign.c_str(), ErrorMessage().c_str());
+
+                     if( _administrator.Configuration().LegacyInitialize() == false ) {
+                         Deactivate(reason::INITIALIZATION_FAILED);
+@@ -430,10 +434,12 @@ namespace PluginHost
+                         uint32_t result = _external.Open(0);
+                         if ((result != Core::ERROR_NONE) && (result != Core::ERROR_INPROGRESS)) {
+                             TRACE(Trace::Error, (_T("Could not open the external connector for %s"), Callsign().c_str()));
++                            printf("Could not open the external connector for %s\n", Callsign().c_str());
+                         }
+                     }
+
+                     SYSLOG(Logging::Startup, (_T("Activated plugin [%s]:[%s]"), className.c_str(), callSign.c_str()));
++                    printf("TT Activated plugin [%s]:[%s]\n", className.c_str(), callSign.c_str());
+                     Lock();
+                     State(ACTIVATED);
+                     _administrator.Activated(callSign, this);
+@@ -538,6 +544,7 @@ namespace PluginHost
+
+                 if (currentState == IShell::ACTIVATED) {
+                     TRACE(Activity, (_T("Deactivating plugin [%s]:[%s]"), className.c_str(), callSign.c_str()));
++                    printf("TT Deactivating plugin [%s]:[%s]\n", className.c_str(), callSign.c_str());
+                     _administrator.Deactivated(callSign, this);
+                 }
+
+@@ -565,8 +572,7 @@ namespace PluginHost
+             if (currentState != IShell::state::ACTIVATION) {
+
+                 SYSLOG(Logging::Shutdown, (_T("Deactivated plugin [%s]:[%s]"), className.c_str(), callSign.c_str()));
+-
+-
++                printf("TT Deactivated plugin [%s]:[%s]\n", className.c_str(), callSign.c_str());
+ #if THUNDER_RESTFULL_API
+                 _administrator.Notification(_T("{\"callsign\":\"") + callSign + _T("\",\"state\":\"deactivated\",\"reason\":\"") + textReason.Data() + _T("\"}"));
+ #endif
+@@ -652,7 +658,7 @@ namespace PluginHost
+             _reason = why;
+
+             SYSLOG(Logging::Shutdown, (_T("Unavailable plugin [%s]:[%s]"), className.c_str(), callSign.c_str()));
+-
++            printf("TT Unavailable plugin [%s]:[%s]\n", className.c_str(), callSign.c_str());
+             TRACE(Activity, (Core::Format(_T("Unavailable plugin [%s]:[%s]"), className.c_str(), callSign.c_str())));
+
+             State(UNAVAILABLE);
+@@ -704,6 +710,7 @@ namespace PluginHost
+                     {
+                         //wakeup Parent process to revert Hibernation
+                         SYSLOG(Logging::Notification, ("Wakeup plugin [%s] process [%u] on Hibernate error [%d]", Callsign().c_str(), parentPID, result));
++                        printf("Wakeup plugin [%s] process [%u] on Hibernate error [%d]", Callsign().c_str(), parentPID, result);
+                         WakeupProcess(timeout, parentPID, _administrator.Configuration().HibernateLocator().c_str(), _T(""), &_hibernateStorage);
+                     }
+                 }
+@@ -713,6 +720,7 @@ namespace PluginHost
+                 if (result == Core::ERROR_NONE) {
+                     State(IShell::state::HIBERNATED);
+                     SYSLOG(Logging::Notification, ("Hibernated plugin [%s]:[%s]", ClassName().c_str(), Callsign().c_str()));
++                    printf("TT Hibernated plugin [%s]:[%s]\n", ClassName().c_str(), Callsign().c_str());
+                 }
+                 local->Release();
+             }

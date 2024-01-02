@@ -1,0 +1,83 @@
+diff --git a/interfaces/IBrowser.h b/interfaces/IBrowser.h
+index 01dec61..276ce84 100644
+--- a/interfaces/IBrowser.h
++++ b/interfaces/IBrowser.h
+@@ -202,7 +202,7 @@ namespace Exchange {
+         virtual uint32_t MixedContentPolicy(const MixedContentPolicyType policy) = 0;
+     };
+
+-    /* @json @uncompliant:extended */
++    /* @json */
+     struct EXTERNAL IBrowserScripting : virtual public Core::IUnknown {
+         enum { ID = ID_BROWSER_SCRIPTING };
+
+@@ -222,12 +222,6 @@ namespace Exchange {
+     struct EXTERNAL IBrowserCookieJar : virtual public Core::IUnknown {
+         enum { ID = ID_BROWSER_COOKIEJAR };
+
+-        struct Config {
+-            uint32_t version; /* Version of payload format */
+-            uint32_t checksum; /* The checksum of the string used for payload creation */
+-            string payload; /* Base64 string representation of compressed and encrypted cookies */
+-        };
+-
+         /* @event */
+         struct INotification : virtual public Core::IUnknown {
+             enum { ID = ID_BROWSER_COOKIEJAR_NOTIFICATION };
+@@ -239,9 +233,10 @@ namespace Exchange {
+         virtual void Register(INotification* sink) = 0;
+         virtual void Unregister(INotification* sink) = 0;
+
+-        // @property
+-        virtual uint32_t CookieJar(Config& cookieJarInfo /* @out */) const = 0;
+-        virtual uint32_t CookieJar(const Config& cookieJarInfo) = 0;
++        /* @text getcoookiejar */
++        virtual uint32_t CookieJar(uint32_t& version /* @out */, uint32_t& checksum /* @out */, string& payload /* @out */) const = 0;
++        /* @text setcoookiejar */
++        virtual uint32_t CookieJar(const uint32_t version, const uint32_t checksum, const string& payload) = 0;
+     };
+
+ }
+diff --git a/jsonrpc/CookieJar.json b/jsonrpc/CookieJar.json
+new file mode 100644
+index 0000000..9876be8
+--- /dev/null
++++ b/jsonrpc/CookieJar.json
+@@ -0,0 +1,36 @@
++{
++  "$schema": "interface.schema.json",
++  "jsonrpc": "2.0",
++  "info": {
++    "class": "BrowserCookieJar",
++    "title": "Browser CookieJar API",
++    "description": "Browser CookieJar JSON-RPC interface"
++  },
++  "properties": {
++    "cookiejar": {
++      "summary": "User preferred languages",
++      "params": {
++        "type": "object",
++        "properties": {
++          "version": {
++            "description": "Version of payload format",
++            "type": "integer"
++          },
++          "checksum": {
++            "description": "The checksum of the string used for payload creation",
++             "type": "integer"
++          },
++          "payload": {
++            "description": "Base64 string representation of compressed and encrypted cookies",
++            "type": "string"
++          }
++        },
++        "required": [
++          "version",
++          "checksum",
++          "payload"
++        ]
++      }
++    }
++  }
++}
+

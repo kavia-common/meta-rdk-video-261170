@@ -26,14 +26,20 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            file://0001-RDK-41681-PR4013.patch \
            file://0002-Adding-Support-For-R4.patch \
            file://0001-Add-a-new-metrics-punch-through-on-the-OCDM-framework-rdkservice.patch \
-           file://0001-Activation-Deactivation-api-performancemetrics.patch \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4','file://0001-Activation-Deactivation-api-performancemetrics.patch','',d)} \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0003-R4.4.1-LocationSync-compilation-error.patch','',d)} \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0003-R4.4.1-SystemAudioPlayer-compilation-error.patch','',d)} \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0005-R4.4.1_Invoke_method_Fix_rdkservices.patch','',d)} \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0007-R4.4.1_DeviceIdentifcation_activation.patch','',d)} \
+           ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0008-R4.4.1-MessageControl.patch','',d)} \
           "
 
 # Jan 29 2024
-SRCREV = "3b968dbad9c3101ef8e14eab5b5df53d3663ed8b"
+SRCREV = "48973ba7523b7769d05505fe9c1dfebf31e21e37"
 
 TOOLCHAIN = "gcc"
-EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4', ' -DUSE_THUNDER_R4=ON', '', d)}"
+DISTRO_FEATURES_CHECK = "wpe_r4_4 wpe_r4"
+EXTRA_OECMAKE += "${@bb.utils.contains_any('DISTRO_FEATURES', '${DISTRO_FEATURES_CHECK}', ' -DUSE_THUNDER_R4=ON', '', d)}"
 
 DEPENDS += "wpeframework wpeframework-tools-native"
 RDEPENDS_${PN} += "wpeframework"
@@ -81,7 +87,7 @@ PACKAGECONFIG ?= " \
     ${@bb.utils.contains('DISTRO_FEATURES', 'fireboltmediaplayer', 'fireboltmediaplayer', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'dlnasupport', ' dlna', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'flex2_rdk', ' hdmicecsource', ' ', d)} \
-    ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4', ' messagecontrol performancemetrics ', ' tracecontrol ', d)} \
+    ${@bb.utils.contains_any('DISTRO_FEATURES', '${DISTRO_FEATURES_CHECK}', ' messagecontrol performancemetrics ', ' tracecontrol ', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'systimemgr', 'systimemgrsupport', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm', 'controlservice voicecontrol remotecontrol remoteactionmapping', '', d)} \
 "
@@ -174,7 +180,6 @@ PACKAGECONFIG[performancemetrics]   = "-DPLUGIN_PERFORMANCEMETRICS=ON \
                                        -DPLUGIN_PERFORMANCEMETRICS_LOGGER_IMPLEMENTATION=SYSLOG \
                                        -DPLUGIN_PERFORMANCEMETRICS_WEBKITBROWSER_CLASSNAME=ON \
                                        ,-DPLUGIN_PERFORMANCEMETRICS=OFF,"
-
 # ----------------------------------------------------------------------------
 
 MONITOR_PLUGIN_ARGS                ?= " \

@@ -19,27 +19,28 @@ SRCREV_thunder = "${THUNDER_RELEASE_TAG_NAME}"
 SRC_URI += "file://wpeframework-init \
            file://wpeframework.service.in \
            file://WPEFramework.env \
-           file://r4/Library_version_matched_with_release_tag.patch \
-           file://r4/Remove_versioning_for_executables.patch \
+           file://r4.2/Library_version_matched_with_release_tag.patch \
+           file://r4.2/Remove_versioning_for_executables.patch \
            "
 
 #Additional patches specific to Comcast
-SRC_URI += "file://r4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch \
-            file://r4/0001-Thunder_json_quoted_string_parsing_fix.patch \
-            file://r4/0001-DEADLOCK-Deadlock-prevention-by-locking-the-ServiceA.patch \
-            file://r4/0001-DEADLOCK-Next-to-closing-the-deadlock-on-the-open-of.patch \
-            file://r4/0007-Make-size-type-of-Core-Frame-Text-configurable.patch \
-            file://r4/0008-Fix-calculation-of-handled-size.patch \
-            file://r4/0001_Reverted_changes_Fix_JSON_Reset_R3.5_for_SystemServicesPlugin.patch \
-            file://r4/activationevent.patch \
-            file://r4/wpeframework_added_optimization_flag_improvement.patch \
-            file://r4/DELIA-56519_wpeframework_fix_R4.patch \
-            file://r4/R4.3.2_Wait_for_Open_in_Communication_Channel.patch \
-            file://r4/RDKTV-24021.patch \
-            file://r4/ONEM-31782_R4.patch \
-            file://r4/linking_messaging_library.patch \
-            file://r4/Enable_Thunder_Logging_R4.patch \
-            file://r4/PR_1268_Close_half_way_open_sockets.patch \
+SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch \
+            file://r4.2/0001-Thunder_json_quoted_string_parsing_fix.patch \
+            file://r4.2/0001-DEADLOCK-Deadlock-prevention-by-locking-the-ServiceA.patch \
+            file://r4.2/0001-DEADLOCK-Next-to-closing-the-deadlock-on-the-open-of.patch \
+            file://r4.2/0007-Make-size-type-of-Core-Frame-Text-configurable.patch \
+            file://r4.2/0008-Fix-calculation-of-handled-size.patch \
+            file://r4.2/0001_Reverted_changes_Fix_JSON_Reset_R3.5_for_SystemServicesPlugin.patch \
+            file://r4.2/activationevent.patch \
+            file://r4.2/wpeframework_added_optimization_flag_improvement.patch \
+            file://r4.2/DELIA-56519_wpeframework_fix_R4.patch \
+            file://r4.2/R4.3.2_Wait_for_Open_in_Communication_Channel.patch \
+            file://r4.2/RDKTV-24021.patch \
+            file://r4.2/ONEM-31782_R4.patch \
+            file://r4.2/linking_messaging_library.patch \
+            file://r4.2/Enable_Thunder_Logging_R4.patch \
+            file://r4.2/PR_1268_Close_half_way_open_sockets.patch \
+            file://r4.2/wpeframework_version_r4.2.patch \
             "
 
 inherit systemd update-rc.d pythonnative

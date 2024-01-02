@@ -1,0 +1,11 @@
+diff --git a/Source/core/Portability.h b/Source/core/Portability.h
+index 746d07c0..a648e5f3 100644
+--- a/Source/core/Portability.h
++++ b/Source/core/Portability.h
+@@ -787,4 +787,6 @@ namespace Core {
+
+ #define THUNDER_VERSION 2
+
++#define THUNDER_VERSION_MAJOR 2
++
+ #endif // __PORTABILITY_H

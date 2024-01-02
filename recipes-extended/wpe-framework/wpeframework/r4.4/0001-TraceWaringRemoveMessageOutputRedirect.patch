@@ -1,0 +1,32 @@
+diff --git a/Source/core/Trace.h b/Source/core/Trace.h
+index 9dbff76a..4b5ba798 100644
+--- a/Source/core/Trace.h
++++ b/Source/core/Trace.h
+@@ -86,7 +86,6 @@ namespace WPEFramework {
+
+ #if defined(CORE_TRACE_NOT_ALLOWED) && !defined(__WINDOWS__)
+ #define TRACE_FORMATTING(fmt, ...)                                                                            \
+-    _Pragma ("GCC warning \"Using 'TRACE_Lx' outside of Thunder Core is deprecated\"")                        \
+     TRACE_FORMATTING_IMPL(fmt, ##__VA_ARGS__)
+ #else
+ #define TRACE_FORMATTING(fmt, ...)                                                                            \
+diff --git a/Source/messaging/MessageUnit.cpp b/Source/messaging/MessageUnit.cpp
+index be5f53f3..8905d140 100644
+--- a/Source/messaging/MessageUnit.cpp
++++ b/Source/messaging/MessageUnit.cpp
+@@ -254,9 +254,15 @@ namespace WPEFramework {
+         {
+             //logging messages can happen in Core, meaning, otherside plugin can be not started yet
+             //those should be just printed
++        /*
+             if (_settings.IsDirect() == true) {
+                 _direct.Output(messageInfo, message);
+             }
++        */
++
++        /* Set syslog mode and abrivation to false*/
++            _direct.Mode(false, false);
++            _direct.Output(info, message);
+
+             if (_dispatcher != nullptr) {
+                 uint8_t serializationBuffer[DataSize];

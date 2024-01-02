@@ -33,6 +33,7 @@ SRC_URI += "file://r2/0003-OCDM-increase-RPC-comm-timeout.patch \
            file://r2/0006-Increase-buffer-size-of-COMRPC-messages.patch \
            file://r2/0007-Make-size-type-of-Core-Frame-Text-configurable.patch \
            file://r2/0008-Fix-calculation-of-handled-size.patch \
+           file://r2/wpeframework_version_r2.1.patch \
            "
 
 inherit systemd update-rc.d pythonnative

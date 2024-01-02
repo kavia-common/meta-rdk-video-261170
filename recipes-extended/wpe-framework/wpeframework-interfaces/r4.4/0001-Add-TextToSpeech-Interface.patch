@@ -1,0 +1,21 @@
+diff --git a/interfaces/ITextToSpeech.h b/interfaces/ITextToSpeech.h
+index 3c74dc0..98b394b 100644
+--- a/interfaces/ITextToSpeech.h
++++ b/interfaces/ITextToSpeech.h
+@@ -80,6 +80,7 @@ namespace Exchange {
+         virtual uint32_t SetFallbackText(const string scenario,const string value) = 0;
+         virtual uint32_t SetAPIKey(const string apikey) = 0;
+         virtual uint32_t SetPrimaryVolDuck(const uint8_t prim) = 0;
++        virtual uint32_t SetACL(const string method,const string apps) = 0;
+ 
+         // @brief Retrieve tts configuration attributes 
+         // @param config tts configuration
+@@ -94,7 +95,7 @@ namespace Exchange {
+         // @param text for conversion
+         // @param speechid returns id for the text 
+         // @param status return status
+-        virtual uint32_t Speak(const string text,uint32_t &speechid/* @out */,TTSErrorDetail &status/* @out */) = 0;
++        virtual uint32_t Speak(const string callsign,const string text,uint32_t &speechid/* @out */,TTSErrorDetail &status/* @out */) = 0;
+         
+         // @brief Cancel the speech
+         // @param speechid id of text to be cancelled
