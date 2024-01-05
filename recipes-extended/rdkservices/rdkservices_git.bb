@@ -30,8 +30,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            file://0001-Activation-Deactivation-api-performancemetrics.patch \
           "
 
-# Jan 04 2024
-SRCREV = "328169cc1bf3f845475f01b14cfc8b8fb17e5155"
+# Jan 05 2024
+SRCREV = "367bc2845e606d3acec468740a84812386fb9288"
 
 TOOLCHAIN = "gcc"
 EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4', ' -DUSE_THUNDER_R4=ON', '', d)}"
