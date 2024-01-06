@@ -51,11 +51,12 @@ def get_cobalt_platform(d):
 COBALT_PLATFORM ?= "${@get_cobalt_platform(d)}"
 COBALT_BUILD_TYPE ?= "${@bb.utils.contains('DISTRO_FEATURES', 'cobalt-qa', 'qa', 'gold', d)}"
 
-PACKAGECONFIG ?= "cryptography ${COBALT_BUILD_TYPE}"
+PACKAGECONFIG ?= "cbcs cryptography ${COBALT_BUILD_TYPE}"
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'opencdm', 'opencdm', '', d)}"
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'thunder_security_disable', '', 'securityagent', d)}"
 
 PACKAGECONFIG[opencdm]       = "rdk_enable_ocdm=true,rdk_enable_ocdm=false,,"
+PACKAGECONFIG[cbcs]          = "rdk_enable_cbcs=true,rdk_enable_cbcs=false,,"
 PACKAGECONFIG[securityagent] = "rdk_enable_securityagent=true,rdk_enable_securityagent=false,,"
 PACKAGECONFIG[cryptography]  = "rdk_enable_cryptography=true,rdk_enable_cryptography=false,,"
 PACKAGECONFIG[qa]            = ",,nodejs-native,"
