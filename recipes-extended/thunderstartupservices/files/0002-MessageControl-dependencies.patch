@@ -1,0 +1,21 @@
+From: Gururaaja E S R <Gururaja_ErodeSriranganRamlingham@comcast.com>
+Date: Mon, 12 Dec 2023 11:18:04 +0000
+Subject: Updated MessageControl in ThunderStartupServices
+Source: COMCAST
+Upstream-Status: N/A
+Signed-off-by: Gururaaja E S R <Gururaja_ErodeSriranganRamlingham@comcast.com>
+
+diff -uprN a/systemd/system/wpeframework-deviceidentification.service b/systemd/system/wpeframework-deviceidentification.service
+--- a/systemd/system/wpeframework-messagecontrol.service	2023-10-10 11:03:00.000000000 +0300
++++ b/systemd/system/wpeframework-messagecontrol.service	2023-10-10 12:00:25.997616197 +0300
+@@ -0,0 +1,10 @@
++[Unit]
++Description=WPEFramework MessageControl Initialiser
++Requires=wpeframework.service
++After=wpeframework.service
++[Service]
++Type=oneshot
++RemainAfterExit=yes
++ExecStart=/usr/bin/PluginActivator MessageControl
++[Install]
++WantedBy=sky.service
