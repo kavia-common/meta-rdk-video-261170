@@ -1,0 +1,2 @@
+# Remove AOSP container virtual input to be used by WesterOS/Wayland from the RDK side
+ACTION=="add", SUBSYSTEM=="input", ATTRS{id/vendor}=="0ace", ENV{DEVNAME}=="/dev/input/*", RUN="/bin/rm %N"
