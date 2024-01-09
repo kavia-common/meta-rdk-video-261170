@@ -30,11 +30,12 @@ SERVICES_COMMON = "\
     wpeframework-persistentstore.service \
     wpeframework-playerinfo.service \
     wpeframework-secmanager.service \
-    wpeframework-firebolt.service \
     wpeframework-systemaudioplayer.service \
     wpeframework-texttospeech.service \
     wpeframework-wifi.service \
     "
+
+SERVICES_FIREBOLT="wpeframework-firebolt.service"
 
 do_install() {
     install -d ${D}${systemd_system_unitdir}
@@ -47,6 +48,15 @@ do_install() {
         install -d ${D}${sysconfdir}/systemd/system/sky.service.wants
         ln -sf ${systemd_system_unitdir}/${x} ${D}${sysconfdir}/systemd/system/sky.service.wants/${x}
     done
+
+    if [ "${@bb.utils.contains_any('DISTRO_FEATURES', 'thunder-rs flex2_rdk firebolt_rdk_certify enable_ripple', 'true', 'false', d)}" = "true" ]; then
+        install -m 0644 ${S}/${SERVICES_FIREBOLT} ${D}${systemd_system_unitdir}
+        install -d ${D}${sysconfdir}/systemd/system/${SERVICES_FIREBOLT}.requires
+        ln -sf ${systemd_system_unitdir}/wpeframework.service ${D}${sysconfdir}/systemd/system/${SERVICES_FIREBOLT}.requires/wpeframework.service
+
+        install -d ${D}${sysconfdir}/systemd/system/sky.service.wants
+        ln -sf ${systemd_system_unitdir}/${SERVICES_FIREBOLT} ${D}${sysconfdir}/systemd/system/sky.service.wants/${SERVICES_FIREBOLT}
+    fi
 }
 
 FILES_${PN} += "${systemd_system_unitdir} ${sysconfdir}/systemd/system"
