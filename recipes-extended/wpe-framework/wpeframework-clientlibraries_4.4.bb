@@ -43,6 +43,10 @@ RDEPENDS_${PN}_append_dunfell = "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_sv
 RDEPENDS_${PN}_append_dunfell += " wpeframework"
 RDEPENDS_${PN}_append_dunfell += " rdkperf"
 
+
+RDEPENDS_${PN}_append_kirkstone = "${@bb.utils.contains('DISTRO_FEATURES', 'sage_svp', ' gst-svp-ext', '', d)}"
+RDEPENDS_${PN}_append_kirkstone = "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', ' gst-svp-ext', '', d)}"
+
 #Cryptography library 
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_icrypto_openssl','openssl', 'virtual/secapi', d)}"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_icrypto_openssl','', 'secapi-netflix', d)}"
