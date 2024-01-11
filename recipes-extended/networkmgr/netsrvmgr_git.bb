@@ -66,19 +66,32 @@ export PNI_CONFIG_ALLOW_PNI_TO_DISABLE_WIFI ?= "true"
 
 CPPFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'wifi', bb.utils.contains('PNI_CONFIG_DISABLE_PNI', 'true', '-DDISABLE_PNI', '', d), '', d)}"
 
+def is_variable_defined(var, d):
+    val = d.getVar(var)
+    if not val:
+        return "false"
+    return "true"
+
 do_install_append() {
         install -d ${D}${bindir}
         install -d ${D}${sysconfdir}/netsrvmgr
         install -d ${D}${systemd_unitdir}/system
         install -d ${D}${base_libdir}/rdk
 
-        sed -i '/CONNECTIVITY_ENDPOINT_1/c CONNECTIVITY_ENDPOINT_1=${CONNECTIVITY_ENDPOINT_1}' ${S}/conf/netsrvmgr.conf
-        sed -i '/CONNECTIVITY_ENDPOINT_2/c CONNECTIVITY_ENDPOINT_2=${CONNECTIVITY_ENDPOINT_2}' ${S}/conf/netsrvmgr.conf
-        sed -i '/CONNECTIVITY_ENDPOINT_3/c CONNECTIVITY_ENDPOINT_3=${CONNECTIVITY_ENDPOINT_3}' ${S}/conf/netsrvmgr.conf
+        if ${@is_variable_defined('CONNECTIVITY_ENDPOINT_1', d)}; then
+            sed -i '/CONNECTIVITY_ENDPOINT_1/c CONNECTIVITY_ENDPOINT_1=${CONNECTIVITY_ENDPOINT_1}' ${S}/conf/netsrvmgr.conf
+            sed -i '/CONNECTIVITY_ENDPOINT_1/c CONNECTIVITY_ENDPOINT_1=${CONNECTIVITY_ENDPOINT_1}' ${S}/conf/netsrvmgr.conf.tv
+        fi
 
-        sed -i '/CONNECTIVITY_ENDPOINT_1/c CONNECTIVITY_ENDPOINT_1=${CONNECTIVITY_ENDPOINT_1}' ${S}/conf/netsrvmgr.conf.tv
-        sed -i '/CONNECTIVITY_ENDPOINT_2/c CONNECTIVITY_ENDPOINT_2=${CONNECTIVITY_ENDPOINT_2}' ${S}/conf/netsrvmgr.conf.tv
-        sed -i '/CONNECTIVITY_ENDPOINT_3/c CONNECTIVITY_ENDPOINT_3=${CONNECTIVITY_ENDPOINT_3}' ${S}/conf/netsrvmgr.conf.tv
+        if ${@is_variable_defined('CONNECTIVITY_ENDPOINT_2', d)}; then
+            sed -i '/CONNECTIVITY_ENDPOINT_2/c CONNECTIVITY_ENDPOINT_2=${CONNECTIVITY_ENDPOINT_2}' ${S}/conf/netsrvmgr.conf
+            sed -i '/CONNECTIVITY_ENDPOINT_2/c CONNECTIVITY_ENDPOINT_2=${CONNECTIVITY_ENDPOINT_2}' ${S}/conf/netsrvmgr.conf.tv
+        fi
+
+        if ${@is_variable_defined('CONNECTIVITY_ENDPOINT_3', d)}; then
+            sed -i '/CONNECTIVITY_ENDPOINT_3/c CONNECTIVITY_ENDPOINT_3=${CONNECTIVITY_ENDPOINT_3}' ${S}/conf/netsrvmgr.conf
+            sed -i '/CONNECTIVITY_ENDPOINT_3/c CONNECTIVITY_ENDPOINT_3=${CONNECTIVITY_ENDPOINT_3}' ${S}/conf/netsrvmgr.conf.tv
+        fi
 
         install -m 0644 ${S}/conf/netsrvmgr.conf ${D}${sysconfdir}
         install -m 0644 ${S}/conf/netsrvmgr_Telemetry_LoggingParams.json ${D}${sysconfdir}
