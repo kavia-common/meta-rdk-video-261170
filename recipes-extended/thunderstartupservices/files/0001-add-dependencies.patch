@@ -26,8 +26,8 @@ diff -uprN a/systemd/system/wpeframework-avcast.service b/systemd/system/wpefram
 @@ -0,0 +1,10 @@
 +[Unit]
 +Description=WPEFramework AVCast Initialiser
-+Requires=wpeframework.service wpeframework-authservice.service avahi-daemon.service
-+After==wpeframework.service wpeframework-authservice.service avahi-daemon.service
++Requires=wpeframework.service wpeframework-authservice.service
++After==wpeframework.service wpeframework-authservice.service
 +[Service]
 +Type=oneshot
 +RemainAfterExit=yes
