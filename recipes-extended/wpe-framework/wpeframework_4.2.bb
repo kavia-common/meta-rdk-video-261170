@@ -39,6 +39,7 @@ SRC_URI += "file://r4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch \
             file://r4/ONEM-31782_R4.patch \
             file://r4/linking_messaging_library.patch \
             file://r4/Enable_Thunder_Logging_R4.patch \
+            file://r4/PR_1268_Close_half_way_open_sockets.patch \
             "
 
 inherit systemd update-rc.d pythonnative
@@ -47,7 +48,7 @@ WPEFRAMEWORK_PERSISTENT_PATH = "/opt/persistent/rdkservices"
 WPEFRAMEWORK_SYSTEM_PREFIX = "OE"
 WPEFRAMEWORK_PORT = "9998"
 WPEFRAMEWORK_BINDING = "127.0.0.1"
-WPEFRAMEWORK_IDLE_TIME = "180"
+WPEFRAMEWORK_IDLE_TIME = "0"
 WPEFRAMEWORK_THREADPOOL_COUNT ?= "8"
 WPEFRAMEWORK_EXIT_REASONS ?= "WatchdogExpired"
 
