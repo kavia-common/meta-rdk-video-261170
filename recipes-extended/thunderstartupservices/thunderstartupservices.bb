@@ -14,6 +14,7 @@ SRCREV = "${AUTOREV}"
 S = "${WORKDIR}/git/systemd/system"
 
 SERVICES_COMMON = "\
+    wpeframework-messagecontrol.service \
     wpeframework-avinput.service \
     wpeframework-deviceinfo.service \
     wpeframework-authservice.service \
