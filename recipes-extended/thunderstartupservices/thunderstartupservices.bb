@@ -17,9 +17,14 @@ SERVICES_COMMON = "\
     wpeframework-avinput.service \
     wpeframework-deviceinfo.service \
     wpeframework-authservice.service \
+    wpeframework-bluetooth.service \
     wpeframework-deviceprovisioning.service \
     wpeframework-displayinfo.service \
+    wpeframework-displaysettings.service \
     wpeframework-eastereggs.service \
+    wpeframework-frontpanel.service \
+    wpeframework-hdcpprofile.service \
+    wpeframework-hdmiinput.service \
     wpeframework-locationsync.service \
     wpeframework-maintenancemanager.service \
     wpeframework-monitor.service \
@@ -30,9 +35,15 @@ SERVICES_COMMON = "\
     wpeframework-persistentstore.service \
     wpeframework-playerinfo.service \
     wpeframework-secmanager.service \
+    wpeframework-remotecontrol.service \
+    wpeframework-system.service \
     wpeframework-systemaudioplayer.service \
+    wpeframework-telemetry.service \
     wpeframework-texttospeech.service \
+    wpeframework-voicecontrol.service \
+    wpeframework-watermark.service \
     wpeframework-wifi.service \
+    wpeframework-xcast.service \
     "
 
 SERVICES_FIREBOLT="wpeframework-firebolt.service"
