@@ -34,8 +34,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0008-R4.4.1-MessageControl.patch','',d)} \
           "
 
-# Jan 29 2024
-SRCREV = "48973ba7523b7769d05505fe9c1dfebf31e21e37"
+# Jan 30 2024
+SRCREV = "6584f981825c9145b63ee6a16f631842e69a24fb"
 
 TOOLCHAIN = "gcc"
 DISTRO_FEATURES_CHECK = "wpe_r4_4 wpe_r4"
