@@ -35,7 +35,7 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
           "
 
 # Jan 30 2024
-SRCREV = "6584f981825c9145b63ee6a16f631842e69a24fb"
+SRCREV = "06e0573258bb700a5169acd7ac4ca712c52d79c1"
 
 TOOLCHAIN = "gcc"
 DISTRO_FEATURES_CHECK = "wpe_r4_4 wpe_r4"
