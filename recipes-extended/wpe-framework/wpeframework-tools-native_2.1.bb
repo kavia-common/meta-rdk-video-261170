@@ -10,8 +10,6 @@ SRCREV_thunder = "${THUNDER_RELEASE_TAG_NAME}"
 
 inherit cmake pkgconfig native python3native
 
-RDEPENDS_${PN} = "python3"
-
 DEPENDS = "\
     python3-native \
     python3-jsonref-native \
