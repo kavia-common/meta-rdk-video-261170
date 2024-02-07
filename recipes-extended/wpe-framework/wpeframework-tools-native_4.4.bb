@@ -22,3 +22,6 @@ DEPENDS_append_daisy = " python3-enum34-native"
 OECMAKE_SOURCEPATH = "${WORKDIR}/git"
 
 FILES_${PN} += "${datadir}/*/Modules/*.cmake"
+do_compile[nostamp] = "1"
+do_populate_sysroot[nostamp] = "1"
+
