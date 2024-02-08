@@ -6,7 +6,7 @@ PROVIDES = "TvMgr-plugins"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://../LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
-inherit cmake pkgconfig
+inherit cmake pkgconfig python3native
 
 include recipes-extended/rdkservices/include/memory-check-support.inc
 
@@ -19,7 +19,6 @@ SRCREV = "${AUTOREV}"
 S = "${WORKDIR}/git/tvmgr-plugins"
 CXXFLAGS_append = " -I${STAGING_INCDIR}/WPEFramework"
 
-EXTRA_OECMAKE += " -DPYTHON_EXECUTABLE=${STAGING_BINDIR_NATIVE}/python3-native/python3"
 
 INCLUDE_DIRS = " \
     -I${PKG_CONFIG_SYSROOT_DIR}/usr/include/WPEFramework/ \

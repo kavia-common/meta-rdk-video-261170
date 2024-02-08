@@ -47,7 +47,7 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/1001-Disable-MessageDispatcher-Enable-stderr.patch \
             "
 
-inherit systemd update-rc.d ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "python3native", "pythonnative", d)}
+inherit systemd update-rc.d python3native
 
 WPEFRAMEWORK_PERSISTENT_PATH = "/opt/persistent/rdkservices"
 WPEFRAMEWORK_SYSTEM_PREFIX = "OE"
@@ -126,7 +126,6 @@ EXTRA_OECMAKE += " \
     -DENABLED_TRACING_LEVEL=2 \
     -DPERSISTENT_PATH=${WPEFRAMEWORK_PERSISTENT_PATH} \
     -DSYSTEM_PREFIX=${WPEFRAMEWORK_SYSTEM_PREFIX} \
-    -DPYTHON_EXECUTABLE=${STAGING_BINDIR_NATIVE}/python3-native/python3 \
     -DIDLE_TIME=${WPEFRAMEWORK_IDLE_TIME} \
     -DTHREADPOOL_COUNT=${WPEFRAMEWORK_THREADPOOL_COUNT} \
     -DHIDE_NON_EXTERNAL_SYMBOLS=OFF \

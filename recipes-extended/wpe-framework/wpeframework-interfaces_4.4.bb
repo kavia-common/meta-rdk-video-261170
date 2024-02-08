@@ -3,6 +3,8 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=2f6c18f99faffa0e5d4ff478705c53f8"
 PR = "r0"
 
+inherit python3native
+
 require include/thunder.inc
 DEPENDS = "wpeframework wpeframework-tools-native"
 
@@ -40,7 +42,6 @@ PACKAGECONFIG ?= "release"
 EXTRA_OECMAKE += " \
     -DBUILD_SHARED_LIBS=ON \
     -DBUILD_REFERENCE=${SRCREV} \
-    -DPYTHON_EXECUTABLE=${STAGING_BINDIR_NATIVE}/python3-native/python3 \
 "
 
 # ----------------------------------------------------------------------------

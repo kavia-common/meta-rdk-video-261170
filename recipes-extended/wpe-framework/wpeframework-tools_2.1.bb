@@ -10,7 +10,7 @@ SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=git;branch=R2;name=t
 # Sep 29, 2022, 82d4791478934292f7260fef233b9743fa34d88e
 SRCREV_thunder = "${THUNDER_RELEASE_TAG_NAME}"
 
-inherit cmake pkgconfig native python3native
+inherit cmake pkgconfig python3native
 
 DEPENDS = "\
     python3-native \
@@ -27,3 +27,5 @@ EXTRA_OECMAKE_append_daisy = " ${OECMAKE_SOURCEPATH} "
 do_generate_toolchain_file_append_daisy() {
   sed -i 's/CMAKE_FIND_ROOT_PATH_MODE_PROGRAM ONLY/CMAKE_FIND_ROOT_PATH_MODE_PROGRAM BOTH/g' ${WORKDIR}/toolchain.cmake
 }
+
+BBCLASSEXTEND = "native nativesdk"

@@ -5,6 +5,8 @@ PR = "r0"
 
 require include/thunder.inc
 
+inherit python3native
+
 PV = "4.2+git${SRCPV}"
 
 DEPENDS = "wpeframework wpeframework-tools-native"
@@ -44,7 +46,6 @@ PACKAGECONFIG ?= "release"
 EXTRA_OECMAKE += " \
     -DBUILD_SHARED_LIBS=ON \
     -DBUILD_REFERENCE=${SRCREV} \
-    -DPYTHON_EXECUTABLE=${STAGING_BINDIR_NATIVE}/python3-native/python3 \
 "
 
 # ----------------------------------------------------------------------------

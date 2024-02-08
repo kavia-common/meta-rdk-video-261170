@@ -41,7 +41,7 @@ SRC_URI += "file://r2/0003-OCDM-increase-RPC-comm-timeout.patch \
 # 0001-cmakepp-support-for-cmake-version-3.22.patch - can be removed once we migrate to thunder version R4, where python is used to generate the config.
 SRC_URI_append_kirkstone = " file://r2/0001-cmakepp-support-for-cmake-version-3.22.patch"
 
-inherit systemd update-rc.d ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "python3native", "pythonnative", d)}
+inherit systemd update-rc.d python3native
 
 WPEFRAMEWORK_PERSISTENT_PATH = "/opt/persistent/rdkservices"
 WPEFRAMEWORK_SYSTEM_PREFIX = "OE"
@@ -120,7 +120,6 @@ EXTRA_OECMAKE += " \
     -DBINDING=${WPEFRAMEWORK_BINDING} \
     -DPERSISTENT_PATH=${WPEFRAMEWORK_PERSISTENT_PATH} \
     -DSYSTEM_PREFIX=${WPEFRAMEWORK_SYSTEM_PREFIX} \
-    -DPYTHON_EXECUTABLE=${STAGING_BINDIR_NATIVE}/python3-native/python3 \
     -DIDLE_TIME=${WPEFRAMEWORK_IDLE_TIME} \
     -DTHREADPOOL_COUNT=${WPEFRAMEWORK_THREADPOOL_COUNT} \
     -DEXCEPTION_CATCHING=ON \

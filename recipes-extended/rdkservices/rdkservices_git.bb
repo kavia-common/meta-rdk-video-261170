@@ -6,7 +6,7 @@ PR = "r1"
 PV = "3.0+git${SRCPV}"
 
 S = "${WORKDIR}/git"
-inherit cmake pkgconfig
+inherit cmake pkgconfig python3native
 
 SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main \
            file://0002-RDK-28534-Comcast-Security-Agent-changes.patch \
@@ -194,7 +194,6 @@ MONITOR_PLUGIN_ARGS                ?= " \
 "
 
 EXTRA_OECMAKE += " \
-    -DPYTHON_EXECUTABLE=${STAGING_BINDIR_NATIVE}/python3-native/python3 \
     -DBUILD_REFERENCE=${SRCREV} \
     -DBUILD_SHARED_LIBS=ON \
     -DSECAPI_LIB=sec_api \

@@ -6,24 +6,19 @@ require include/thunder.inc
 PV = "4.4+git${SRCPV}"
 
 SRC_URI = "git://github.com/rdkcentral/ThunderTools.git;protocol=git;branch=R4_4"
-#SRC_URI += "file://0001-startuporder-configure-config-generator.patch"
 SRC_URI += "file://DELIA-64571-global-buffer-overflow-in-WPEFrameworkCom.patch"
+SRC_URI += "file://0003-R4.4-Change-MODULE-PATH.patch"
 
 SRCREV = "R4.4.1"
-#SRCREV = "${THUNDER_RELEASE_TAG_NAME}"
 
-inherit cmake pkgconfig native python3native
+inherit cmake pkgconfig python3native
 
 DEPENDS = "\
     python3-native \
     python3-jsonref-native \
 "
 
-DEPENDS_append_daisy = " python3-enum34-native"
+FILES_${PN} += "${datadir}/*/Modules/*.cmake"
 
 OECMAKE_SOURCEPATH = "${WORKDIR}/git"
-
-FILES_${PN} += "${datadir}/*/Modules/*.cmake"
-do_compile[nostamp] = "1"
-do_populate_sysroot[nostamp] = "1"
-
+BBCLASSEXTEND = "native nativesdk"

@@ -9,17 +9,15 @@ SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=git;branch=R4"
 SRC_URI += "file://0001-startuporder-configure-config-generator.patch"
 
 SRCREV = "R4.2"
-#SRCREV = "${THUNDER_RELEASE_TAG_NAME}"
 
-inherit cmake pkgconfig native python3native
+inherit cmake pkgconfig python3native
 
 DEPENDS = "\
     python3-native \
     python3-jsonref-native \
 "
 
-DEPENDS_append_daisy = " python3-enum34-native"
+FILES_${PN} += "${datadir}/*/Modules/*.cmake"
 
 OECMAKE_SOURCEPATH = "${WORKDIR}/git/Tools"
-
-FILES_${PN} += "${datadir}/*/Modules/*.cmake"
+BBCLASSEXTEND = "native nativesdk"

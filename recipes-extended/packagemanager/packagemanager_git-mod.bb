@@ -7,7 +7,7 @@ PV = "${SRCREV}+git${SRCPV}"
 
 S = "${WORKDIR}/git"
 
-inherit cmake pkgconfig
+inherit cmake pkgconfig python3native
 
 SRC_URI = "git://github.com/rdkcentral/PackageManager.git;protocol=https;branch=main"
 
@@ -17,7 +17,6 @@ DEPENDS += "wpeframework wpeframework-interfaces wpeframework-tools-native"
 RDEPENDS_${PN} += "wpeframework "
 
 EXTRA_OECMAKE += " \
-    -DPYTHON_EXECUTABLE=${STAGING_BINDIR_NATIVE}/python3-native/python3 \
     -DBUILD_REFERENCE=${SRCREV} \
     -DBUILD_SHARED_LIBS=ON \
 "

@@ -1,0 +1,32 @@
+diff --git a/Tools/CMakeLists.txt b/Tools/CMakeLists.txt
+index 93e736e2..c027d7f1 100644
+--- a/Tools/CMakeLists.txt
++++ b/Tools/CMakeLists.txt
+@@ -50,17 +50,23 @@ configure_file( "${CMAKE_SOURCE_DIR}/cmake/FindConfigGenerator.cmake.in"
+ 
+ install(FILES 
+         "${CMAKE_CURRENT_BINARY_DIR}/FindProxyStubGenerator.cmake"
+-    DESTINATION ${GENERIC_CMAKE_MODULE_PATH}
++        DESTINATION
++        ${CMAKE_INSTALL_PREFIX}/lib/cmake/ProxyStubGenerator
++        RENAME ProxyStubGeneratorConfig.cmake
+ )
+ 
+ install(FILES 
+         "${CMAKE_CURRENT_BINARY_DIR}/FindJsonGenerator.cmake"
+-    DESTINATION ${GENERIC_CMAKE_MODULE_PATH}
++        DESTINATION
++        ${CMAKE_INSTALL_PREFIX}/lib/cmake/JsonGenerator
++        RENAME JsonGeneratorConfig.cmake
+ )
+ 
+ install(FILES
+-    "${CMAKE_CURRENT_BINARY_DIR}/FindConfigGenerator.cmake"
+-    DESTINATION ${GENERIC_CMAKE_MODULE_PATH}
++        "${CMAKE_CURRENT_BINARY_DIR}/FindConfigGenerator.cmake"
++        DESTINATION
++        ${CMAKE_INSTALL_PREFIX}/lib/cmake/ConfigGenerator
++        RENAME ConfigGeneratorConfig.cmake
+ )
+ 
+ 
