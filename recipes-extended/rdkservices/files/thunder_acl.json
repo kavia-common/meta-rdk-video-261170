@@ -97,9 +97,11 @@
           "default" : "blocked",
           "PlayerInfo" : { "default" : "allowed" },
           "DisplayInfo" : { "default" : "allowed" },
+          "DeviceInfo" : { "default" : "allowed" },
           "DeviceIdentification" : { "default" : "allowed" },
-          "org.rdk.Network" : { "default" : "blocked", "methods" : [ "getDefaultInterface", "register", "getInterfaces" ] },
-          "org.rdk.TextToSpeech" : { "default" : "allowed", "methods" : [ "enabletts" ] },   
+          "org.rdk.Network" : { "default" : "blocked", "methods" : [ "getDefaultInterface", "register", "unregister", "getInterfaces" ] },
+          "org.rdk.TextToSpeech" : { "default" : "allowed", "methods" : [ "enabletts" ] },
+          "org.rdk.Bluetooth" : { "default" : "blocked", "methods" : [ "getConnectedDevices", "register", "unregister" ] },
           "OCDM" : { "default" : "allowed" },
           "org.rdk.AuthService" : { "default" : "blocked", "methods" : [ "getExperience" ] }
         },
