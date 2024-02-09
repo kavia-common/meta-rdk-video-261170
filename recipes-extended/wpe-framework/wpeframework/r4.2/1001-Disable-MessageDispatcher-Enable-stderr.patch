@@ -1,0 +1,35 @@
+Index: git/Source/messaging/MessageUnit.cpp
+===================================================================
+--- git.orig/Source/messaging/MessageUnit.cpp
++++ git/Source/messaging/MessageUnit.cpp
+@@ -239,6 +239,10 @@ namespace WPEFramework {
+         {
+             //logging messages can happen in Core, meaning, otherside plugin can be not started yet
+             //those should be just printed
++#if 1
++            _direct.Mode(false, true);
++            _direct.Output(info, message);
++#else
+             if (_settings.IsDirect() == true) {
+                 _direct.Output(info, message);
+             }
+@@ -260,6 +264,7 @@ namespace WPEFramework {
+                     TRACE_L1("Unable to push data, buffer is too small!");
+                 }
+             }
++#endif
+         }
+     }
+ }
+Index: git/Source/core/Trace.h
+===================================================================
+--- git.orig/Source/core/Trace.h
++++ git/Source/core/Trace.h
+@@ -82,7 +82,6 @@ namespace WPEFramework {
+ 
+ #if defined(CORE_TRACE_NOT_ALLOWED) && !defined(__WINDOWS__) 
+ #define TRACE_FORMATTING(fmt, ...)                                                                            \
+-    _Pragma ("GCC warning \"Using 'TRACE_Lx' outside of Thunder Core is deprecated\"")                        \
+     TRACE_FORMATTING_IMPL(fmt, ##__VA_ARGS__)
+ #else
+ #define TRACE_FORMATTING(fmt, ...)                                                                            \

@@ -16,11 +16,11 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://r4.2/R4.2_compilation_error_assert.patch \
            file://0001-fixing-netflix-ocdm-playback-failure.patch \
            file://r4.4/0001-CSXIONE-69-Cryptography-CipherNetflix.r4.4.patch \
+           file://r4.4/0003-trace_l2-BuildError-fix.patch \
           "
 #           file://r4.2/R4.2_compilation_error_assert.patch \
 #           file://0001-fixing-netflix-ocdm-playback-failure.patch \
 #           file://0001-link-secapi-crypto.patch \
-#           file://r4.2/R4.1_Trace_enabled_error_wpeframework_clientlibraries.patch \
 #           file://r4.2/0001-Add-a-new-metrics-punch-through-on-the-OCDM-framework_4.2.patch \
 #           "
 

@@ -31,6 +31,7 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/DELIA-56519_wpeframework_fix_R4.patch \
             file://r4.4/LLAMA-2254_fix_netlink_buffer_size_error.patch \
             file://r4.4/R4.3.2_Wait_for_Open_in_Communication_Channel.patch \
+            file://r4.4/1001-Disable-MessageDispatcher-Enable-stderr.patch \
            "
 
 #Additional patches specific to Comcast
@@ -114,7 +115,7 @@ EXTRA_OECMAKE += " \
     -DTREE_REFERENCE=${SRCREV_thunder} \
     -DPORT=${WPEFRAMEWORK_PORT} \
     -DBINDING=${WPEFRAMEWORK_BINDING} \
-    -DENABLED_TRACING_LEVEL=0 \
+    -DENABLED_TRACING_LEVEL=2 \
     -DPERSISTENT_PATH=${WPEFRAMEWORK_PERSISTENT_PATH} \
     -DSYSTEM_PREFIX=${WPEFRAMEWORK_SYSTEM_PREFIX} \
     -DPYTHON_EXECUTABLE=${STAGING_BINDIR_NATIVE}/python3-native/python3 \
