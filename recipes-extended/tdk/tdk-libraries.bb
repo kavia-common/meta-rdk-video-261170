@@ -2,7 +2,7 @@ SUMMARY = "RDK Libraries compilation for Test Development Kit"
 SECTION = "console/utils"
 LICENSE = "Apache-2.0"
 
-LIC_FILES_CHKSUM = "file://LICENSE;md5=94800ec97dc80e9d6e0c228c2100adc2"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=83580188a48f5ab2614d0345f0833ce3"
 PV = "${RDK_RELEASE}"
 SRC_URI = "${CMF_GIT_ROOT}/rdkv/tools/tdkv;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=tdk"
 SRCREV_tdk = "${AUTOREV}"

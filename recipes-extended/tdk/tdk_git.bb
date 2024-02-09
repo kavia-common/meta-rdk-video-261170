@@ -2,7 +2,7 @@ SUMMARY = "Test Development Kit for RDK stack"
 SECTION = "console/utils"
 
 LICENSE = "Apache-2.0"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=94800ec97dc80e9d6e0c228c2100adc2"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=83580188a48f5ab2614d0345f0833ce3"
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
 PV = "${RDK_RELEASE}+git${SRCPV}"
