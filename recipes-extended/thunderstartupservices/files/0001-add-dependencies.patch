@@ -236,8 +236,8 @@ diff -uprN a/systemd/system/wpeframework-firebolt.service b/systemd/system/wpefr
 @@ -0,0 +1,10 @@
 +[Unit]
 +Description=WPEFramework firebolt Initialiser
-+Requires=wpeframework.service ripple.service
-+After=wpeframework.service ripple.service
++Requires=wpeframework.service
++After=wpeframework.service
 +[Service]
 +Type=oneshot
 +RemainAfterExit=yes
