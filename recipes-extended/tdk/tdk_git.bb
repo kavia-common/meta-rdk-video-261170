@@ -42,7 +42,7 @@ DEPENDS_append_client = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone
 DEPENDS_append_hybrid = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' xupnp virtual/dtcpmgr ', d)}"
 
 DEPENDS += " libxml2  jsoncpp jsonrpc "
-RDEPENDS_${PN}  += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone' , ' bash ' , ' jsoncpp jsonrpc bash devicesettings ', d)}"
+RDEPENDS_${PN}  += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone' , ' tdk-libraries bash ' , ' jsoncpp jsonrpc bash devicesettings ', d)}"
 
 # This variable used as the condition for compiling TDK components
 # for hybrid and client devices

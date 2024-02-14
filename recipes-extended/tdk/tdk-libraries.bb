@@ -24,6 +24,15 @@ SRCREV_westeros_source = "${AUTOREV}"
 SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/iarmbus;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/iarmbus_source;name=iarmbus_source"
 SRCREV_iarmbus_source = "${AUTOREV}"
 
+fetch_aamp() {
+    AAMP_TAG=$(cat "${THISDIR}/../aamp/$1_git.bb" | grep $2 | cut -d "=" -f 2 | head -1 | awk '{$1=$1; gsub(/^"|"$/, ""); print}')
+    echo "AAMP_TAG: $AAMP_TAG"
+    cd "${WORKDIR}/git/RDK_Source/" || exit 1
+    git clone "https://code.rdkcentral.com/r/rdk/components/generic/$1" || exit 1
+    cd $1 ; git checkout $AAMP_TAG ; cd ../
+    mv $1 "$1_source"
+}
+
 FILES_SOLIBSDEV = ""
 
 inherit autotools systemd pkgconfig
@@ -45,9 +54,29 @@ copy_libraries() {
 
 WESTEROS_HAL_TYPE ?= "DRM"
 
-DEPENDS = "wayland virtual/egl libxkbcommon glib-2.0 wayland-native"
+DEPENDS = "wayland virtual/egl libxkbcommon glib-2.0 wayland-native curl cjson "
 
-do_configure[noexec] = "1"
+#Set the versions of the RDK libraries
+#For example if library is libtdk.so.0.0.0
+#EXTRA_OEMAKE_append = "  TDK_HAL_LIB_VERSION=0.0.0 "
+EXTRA_OEMAKE_append = "  DS_HAL_LIB_VERSION=0 "
+EXTRA_OEMAKE_append = " PWRMGR_HAL_LIB_VERSION=0 "
+EXTRA_OEMAKE_append = " CEC_HAL_LIB_VERSION=0 "
+EXTRA_OEMAKE_append = " BLE_HAL_LIB_VERSION=0 "
+EXTRA_OEMAKE_append = " MFR_HAL_LIB_VERSION=0.0.0 "
+EXTRA_OEMAKE_append = " DEEPSLEEP_HAL_LIB_VERSION=0 "
+EXTRA_OEMAKE_append = " WIFI_HAL_LIB_VERSION=0 "
+EXTRA_OEMAKE_append = " IARMBUS_LIB_VERSION=0 "
+EXTRA_OEMAKE_append = " ESSOS_LIB_VERSION=0 "
+EXTRA_OEMAKE_append = " WESTEROS_LIB_VERSION=0 "
+EXTRA_OEMAKE_append = " AAMP_LIB_VERSION="" "
+EXTRA_OEMAKE_append = " DS_LIB_VERSION="" "
+
+do_configure() {
+    fetch_aamp aamp AAMP_RELEASE_TAG_NAME
+    fetch_aamp aampabr AAMP_ABR_RELEASE_TAG_NAME
+    fetch_aamp aampmetrics AAMP_METRICS_RELEASE_TAG_NAME
+}
 
 do_compile_prepend() {
     cp ${S}/RDK_Source/iarmbus_source/core/include/*.h  ${S}/RDK_Source/iarmmgrs_source/hal/include/
@@ -56,6 +85,8 @@ do_compile_prepend() {
 }
 
 do_compile() {
+    compile AAMP
+    compile DeviceSettings
     compile DSHal
     compile PowerMgrHal
     compile HdmiCec
@@ -74,6 +105,8 @@ do_compile() {
 }
 
 do_install() {
+    copy_libraries AAMP
+    copy_libraries DeviceSettings
     copy_libraries DSHal
     copy_libraries PowerMgrHal
     copy_libraries HdmiCec
@@ -111,6 +144,17 @@ do_install() {
     install -m 0644 ${S}/RDK_Source/westeros_source/essos/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/iarmbus_source/core/include/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/westeros_source/simpleshell/protocol/*.h ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/aamp_source/Aamp*.h ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/aamp_source/main_aamp.h ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/aamp_source/Accessibility.hpp ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/aamp_source/subtitle/*.h ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/aamp_source/drm/*.h ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/aamp_source/drm/helper/*.h ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/aamp_source/downloader/*.h ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/aamp_source/closedcaptions/*.h ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/aampabr_source/*.h ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/aampmetrics_source/*.h ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/devicesettings_source/ds/include/manager.hpp ${D}${includedir}/
 }
 
 INSANE_SKIP_${PN} += "dev-so"
