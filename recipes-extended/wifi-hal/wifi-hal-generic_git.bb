@@ -18,6 +18,9 @@ DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'WIFI_CLIENT_ROAMING'
 EXTRA_OECONF += "--disable-static --disable-silent-rules "
 EXTRA_OECONF_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'WIFI_CLIENT_ROAMING', ' --enable-client-roaming', '', d)}"
 
+PACKAGECONFIG += "kvr"
+PACKAGECONFIG[kvr] = "--enable-kvr=yes,--enable-kvr=no,,"
+
 RDEPENDS_${PN} += "wpa-supplicant"
  
 inherit autotools systemd pkgconfig coverity
