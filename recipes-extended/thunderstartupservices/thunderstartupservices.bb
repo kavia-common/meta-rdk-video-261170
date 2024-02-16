@@ -5,7 +5,7 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 
 DEPENDS = "systemd"
 
-SRC_URI = "${RDK_COMPONENTS_ROOT_GIT}/generic/thunderstartupservices/generic;protocol=${RDK_GIT_PROTOCOL};branch=stable2 \
+SRC_URI = "${RDK_COMPONENTS_ROOT_GIT}/generic/thunderstartupservices/generic;protocol=${RDK_GIT_PROTOCOL};branch=2401_sprint \
     file://0001-add-dependencies.patch;patchdir=${WORKDIR}/git \
     file://0002-MessageControl-dependencies.patch;patchdir=${WORKDIR}/git \
 "
