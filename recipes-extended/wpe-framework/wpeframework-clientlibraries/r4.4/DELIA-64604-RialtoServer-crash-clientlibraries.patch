@@ -1,0 +1,48 @@
+diff --git a/Source/ocdm/open_cdm.cpp b/Source/ocdm/open_cdm.cpp
+index cd1f896..1daa59d 100644
+--- a/Source/ocdm/open_cdm.cpp
++++ b/Source/ocdm/open_cdm.cpp
+@@ -74,7 +74,13 @@ OpenCDMError StringToAllocatedBuffer(const std::string& source, char* destinatio
+             Core::SingletonType<OpenCDMAccessor>::Create(connector.c_str());
+         }
+         ~TheOne() {
+-            Core::SingletonType<OpenCDMAccessor>::Dispose();
++
++            if( Core::SingletonType<OpenCDMAccessor>::Dispose() == true ) {
++                // if the accessor was disposed here because the destructor of the static instance was called there
++                // was no proper dispose before (opencdm_dispose and/or Singleton::Dispose).
++                // The static dispose might be incomplete or have side effects (e.g. Threads could already be killed)
++                TRACE_L1(_T("OpenCDM Accessor was not disposed properly"));
++            }
+         }
+
+     public:
+@@ -85,7 +91,6 @@ OpenCDMError StringToAllocatedBuffer(const std::string& source, char* destinatio
+     } singleton;
+
+     OpenCDMAccessor& result = singleton.Instance();
+-    result.Reconnect();
+     return &result;
+ }
+
+@@ -623,7 +628,7 @@ OpenCDMError opencdm_get_metric_session_data(struct OpenCDMSession* session,
+
+
+ void opencdm_dispose() {
+-    Core::Singleton::Dispose();
++    Core::SingletonType<OpenCDMAccessor>::Dispose();
+ }
+
+ bool OpenCDMAccessor::WaitForKey(const uint8_t keyLength, const uint8_t keyId[],
+diff --git a/Source/ocdm/open_cdm_impl.h b/Source/ocdm/open_cdm_impl.h
+index 2719763..38cd092 100644
+--- a/Source/ocdm/open_cdm_impl.h
++++ b/Source/ocdm/open_cdm_impl.h
+@@ -67,6 +67,7 @@ protected:
+         , _sessionKeys()
+     {
+         TRACE_L1("Trying to open an OCDM connection @ %s\n", domainName);
++        Reconnect(); // make sure ResourceMonitor singleton is created before OpenCDMAccessor so the destruction order is correct
+     }
+
+     void Reconnect() const
