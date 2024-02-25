@@ -99,11 +99,11 @@ SRC_URI += "${@bb.utils.contains('PACKAGECONFIG', 'sdnotify', 'file://wpeframewo
 # Internet event is provided by the LocationSync plugin
 # WebSource event is provided by the WebServer plugin
 
-WPEFRAMEWORK_EXTERN_EVENTS ?= " \
-    Decryption \
-    ${@bb.utils.contains('PACKAGECONFIG', 'websource', 'WebSource', '', d)} \
-    Location Time Internet Provisioning \
-    ${@bb.utils.contains('DISTRO_FEATURES', 'thunder_security_disable', '', 'Security', d)} \
+WPEFRAMEWORK_EXTERN_EVENTS ?= "\
+Decryption \
+${@bb.utils.contains('PACKAGECONFIG', 'websource', 'WebSource ', '', d)}\
+Location Time Internet Provisioning \
+${@bb.utils.contains('DISTRO_FEATURES', 'thunder_security_disable', '', 'Security ', d)}\
 "
 
 EXTRA_OECMAKE += " \
