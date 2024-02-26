@@ -7,6 +7,7 @@ PV = "4.4+git${SRCPV}"
 
 SRC_URI = "git://github.com/rdkcentral/ThunderTools.git;protocol=git;branch=R4_4"
 #SRC_URI += "file://0001-startuporder-configure-config-generator.patch"
+SRC_URI += "file://DELIA-64571-global-buffer-overflow-in-WPEFrameworkCom.patch"
 
 SRCREV = "R4.4.1"
 #SRCREV = "${THUNDER_RELEASE_TAG_NAME}"
