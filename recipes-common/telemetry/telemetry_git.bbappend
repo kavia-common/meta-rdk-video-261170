@@ -5,7 +5,7 @@ SYSLOG-NG_DESTINATION_telemetry2_0 = "telemetry2_0.txt.0"
 SYSLOG-NG_LOGRATE_telemetry2_0 = "high"
 
 
-DEPENDS += " webconfig-framework"
+DEPENDS += " webconfig-framework mountutils libsyswrapper"
 
 CFLAGS += " -DENABLE_RDKV_SUPPORT -DENABLE_PS_PROCESS_SEARCH -DFEATURE_SUPPORT_WEBCONFIG "
 CFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'whoami_enabled', '-DWHOAMI_ENABLED', '', d)}"
@@ -19,3 +19,4 @@ do_install_append () {
 
 SYSTEMD_SERVICE_${PN} += "telemetry2_0.path"
 SYSTEMD_SERVICE_${PN} += "telemetry2_0.service"
+EXTRA_OECONF += " --enable-mountutils"
