@@ -1,0 +1,68 @@
+diff --git a/Source/core/MessageStore.cpp b/Source/core/MessageStore.cpp
+index 07e2e81e..5147e413 100644
+--- a/Source/core/MessageStore.cpp
++++ b/Source/core/MessageStore.cpp
+@@ -48,7 +48,17 @@ ENUM_CONVERSION_END(Core::Messaging::Metadata::type)
+             Controls& operator=(const Controls&) = delete;
+
+             Controls() = default;
+-            ~Controls() = default;
++            ~Controls()
++            {
++                _adminLock.Lock();
++
++                while (_controlList.size() > 0) {
++                    TRACE_L1(_T("tracecontrol %s, size = %u was not disposed before"), typeid(*_controlList.front()).name(), _controlList.size());
++                    _controlList.front()->Destroy();
++                }
++
++                _adminLock.Unlock();
++            }
+
+         public:
+             void Announce(Core::Messaging::IControl* control)
+@@ -97,7 +107,11 @@ ENUM_CONVERSION_END(Core::Messaging::Metadata::type)
+
+         Controls& ControlsInstance()
+         {
+-            return (Core::SingletonType<Controls>::Instance());
++            // do not use the SingleTonType as ControlsInstance will be referenced
++            // the SingleTonType dispose and the Controls would be newly created instead
++            // of the current one used
++            static Controls instance;
++            return instance;
+         }
+
+         static Core::Messaging::IStore* _storage;
+diff --git a/Source/core/Singleton.h b/Source/core/Singleton.h
+index 78cdf971..8735936c 100644
+--- a/Source/core/Singleton.h
++++ b/Source/core/Singleton.h
+@@ -103,6 +103,7 @@ namespace Core {
+         {
+            ListInstance().Unregister(this);
+            ASSERT(g_TypedSingleton != nullptr);
++           g_TypedSingleton = nullptr;
+         }
+
+     public:
+@@ -160,14 +161,18 @@ namespace Core {
+
+             ASSERT(g_TypedSingleton != nullptr);
+         }
+-        inline static void Dispose()
++        inline static bool Dispose()
+         {
+             // Unprotected. Make sure the dispose is *ONLY* called
+             // after all usage of the singlton is completed!!!
++            bool disposed = false;
+             if (g_TypedSingleton != nullptr) {
+
+                 delete g_TypedSingleton;
++                // note destructor will set g_TypedSingleton to nullptr;
++                disposed = true;
+             }
++            return disposed;
+         }
+
+     private:

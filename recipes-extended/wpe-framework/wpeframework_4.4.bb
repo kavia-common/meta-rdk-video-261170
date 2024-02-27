@@ -33,6 +33,7 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.4/LLAMA-2254_fix_netlink_buffer_size_error.patch \
             file://r4.4/R4.3.2_Wait_for_Open_in_Communication_Channel.patch \
             file://r4.4/1001-Disable-MessageDispatcher-Enable-stderr.patch \
+            file://r4.4/DELIA-64604-RialtoServer-crash.patch \
            "
 
 #Additional patches specific to Comcast

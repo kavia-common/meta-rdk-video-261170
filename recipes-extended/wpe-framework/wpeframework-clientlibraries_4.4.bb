@@ -17,6 +17,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://0001-fixing-netflix-ocdm-playback-failure.patch \
            file://r4.4/0001-CSXIONE-69-Cryptography-CipherNetflix.r4.4.patch \
            file://r4.4/0003-trace_l2-BuildError-fix.patch \
+           file://r4.4/DELIA-64604-RialtoServer-crash-clientlibraries.patch \
           "
 #           file://r4.2/R4.2_compilation_error_assert.patch \
 #           file://0001-fixing-netflix-ocdm-playback-failure.patch \
