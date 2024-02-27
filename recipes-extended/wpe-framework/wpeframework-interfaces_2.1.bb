@@ -14,6 +14,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r2/0001-RDK-40478-Run-AirplayDaemon-as-thunder-plugin.patch \
            file://0001-add-PersistLoadWatermark.patch \
            file://r2/0110-OMWAPPI-910-Increase-subsamples-limit-for-4k-content_new.patch \
+           file://r2/0001-Add-TextToSpeech-Interface.patch \
            file://r2/hdrtypes_displayinfo_R2.patch \
            file://r2/0001-Add-a-new-metrics-punch-through-on-the-OCDM-interface_2.1.patch \
            file://r2/DeviceInfo_SKU_R2.1.16.patch \
