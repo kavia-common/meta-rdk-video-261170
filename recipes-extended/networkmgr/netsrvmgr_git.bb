@@ -74,6 +74,7 @@ def is_variable_defined(var, d):
 
 do_install_append() {
         install -d ${D}${bindir}
+        install -d ${D}${sysconfdir}/
         install -d ${D}${sysconfdir}/netsrvmgr
         install -d ${D}${systemd_unitdir}/system
         install -d ${D}${base_libdir}/rdk
@@ -99,6 +100,10 @@ do_install_append() {
         install -m 0644 ${S}/udhcpc_interface@.service ${D}${systemd_unitdir}/system
 
         install -m 0644 ${S}/netsrvmgr.service ${D}${systemd_unitdir}/system
+
+	if ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_MIRACAST', 'true', 'false', d)}; then
+		install -m 0755 ${S}/p2p_udhcpc.script ${D}${sysconfdir}/netsrvmgr/
+	fi
 
         if ${@bb.utils.contains('DISTRO_FEATURES', 'USE_WIFI_HAL_GENERIC', 'true', 'false', d)}; then
             sed -i "/bssid=/d" ${D}${systemd_unitdir}/system/netsrvmgr.service 
