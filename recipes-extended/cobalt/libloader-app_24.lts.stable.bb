@@ -4,11 +4,11 @@ HOMEPAGE = "https://cobalt.dev"
 LICENSE = "BSD-3-Clause & Apache-2.0-with-LLVM-exception"
 LIC_FILES_CHKSUM = " \
     file://LICENSE;md5=0fca02217a5d49a14dfe2d11837bb34d \
-    file://../starboard/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57 \
+    file://../starboard/LICENSE;md5=a1045f140d2e71b4e089875cd5d07e42 \
 "
 
 inherit features_check
-REQUIRED_DISTRO_FEATURES = "cobalt-24"
+CONFLICT_DISTRO_FEATURES = "cobalt-23"
 
 require starboard_revision.inc
 
@@ -22,10 +22,9 @@ SRC_URI += "file://24/0003-breakpad-add-mapping-info.patch"
 SRC_URI += "file://24/0004-Build-fix-for-ARM64.patch"
 SRC_URI += "file://24/0005-Use-Yocto-host-toolchain.patch"
 
-PR = "10"
+PR = "20"
 SRCREV_cobalt = "24.lts.${PR}"
-SRCREV_starboard = "${STARBOARD_SRCREV}"
-
+SRCREV_starboard = "${STARBOARD_SRCREV_24}"
 SRCREV_FORMAT = "cobalt_starboard"
 
 do_fetch[vardeps] += " SRCREV_FORMAT SRCREV_cobalt SRCREV_starboard"
@@ -54,15 +53,15 @@ def get_cobalt_platform(d):
 COBALT_PLATFORM ?= "${@get_cobalt_platform(d)}"
 COBALT_BUILD_TYPE ?= "${@bb.utils.contains('DISTRO_FEATURES', 'cobalt-qa', 'qa', 'gold', d)}"
 
-PACKAGECONFIG ?= "cbcs cryptography ${COBALT_BUILD_TYPE}"
+PACKAGECONFIG ?= "${COBALT_BUILD_TYPE}"
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'opencdm', 'opencdm', '', d)}"
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'thunder_security_disable', '', 'securityagent', d)}"
+PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'enable_asan', 'asan', '', d)}"
 
 PACKAGECONFIG[opencdm]       = "rdk_enable_ocdm=true,rdk_enable_ocdm=false,,"
-PACKAGECONFIG[cbcs]          = "rdk_enable_cbcs=true,rdk_enable_cbcs=false,,"
 PACKAGECONFIG[securityagent] = "rdk_enable_securityagent=true,rdk_enable_securityagent=false,,"
-PACKAGECONFIG[cryptography]  = "rdk_enable_cryptography=true,rdk_enable_cryptography=false,,"
 PACKAGECONFIG[qa]            = ",,nodejs-native,"
+PACKAGECONFIG[asan]          = "use_asan=true,,gcc-sanitizers"
 PACKAGECONFIG[gold]          = ""
 PACKAGECONFIG[nplb]          = ""
 
@@ -73,7 +72,7 @@ GN_ARGS_EXTRA_append = " ${PACKAGECONFIG_CONFARGS}"
 
 inherit python3native pkgconfig breakpad-wrapper
 
-BREAKPAD_BIN = "lib*.so*"
+BREAKPAD_BIN = "lib*.so* nplb* crashpad_handler"
 
 export PYTHONPATH="${S}"
 

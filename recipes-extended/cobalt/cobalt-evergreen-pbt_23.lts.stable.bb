@@ -28,6 +28,9 @@ SRC_URI += "file://COBALT_LICENSE"
 SRC_URI[cobalt.sha256sum] = "${CRX_FILE_SHA256SUM}"
 SRC_URI[cobalt_debug.sha256sum] = "${DBG_FILE_SHA256SUM}"
 
+PACKAGECONFIG ?= "use_system_certs"
+PACKAGECONFIG[use_system_certs] = ""
+
 COBALT_APP_DIR = "/content/data/app/cobalt"
 
 do_patch[noexec] = "1"
@@ -55,10 +58,12 @@ do_install() {
      *) bbfatal "Unzip failed, exit code: $err_code"
     esac
 
-    # use system provided certs
-    rm -rf ${D}${datadir}${COBALT_APP_DIR}/content/ssl/certs
-    mkdir -p ${D}${datadir}${COBALT_APP_DIR}/content/ssl/
-    ln -s /etc/ssl/certs ${D}${datadir}${COBALT_APP_DIR}/content/ssl/certs
+    if ${@bb.utils.contains('PACKAGECONFIG', 'use_system_certs', 'true', 'false', d)}; then
+      # use system provided certs
+      rm -rf ${D}${datadir}${COBALT_APP_DIR}/content/ssl/certs
+      mkdir -p ${D}${datadir}${COBALT_APP_DIR}/content/ssl/
+      ln -s /etc/ssl/certs ${D}${datadir}${COBALT_APP_DIR}/content/ssl/certs
+    fi
 
     #intensionally installing unstripped libcobalt.so, So symbol generation step will make use of debug libcobalt.so
     install -d "${D}${datadir}${COBALT_APP_DIR}/lib/"

@@ -22,6 +22,9 @@ SRC_URI[clang.sha256sum] = "3adf7a2338e86c202527f6bfaa945697eb2189b8965f7598d9d1
 DEPENDS  = "ninja-native bison-native openssl-native gn-native ccache-native"
 DEPENDS += " python3-six-native python3-urllib3-native"
 
+PACKAGECONFIG ?= "use_system_certs"
+PACKAGECONFIG[use_system_certs] = ""
+
 S = "${WORKDIR}/git"
 
 inherit python3native pkgconfig breakpad-wrapper
@@ -73,10 +76,12 @@ do_install() {
     cp -arv --no-preserve=ownership out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE}/content ${D}${datadir}${COBALT_APP_DIR}/
     cp -arv --no-preserve=ownership out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE}/libcobalt.so ${D}${datadir}${COBALT_APP_DIR}/lib/
 
-    # use system provided certs
-    rm -rf ${D}${datadir}${COBALT_APP_DIR}/content/ssl/certs
-    mkdir -p ${D}${datadir}${COBALT_APP_DIR}/content/ssl/
-    ln -s /etc/ssl/certs ${D}${datadir}${COBALT_APP_DIR}/content/ssl/certs
+    if ${@bb.utils.contains('PACKAGECONFIG', 'use_system_certs', 'true', 'false', d)}; then
+      # use system provided certs
+      rm -rf ${D}${datadir}${COBALT_APP_DIR}/content/ssl/certs
+      mkdir -p ${D}${datadir}${COBALT_APP_DIR}/content/ssl/
+      ln -s /etc/ssl/certs ${D}${datadir}${COBALT_APP_DIR}/content/ssl/certs
+    fi
 }
 
 FILES_${PN}  = "${datadir}${COBALT_APP_DIR}/content/*"
