@@ -1,8 +1,16 @@
-diff --git a/interfaces/ITextToSpeech.h b/interfaces/ITextToSpeech.h
-index 3c74dc0..98b394b 100644
---- a/interfaces/ITextToSpeech.h
-+++ b/interfaces/ITextToSpeech.h
-@@ -80,6 +80,7 @@ namespace Exchange {
+Index: git/interfaces/ITextToSpeech.h
+===================================================================
+--- git.orig/interfaces/ITextToSpeech.h
++++ git/interfaces/ITextToSpeech.h
+@@ -65,6 +65,7 @@ namespace Exchange {
+ 
+         virtual void Register(ITextToSpeech::INotification* sink) = 0;
+         virtual void Unregister(ITextToSpeech::INotification* sink) = 0;
++        virtual void RegisterWithCallsign(const string callsign,ITextToSpeech::INotification* sink) = 0;
+         
+         // @property
+         // @brief Query the status/enable tts
+@@ -80,6 +81,7 @@ namespace Exchange {
          virtual uint32_t SetFallbackText(const string scenario,const string value) = 0;
          virtual uint32_t SetAPIKey(const string apikey) = 0;
          virtual uint32_t SetPrimaryVolDuck(const uint8_t prim) = 0;
@@ -10,7 +18,7 @@ index 3c74dc0..98b394b 100644
  
          // @brief Retrieve tts configuration attributes 
          // @param config tts configuration
-@@ -94,7 +95,7 @@ namespace Exchange {
+@@ -94,7 +96,7 @@ namespace Exchange {
          // @param text for conversion
          // @param speechid returns id for the text 
          // @param status return status

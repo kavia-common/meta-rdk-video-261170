@@ -14,7 +14,7 @@ new file mode 100644
 index 0000000..c0080e7
 --- /dev/null
 +++ b/interfaces/ITextToSpeech.h
-@@ -0,0 +1,125 @@
+@@ -0,0 +1,126 @@
 +
 +#ifndef __ITEXTTOSPEECH_H
 +#define __ITEXTTOSPEECH_H
@@ -83,6 +83,7 @@ index 0000000..c0080e7
 +
 +        virtual void Register(ITextToSpeech::INotification* sink) = 0;
 +        virtual void Unregister(ITextToSpeech::INotification* sink) = 0;
++        virtual void RegisterWithCallsign(const string callsign,ITextToSpeech::INotification* sink) = 0;
 +
 +        // @property
 +        // @brief Query the status/enable tts
