@@ -16,8 +16,6 @@ DEPENDS = "rdk-logger"
 S = "${WORKDIR}/git/osal"
 
 DEPENDS += " ${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'gstreamer1.0', 'gstreamer', d)}"
-ENABLE_GST1 = "--enable-gstreamer1=${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'yes', 'no', d)}"
-EXTRA_OECONF = "${ENABLE_GST1}"
 
 inherit autotools pkgconfig coverity
 

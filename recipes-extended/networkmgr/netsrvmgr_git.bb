@@ -13,7 +13,7 @@ S = "${WORKDIR}/git"
 
 CXXFLAGS +=" -DYOCTO_BUILD"
 #filesystem library available from C++17 only
-CXXFLAGS_append_dunfell += " -std=c++17"
+CXXFLAGS_append += " -std=c++17"
 DEPENDS += "safec-common-wrapper"
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 
@@ -125,6 +125,7 @@ do_install_append() {
 
 PACKAGE_BEFORE_PN += "${PN}-pni-controller ${PN}-pni-settings-loader ${PN}-single-interface-service"
 
+RDEPENDS_${PN} += "libnl"
 RDEPENDS_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'wifi', '${PN}-pni-controller ${PN}-pni-settings-loader', '', d)}"
 RDEPENDS_${PN} += "${PN}-single-interface-service"
 RDEPENDS_${PN}-pni-controller += "bash"

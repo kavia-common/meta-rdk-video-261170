@@ -1,0 +1,12 @@
+diff --git a/src/pxColorNames.cpp b/src/pxColorNames.cpp
+index 9bdbe341d..2a4fbc6ba 100644
+--- a/src/pxColorNames.cpp
++++ b/src/pxColorNames.cpp
+@@ -21,6 +21,7 @@
+ 
+ #include <map>
+ #include <string.h> // for strlen()
++#include <stdio.h>
+ 
+ #include "pxColorNames.h"
+ 

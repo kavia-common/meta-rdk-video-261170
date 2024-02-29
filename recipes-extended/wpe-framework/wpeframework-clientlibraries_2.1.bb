@@ -5,6 +5,8 @@ PR = "r0"
 
 require include/thunder.inc
 
+PV = "2.1+git${SRCPV}"
+
 SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;branch=R2;name=wpeframework-clientlibraries \
            file://r2/0001-RDK-28534-Security-Agent-Utility-and-Logging-ClientLibs.patch \
            file://r2/0021-move-the-SOC-specific-svp-transformation-to-gst-svp.patch \
@@ -36,10 +38,15 @@ DEPENDS = " \
     ${@bb.utils.contains('DISTRO_FEATURES', 'compositor', '${WPE_COMPOSITOR_DEP}', '', d)} \
 "
 
-RDEPENDS_${PN}_append_dunfell = "${@bb.utils.contains('DISTRO_FEATURES', 'sage_svp', ' gst-svp-ext', '', d)}"
-RDEPENDS_${PN}_append_dunfell = "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', ' gst-svp-ext', '', d)}"
-RDEPENDS_${PN}_append_dunfell += " wpeframework"
-RDEPENDS_${PN}_append_dunfell += " rdkperf"
+RDEPENDS_${PN}_append = "${@bb.utils.contains('DISTRO_FEATURES', 'sage_svp', ' gst-svp-ext', '', d)}"
+RDEPENDS_${PN}_append = "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', ' gst-svp-ext', '', d)}"
+RDEPENDS_${PN}_append += " wpeframework"
+RDEPENDS_${PN}_append += " rdkperf"
+
+RDEPENDS_${PN}_remove_morty = "${@bb.utils.contains('DISTRO_FEATURES', 'sage_svp', 'gst-svp-ext', '', d)}"
+RDEPENDS_${PN}_remove_morty = "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-ext', '', d)}"
+RDEPENDS_${PN}_remove_morty = "wpeframework"
+RDEPENDS_${PN}_remove_morty = "rdkperf"
 
 #Cryptography library 
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_icrypto_openssl','openssl', 'virtual/secapi', d)}"

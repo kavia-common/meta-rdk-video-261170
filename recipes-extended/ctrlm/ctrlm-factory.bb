@@ -9,6 +9,8 @@ DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " 
 
 RDEPENDS_${PN}_append = " iarmbus"
 
+PV = "${RDK_RELEASE}+git${SRCPV}"
+
 PROVIDES = "ctrlm-factory"
 RPROVIDES_${PN} = "ctrlm-factory"
 

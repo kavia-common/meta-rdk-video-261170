@@ -2,17 +2,18 @@ SUMMARY = "Hardware Self test"
 DESCRIPTION = "Hardware-Selftest and Diagnostic Tool"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
-PV = "${RDK_RELEASE}"
+PV = "${RDK_RELEASE}+git${SRCPV}"
 
-SRCREV_hwselftest = "${AUTOREV}"
-SRCREV_FORMAT = "hwselftest"
+SRCREV_default = "${AUTOREV}"
+SRCREV_FORMAT = "default"
 
-SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/hwselftest;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=hwselftest"
+SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/hwselftest;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=default"
 S = "${WORKDIR}/git"
 
 CXXFLAGS += "-I=${includedir}/directfb -I=${includedir}/rdk/iarmmgrs-hal -I=${includedir}/rdk/ds -I=${includedir}/rdk/ds-rpc -I=${includedir}/rdk/ds-hal -I=${includedir}/rdk/iarmbus -I=${includedir}/wdmp-c"
 CFLAGS += "-I=${includedir}/directfb -I=${includedir}/rdk/iarmbus -I=${includedir}/rdk/iarmmgrs-hal -I=${includedir}/wdmp-c"
 LDFLAGS += "-lwebsockets -ltelemetry_msgsender"
+CFLAGS_append_kirkstone = " -fcommon"
 
 EXTRA_OECONF += "--enable-agent-build --enable-client-build --enable-tr69profile-build --enable-cli-build --sysconfdir /etc/hwselftest"
 

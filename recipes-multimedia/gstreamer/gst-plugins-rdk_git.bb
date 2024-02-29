@@ -47,4 +47,4 @@ PACKAGECONFIG[dtcpenc] = "--enable-dtcpenc,,virtual/dtcpmgr"
 PACKAGECONFIG[httpsink] = "--enable-httpsink,,"
 PACKAGECONFIG[httpsrc] = "--enable-httpsrc,,openssl,"
 PACKAGECONFIG[rbifilter] = "--enable-rbifilter,,"
-PACKAGECONFIG[tee] = "--enable-tee,,"
+

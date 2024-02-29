@@ -65,7 +65,7 @@ def get_spark_git_details(d):
     spark_details_s = bb.utils.contains('DISTRO_FEATURES', 'enable_spark_tip', 'git://github.com/rdkcentral/pxCore;branch=master', 'git://github.com/rdkcentral/pxCore;branch=master', d)
     return spark_details_s
 
-inherit cmake pythonnative
+inherit cmake pkgconfig pythonnative
 
 PV = "2.x+git${SRCPV}"
 
@@ -99,6 +99,8 @@ SRC_URI += "file://archive.patch \
 SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'build_spark_rtremote', ' file://rtremote.conf ', '', d)}"
 SRC_URI += "${@bb.utils.contains('DISTRO_FEATURES', 'spark', '', ' file://spark_noengine.diff ', d)}"
 SRC_URI_append_morty = "${@bb.utils.contains('DISTRO_FEATURES', 'build_spark_rtremote', ' file://unrecognized-command-line-option-fix.patch', '', d)}"
+SRC_URI_append_kirkstone = " file://RDK-40610_sscanf_issue.patch"
+SRC_URI_append_kirkstone = " file://Fix_C-Linkage_in_gcc11.patch"
 
 export PXCORE_INCLUDES := "-I${STAGING_INCDIR}/freetype2 -I${STAGING_INCDIR}/pxcore -I${STAGING_INCDIR} -I${STAGING_INCDIR}/usr/include/rdk/servicemanager "
 export PXCORE_STAGING := "${STAGING_INCDIR}/freetype2 ${STAGING_INCDIR}/pxcore ${STAGING_INCDIR} ${STAGING_INCDIR}/rdk/servicemanager ${STAGING_INCDIR}/qt5 ${STAGING_INCDIR}/qt5/QtCore ${STAGING_INCDIR}/qt5/QtWidgets "

@@ -3,6 +3,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=85bcfede74b96d9a58c6ea5d4b607e58"
 
 require include/thunder.inc
 
+PV = "4.2+git${SRCPV}"
 
 DEPENDS = "zlib wpeframework-tools-native rfc"
 DEPENDS_append_libc-musl = " libexecinfo"
@@ -14,6 +15,7 @@ DEPENDS +=  "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-ext', '
 SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=git;branch=R4;name=thunder"
 
 SRCREV_thunder = "${THUNDER_RELEASE_TAG_NAME}"
+
 
 #default patches for compiling thunder
 SRC_URI += "file://wpeframework-init \
@@ -45,7 +47,7 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/1001-Disable-MessageDispatcher-Enable-stderr.patch \
             "
 
-inherit systemd update-rc.d pythonnative
+inherit systemd update-rc.d ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "python3native", "pythonnative", d)}
 
 WPEFRAMEWORK_PERSISTENT_PATH = "/opt/persistent/rdkservices"
 WPEFRAMEWORK_SYSTEM_PREFIX = "OE"

@@ -13,8 +13,8 @@ S = "${WORKDIR}/git"
 inherit autotools pkgconfig systemd coverity
 
 DEPENDS += "devicesettings iarmbus iarmmgrs"
-RDEPENDS_${PN}_dunfell += " devicesettings"
-
+RDEPENDS_${PN}_append = " devicesettings"
+RDEPENDS_${PN}_remove_morty = " devicesettings"
 
 
 SYSTEMD_SERVICE_${PN} = "hdcp.service"

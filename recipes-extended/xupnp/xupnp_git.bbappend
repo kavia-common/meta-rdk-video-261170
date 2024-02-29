@@ -45,7 +45,7 @@ do_install_append_client() {
     install -D -m 0644 ${S}/conf/systemd/xupnp-rfc-check.conf  ${D}${systemd_unitdir}/system/xcal-device.service.d/xupnp-rfc-check.conf
 }
 
-CFLAGS_client_append = " -DUSE_XUPNP_TZ_UPDATE "
+CFLAGS_append_client = " -DUSE_XUPNP_TZ_UPDATE "
 
 SYSTEMD_SERVICE_${PN} = "xupnp.service"
 SYSTEMD_SERVICE_${PN}_append = " xcal-device.service"
@@ -62,5 +62,5 @@ FILES_${PN}_append_hybrid = " ${systemd_unitdir}/system/xupnp-firewall.service"
 #XUPNP RFC Check
 SYSTEMD_SERVICE_${PN}_append_client = " xupnp-rfc.service"
 FILES_${PN}_append_client = " ${systemd_unitdir}/system/xupnp-rfc.service"
-FILES_${PN}_append_client = " ${systemd_unitdir}/system//xcal-device.service.d/xupnp-rfc-check.conf"
-FILES_${PN}_append_client = " ${systemd_unitdir}/system//xupnp.service.d/xupnp-rfc-check.conf"
+FILES_${PN}_append_client = " ${systemd_unitdir}/system/xcal-device.service.d/xupnp-rfc-check.conf"
+FILES_${PN}_append_client = " ${systemd_unitdir}/system/xupnp.service.d/xupnp-rfc-check.conf"

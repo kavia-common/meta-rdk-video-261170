@@ -21,6 +21,8 @@ BROWSER ?= "wpe"
 
 inherit pkgconfig
 
+TARGET_CC_ARCH += "${LDFLAGS}"
+
 # Setup the conditional environment
 setup_cond_env() {
     # Uncomment the following line to make the rdkbrowsertest

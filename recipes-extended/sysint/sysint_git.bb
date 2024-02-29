@@ -4,7 +4,8 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0 & BSD-3-Clause"
 LIC_FILES_CHKSUM = "file://../LICENSE;md5=f36198fb804ffbe39b5b2c336ceef9f8"
 
-PV = "${RDK_RELEASE}"
+PV_dunfell = "${RDK_RELEASE}"
+PV_kirkstone = "${RDK_RELEASE}+git${SRCPV}"
 
 SYSINT_DEVICE ??= "intel-x86-pc/rdk-ri"
 
@@ -93,6 +94,7 @@ do_compile[noexec] = "1"
 DEPENDS += "crashupload"
 RDEPENDS_${PN} += "bash"
 RDEPENDS_${PN} += "busybox"
+RDEPENDS_${PN} += "ipv6calc-main"
 
 RF3CE_CTRLM_ENABLED = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm', 'true', 'false', d)}"
 STG_TYPE = "${@bb.utils.contains('DISTRO_FEATURES', 'storage_sdc','SDCARD', 'OTHERS',d)}"
@@ -279,8 +281,8 @@ do_install() {
 	ln -sf /lib/rdk/timestamp ${D}${base_bindir}/timestamp
 
         # Samhain can only invoke external utilities present in trusted FHS path
-        install -d ${D}${sbindir}
         if [ -f ${S}/../lib/rdk/upload2splunk.sh ]; then
+            install -d ${D}${sbindir}
             install -m 0755 ${S}/../lib/rdk/upload2splunk.sh ${D}${sbindir}
         fi
 	if [ -f ${D}/${base_libdir}/rdk/upload2splunk.sh ]; then
@@ -371,7 +373,6 @@ do_install_append_client() {
         install -m 0644 ${S}/../systemd_units/ntp-time-checker.service ${D}${systemd_unitdir}/system
 	install -m 0644 ${S}/../systemd_units/dropbear_mediaclient.service ${D}${systemd_unitdir}/system/dropbear.service
         install -m 0644 ${S}/../systemd_units/checkforinterface.service ${D}${systemd_unitdir}/system
-
         if [ "${WIFI_ENABLED}" = "false" ] ; then
           install -m 0644 ${S}/../systemd_units/eth-connection-stats.service ${D}${systemd_unitdir}/system
           install -m 0644 ${S}/../systemd_units/eth-connection-stats.timer ${D}${systemd_unitdir}/system
@@ -388,7 +389,7 @@ do_install_append_client() {
         ## The systemd-timesyncd version 244 and above doesn't have access to /tmp directory as it is launched by 
         ## an unprivileged user(systemd-timesync). So trigger ntp-event when /run/systemd/timesync/synchronized flag is created instead of /tmp/clock-event.
         if [ "${DUNFELL_BUILD}" = "true" ]; then
-            sed -i -e 's|.*PathExists=.*|PathExists=/run/systemd/timesync/synchronized|g' ${D}${systemd_unitdir}/system/ntp-event.path
+            sed -i -e 's|.*PathChanged=.*|PathChanged=/run/systemd/timesync/synchronized|g' ${D}${systemd_unitdir}/system/ntp-event.path
         fi
 	# override default disk check
         rm -f ${D}${systemd_unitdir}/system/disk-check.service

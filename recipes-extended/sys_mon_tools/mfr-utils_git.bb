@@ -4,7 +4,7 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-PV = "${RDK_RELEASE}"
+PV = "${RDK_RELEASE}+git${SRCPV}"
 SRCREV_mfr-utils = "${AUTOREV}"
 
 S = "${WORKDIR}/git"
@@ -16,7 +16,8 @@ PROVIDES="mfr-utils"
 inherit pkgconfig autotools systemd
 
 DEPENDS="mfr-library rmfpodmgrheaders iarmmgrs-hal-headers"
-RDEPENDS_mfr-utils_dunfell = "mfr-library"
+RDEPENDS__$PN = "mfr-library"
+RDEPENDS_$PN_remove_morty = "mfr-library"
 
 SRCREV_FORMAT ?= "mfr-utils"
 do_fetch[vardeps] += "SRCREV_FORMAT"
