@@ -48,7 +48,7 @@ index c9f27ab..2883a44 100644
  
 +            unsigned InitWithLast15 = 0;
 +            if (!gst_structure_get_uint(protectionMeta->info, "initWithLast15", &InitWithLast15)) {
-+                TRACE_L1("opencdm_gstreamer_session_decrypt_buffer: Missing initWithLast15 value.");
++                TRACE_L3("opencdm_gstreamer_session_decrypt_buffer: Missing initWithLast15 value.");
 +            }
 +            if (InitWithLast15 == 1) {
 +                swapIVBytes(mappedIV,mappedIVSize);
