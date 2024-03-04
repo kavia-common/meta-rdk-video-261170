@@ -10,14 +10,14 @@ SRCREV_FORMAT = "default"
 SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/hwselftest;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=default"
 S = "${WORKDIR}/git"
 
-CXXFLAGS += "-I=${includedir}/directfb -I=${includedir}/rdk/iarmmgrs-hal -I=${includedir}/rdk/ds -I=${includedir}/rdk/ds-rpc -I=${includedir}/rdk/ds-hal -I=${includedir}/rdk/iarmbus -I=${includedir}/wdmp-c"
-CFLAGS += "-I=${includedir}/directfb -I=${includedir}/rdk/iarmbus -I=${includedir}/rdk/iarmmgrs-hal -I=${includedir}/wdmp-c"
+CXXFLAGS += "-I=${includedir}/rdk/iarmmgrs-hal -I=${includedir}/rdk/ds -I=${includedir}/rdk/ds-rpc -I=${includedir}/rdk/ds-hal -I=${includedir}/rdk/iarmbus -I=${includedir}/wdmp-c"
+CFLAGS += "-I=${includedir}/rdk/iarmbus -I=${includedir}/rdk/iarmmgrs-hal -I=${includedir}/wdmp-c"
 LDFLAGS += "-lwebsockets -ltelemetry_msgsender"
 CFLAGS_append_kirkstone = " -fcommon"
 
 EXTRA_OECONF += "--enable-agent-build --enable-client-build --enable-tr69profile-build --enable-cli-build --sysconfdir /etc/hwselftest"
 
-DEPENDS = "libwebsockets nopoll jansson net-snmp devicesettings iarmbus iarmmgrs rmfgeneric directfb tr69hostif-headers breakpad breakpad-wrapper xupnp rfc storagemanager telemetry"
+DEPENDS = "libwebsockets nopoll jansson net-snmp devicesettings iarmbus iarmmgrs rmfgeneric tr69hostif-headers breakpad breakpad-wrapper xupnp rfc storagemanager telemetry"
 
 RDEPENDS_${PN} += "jquery devicesettings bash"
 RDEPENDS_${PN}_append_dunfell = " mfr-library"

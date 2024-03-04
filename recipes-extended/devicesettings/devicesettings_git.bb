@@ -16,8 +16,8 @@ SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/devicesettings;protocol=${CMF_
 # hal, Note: we make this package machine specific since it uses a
 # machine HAL
 PACKAGE_ARCH = "${MACHINE_ARCH}"
-DEPENDS="directfb iarmbus rdk-logger rfc virtual/devicesettings-hal devicesettings-hal-headers safec-common-wrapper"
-RDEPENDS_${PN} += "directfb rfc"
+DEPENDS="iarmbus rdk-logger rfc virtual/devicesettings-hal devicesettings-hal-headers safec-common-wrapper"
+RDEPENDS_${PN} += "rfc"
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec ', " ", d)}"
 
 S = "${WORKDIR}/git"
@@ -43,7 +43,6 @@ INCLUDE_DIRS = " \
     -I${STAGING_DIR_TARGET}${includedir}/rdk/iarmbus \
     -I${STAGING_DIR_TARGET}${includedir}/rdk/logger \
     -I${STAGING_DIR_TARGET}${includedir}/glib-2.0 \
-    -I${STAGING_DIR_TARGET}${includedir}/directfb \
     -I${STAGING_DIR_TARGET}${libdir}/glib-2.0/include \
     -I${STAGING_DIR_TARGET}${includedir}/logger \
     "

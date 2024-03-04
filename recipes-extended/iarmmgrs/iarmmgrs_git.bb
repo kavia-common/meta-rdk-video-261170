@@ -17,7 +17,7 @@ DEPENDS_append = " safec-common-wrapper"
 
 PARALLEL_MAKE = ""
 DEPENDS="qtbase curl yajl dbus iarmbus rdk-logger hdmicecheader devicesettings virtual/devicesettings-hal \
-         virtual/iarmmgrs-hal iarmmgrs-hal-headers openssl systemd directfb libsyswrapper rfc libunpriv"
+         virtual/iarmmgrs-hal iarmmgrs-hal-headers openssl systemd libsyswrapper rfc libunpriv"
 DEPENDS_append_client = " virtual/mfrlib"
 RDEPENDS_${PN} += " devicesettings rfc"
 RDEPENDS_${PN}_client_morty += " virtual/mfrlib"
@@ -64,7 +64,6 @@ INCLUDE_DIRS = " \
     -I=${includedir}/rdk/ds-hal \
     -I=${includedir}/rdk/ds-rpc \
     -I=${includedir}/rdk/iarmmgrs-hal \
-    -I=${includedir}/directfb \
     -I=${includedir}/glib-2.0 \
     -I=${libdir}/glib-2.0/include \
     -I${S}/deviceUpdateMgr \
