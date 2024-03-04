@@ -4,7 +4,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
 SECTION = "base"
 
-DEPENDS = "iarmbus rdkversion ctrlm-headers rdkx-logger nopoll safec-common-wrapper"
+DEPENDS = "iarmbus rdkversion ctrlm-headers xr-voice-sdk nopoll safec-common-wrapper"
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 
 RDEPENDS_${PN}_append = " iarmbus"
@@ -38,12 +38,12 @@ INCLUDE_DIRS = "\
 -I=${includedir}/nopoll \
 "
 
-CFLAGS_append   = " -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Werror ${INCLUDE_DIRS}"
+CFLAGS_append   = " -std=c11 -D_POSIX_C_SOURCE=200809L -Wall -Werror ${INCLUDE_DIRS} -DXLOG_MODULE_ID=XLOG_MODULE_ID_CTRLM"
 
 CFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec',  ' `pkg-config --cflags libsafec`', '-fPIC', d)}"
 CFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAFEC_DUMMY_API', d)}"
 
-CXXFLAGS_append = " -std=c++11 -D_POSIX_C_SOURCE=200809L -Wall -Werror ${INCLUDE_DIRS}"
+CXXFLAGS_append = " -std=c++11 -D_POSIX_C_SOURCE=200809L -Wall -Werror ${INCLUDE_DIRS} -DXLOG_MODULE_ID=XLOG_MODULE_ID_CTRLM"
 
 CXXFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec',  ' `pkg-config --cflags libsafec`', '-fPIC', d)}"
 CXXFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAFEC_DUMMY_API', d)}"
@@ -83,10 +83,6 @@ CXXFLAGS_append       = "${@ ' -DCTRLMF_WSS_ENABLED' if (d.getVar('CUSTOM_AUTH_L
 LDFLAGS_append        = "${@ ' -l${CUSTOM_AUTH_LIB}' if (d.getVar('CUSTOM_AUTH_LIB', expand=False) != "") else ''}"
 
 EXTRA_OECONF_append   = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_mic_tap', ' --enable-mic-tap', '', d)}"
-
-XLOG_MODULE_NAME="CTRLM"
-LOGGER:="${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_voice_sdk', 'rdkx-logger', '', d)}"
-inherit ${LOGGER}
 
 do_install_append() {
    if [ "${AUDIO_PLAYBACK}" = "true" ]; then

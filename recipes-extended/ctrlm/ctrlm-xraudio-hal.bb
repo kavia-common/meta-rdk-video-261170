@@ -11,14 +11,10 @@ SRCREV = "${AUTOREV}"
 S = "${WORKDIR}/git"
 
 INHERIT_BREAKPAD_WRAPPER := "${@bb.utils.contains('BBLAYERS', '${RDKROOT}/meta-rdk', 'breakpad-wrapper', '',d)}"
-INHERIT_RDKX_LOGGER      := "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_voice_sdk', 'rdkx-logger', '', d)}"
-INHERIT_VSDK_UTILS       := "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_voice_sdk', 'vsdk-utils', '', d)}"
 
-inherit coverity autotools ${INHERIT_VSDK_UTILS} ${INHERIT_BREAKPAD_WRAPPER} ${INHERIT_RDKX_LOGGER}
+inherit coverity autotools ${INHERIT_BREAKPAD_WRAPPER}
 
-XLOG_MODULE_NAME="XRAUDIO"
-
-CFLAGS_append = " -fPIC -D_REENTRANT -D_POSIX_C_SOURCE=200809L -Wall -Werror -rdynamic"
+CFLAGS_append = " -fPIC -D_REENTRANT -D_POSIX_C_SOURCE=200809L -Wall -Werror -rdynamic -DXLOG_MODULE_ID=XLOG_MODULE_ID_XRAUDIO"
 
 XRAUDIO_HAL_CONFIG_MIC     = "${PKG_CONFIG_SYSROOT_DIR}/usr/include/xraudio_hal_config_mic.json"
 XRAUDIO_HAL_CONFIG_OEM_ADD = "${S}/../xraudio_hal_config_oem.add.json"
@@ -29,6 +25,8 @@ EXTRA_OECONF_append = " CTRLM_XRAUDIO_HAL_CONFIG_JSON_SUB=${XRAUDIO_HAL_CONFIG_O
 EXTRA_OECONF_append = " CTRLM_XRAUDIO_HAL_CONFIG_JSON_ADD=${XRAUDIO_HAL_CONFIG_OEM_ADD}"
 
 EXTRA_OECONF_append = " GIT_BRANCH=${CMF_GIT_BRANCH}"
+
+EXTRA_OECONF_append = " VSDK_UTILS_JSON_TO_HEADER=${RECIPE_SYSROOT}/usr/include/vsdk_json_to_header.py VSDK_UTILS_JSON_COMBINE=${RECIPE_SYSROOT}/usr/include/vsdk_json_combine.py"
 
 addtask clean_oem_config after do_unpack before do_configure
 

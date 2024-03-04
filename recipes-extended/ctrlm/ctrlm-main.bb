@@ -3,9 +3,8 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
 SECTION = "base"
-DEPENDS = "sqlite3 curl rdkversion jansson glib-2.0 systemd iarmbus iarmmgrs breakpad util-linux devicesettings nopoll rfc libarchive safec-common-wrapper gperf-native rdkx-logger xr-voice-sdk libsyswrapper"
+DEPENDS = "sqlite3 curl rdkversion jansson glib-2.0 systemd iarmbus iarmmgrs breakpad util-linux devicesettings nopoll rfc libarchive safec-common-wrapper gperf-native xr-voice-sdk libsyswrapper"
 
-DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES_RDK', 'comcast-gperftools-heapcheck-wp', ' xr-fdc', '', d)}"
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 RDEPENDS_${PN}_append = " devicesettings"
 
@@ -43,10 +42,10 @@ ENABLE_GPERFTOOLS_HEAPCHECK_WP_DISTRO = "1"
 
 GPERFTOOLS_HEAPCHECK_CLASS := "${@bb.utils.contains('BBLAYERS', '${RDKROOT}/meta-rdk-comcast', 'comcast-gperftools-heapcheck-wp', '', d)}"
 
-inherit systemd coverity vsdk-utils ${GPERFTOOLS_HEAPCHECK_CLASS}
+inherit systemd coverity ${GPERFTOOLS_HEAPCHECK_CLASS}
 
 BREAKPAD_BIN = "controlMgr"
-BREAKPAD_SHARED_LIBS ="libstdc++.so libffi.so libglib-2.0.so ld-2.22.so libc-2.22.so libpthread-2.22.so libgobject-2.0.so libcurl.so librdkversion.so librdkx-logger.so libbsd.so libxraudio-eos.so libxraudio-adpcm.so libxraudio-hal.so libcrypto.so libssl.so libnopoll.so libjansson.so libxr-voice-sdk.so"
+BREAKPAD_SHARED_LIBS ="libstdc++.so libffi.so libglib-2.0.so ld-2.22.so libc-2.22.so libpthread-2.22.so libgobject-2.0.so libcurl.so librdkversion.so libbsd.so libxraudio-eos.so libxraudio-adpcm.so libxraudio-hal.so libcrypto.so libssl.so libnopoll.so libjansson.so libxr-voice-sdk.so"
 
 INCLUDE_DIRS = " \
     -I=${includedir} \
@@ -79,7 +78,7 @@ CXXFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAF
 #CXXFLAGS_append = " -DMEM_DEBUG"
 #CXXFLAGS_append = " -DANSI_CODES_DISABLED"
 
-LDFLAGS=" -lrt -lpthread -lstdc++ -lsqlite3 -lcurl -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lz -lpthread -ljansson -ldbus-1 -luuid -lIARMBus -lds -lnopoll -lssl -lcrypto -lsystemd -ldshalcli -lrfcapi -lrdkversion -lsecure_wrapper -lrdkx-logger -lxr-voice-sdk -lxraudio-hal"
+LDFLAGS=" -lrt -lpthread -lstdc++ -lsqlite3 -lcurl -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lz -lpthread -ljansson -ldbus-1 -luuid -lIARMBus -lds -lnopoll -lssl -lcrypto -lsystemd -ldshalcli -lrfcapi -lrdkversion -lsecure_wrapper -lxr-voice-sdk -lxraudio-hal"
 
 # Default to STB Platform
 PLATFORM ??= "STB"
@@ -115,7 +114,6 @@ CXXFLAGS_append     = "${@bb.utils.contains('MEMORY_LOCK', 'true', ' -DMEMORY_LO
 LDFLAGS_append      = "${@bb.utils.contains('MEMORY_LOCK', 'true', ' -lclnl', '', d)}"
 DEPENDS_append      = "${@bb.utils.contains('MEMORY_LOCK', 'true', ' clnl', '', d)}"
 
-LDFLAGS_append ="${@bb.utils.contains('DISTRO_FEATURES_RDK', 'comcast-gperftools-heapcheck-wp', ' -lxr-fdc', '', d)}"
 LDFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' `pkg-config --libs libsafec`', '', d)}"
 
 # Telemetry Support
@@ -188,17 +186,11 @@ EXTRA_OECONF_append = "${@bb.utils.contains('VOICE_NEXTGEN_MAC', 'true', ' --ena
 VOICE_KEYWORD_BEEP ??= "false"
 EXTRA_OECONF_append = "${@bb.utils.contains('VOICE_KEYWORD_BEEP', 'true', ' --enable-voice-keyword-beep', '', d)}"
 
-EXTRA_OECONF_append = " --enable-rdkxlogger"
-
-# if/when ctrlm only uses vsdk, remove the duplicated script files in the repository and always use VSDK_UTILS
-VSDK_UTILS_JSON_TO_HEADER ?= ""
-VSDK_UTILS_JSON_COMBINE   ?= ""
-
 SUPPORT_VOICE_DEST_HTTP   ?= "false"
 SUPPORT_VOICE_DEST_ALSA   ?= "false"
 
-export CTRLM_UTILS_JSON_TO_HEADER  = "${VSDK_UTILS_JSON_TO_HEADER}"
-export CTRLM_UTILS_JSON_COMBINE    = "${VSDK_UTILS_JSON_COMBINE}"
+export CTRLM_UTILS_JSON_TO_HEADER  = "${RECIPE_SYSROOT}/usr/include/vsdk_json_to_header.py"
+export CTRLM_UTILS_JSON_COMBINE    = "${RECIPE_SYSROOT}/usr/include/vsdk_json_combine.py"
 
 export STAGING_BINDIR_NATIVE
 
