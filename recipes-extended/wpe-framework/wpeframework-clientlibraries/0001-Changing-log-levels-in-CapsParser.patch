@@ -1,0 +1,57 @@
+From 47c6085099992c6f09e857321830dc0560cfc50f Mon Sep 17 00:00:00 2001
+From: kkanag314 <krishnapriya_kanagaraj@comcast.com>
+Date: Thu, 7 Mar 2024 09:38:51 +0000
+Subject: [PATCH] Changing log levels in OCDM
+
+---
+ Source/ocdm/CapsParser.cpp                   | 4 ++--
+ Source/ocdm/adapter/rdk/open_cdm_adapter.cpp | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/Source/ocdm/CapsParser.cpp b/Source/ocdm/CapsParser.cpp
+index c9612c7..10b03d2 100644
+--- a/Source/ocdm/CapsParser.cpp
++++ b/Source/ocdm/CapsParser.cpp
+@@ -111,7 +111,7 @@ namespace WPEFramework {
+             std::string retVal;
+ 
+             size_t found = data.find(tag);
+-            TRACE(Trace::Warning, (Core::Format(_T("Found tag <%s> in <%s> at location %d"), tag, data.c_str(), found)));
++            TRACE(Trace::Information, (Core::Format(_T("Found tag <%s> in <%s> at location %d"), tag, data.c_str(), found)));
+             if(found != ::string::npos) {
+                 // Found the marker
+                 // Find the end of the gst caps type identifier
+@@ -122,7 +122,7 @@ namespace WPEFramework {
+                     end = data.length();
+                 }
+                 retVal = data.substr(start, end - start);
+-                TRACE(Trace::Warning, (Core::Format(_T("Found substr <%s>"), retVal.c_str())));
++                TRACE(Trace::Information, (Core::Format(_T("Found substr <%s>"), retVal.c_str())));
+             }
+             return retVal;
+         }
+diff --git a/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp b/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
+index 02aec45..9fda960 100644
+--- a/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
++++ b/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
+@@ -260,7 +260,7 @@ OpenCDMError opencdm_gstreamer_session_decrypt_buffer(struct OpenCDMSession* ses
+             //Get Subsample mapping
+             unsigned subSampleCount = 0;
+             if (!gst_structure_get_uint(protectionMeta->info, "subsample_count", &subSampleCount)) {
+-                printf("No Subsample Count.\n");
++                TRACE_L1("No Subsample Count.\n");
+             }
+ 
+             GstBuffer* subSample = nullptr;
+@@ -386,7 +386,7 @@ OpenCDMError opencdm_gstreamer_session_decrypt_buffer(struct OpenCDMSession* ses
+                     g_free(capsStr);
+                 } else {
+                     perfString += "_NoGstCaps";
+-                    printf("Could not convert caps to string\n");
++                    TRACE_L1("Could not convert caps to string\n");
+                 }
+             }
+             RDKPerf perf(perfString.c_str());
+-- 
+2.25.1
+

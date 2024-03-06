@@ -26,6 +26,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://0001-add-svp-header-to-data-before-decryption.patch \
            file://r4.2/0001-CSXIONE-69-Cryptography-CipherNetflix.r4.patch \
            file://0001-remove-decrypt-ex-method-in-rdk-adapter.patch \
+           file://0001-Changing-log-levels-in-CapsParser.patch \
            "
 
 # Sep 29, 2022

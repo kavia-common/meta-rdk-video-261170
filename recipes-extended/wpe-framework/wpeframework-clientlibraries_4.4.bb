@@ -22,6 +22,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://0001-add-svp-header-to-data-before-decryption.patch \
            file://0001-remove-decrypt-ex-method-in-rdk-adapter.patch \
            file://r4.4/DELIA-64604-RialtoServer-crash-clientlibraries.patch \
+           file://0001-Changing-log-levels-in-CapsParser.patch \
           "
 #           file://r4.2/R4.2_compilation_error_assert.patch \
 #           file://0001-fixing-netflix-ocdm-playback-failure.patch \
