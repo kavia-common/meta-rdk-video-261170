@@ -47,7 +47,7 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/1001-Disable-MessageDispatcher-Enable-stderr.patch \
             "
 
-inherit systemd update-rc.d python3native
+inherit systemd update-rc.d python3native add-version
 
 WPEFRAMEWORK_PERSISTENT_PATH = "/opt/persistent/rdkservices"
 WPEFRAMEWORK_SYSTEM_PREFIX = "OE"
@@ -204,3 +204,9 @@ RDEPENDS_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-e
 RDEPENDS_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'sage_svp', 'gst-svp-ext', '', d)}"
 
 RDEPENDS_${PN}_append_rpi = " ${@bb.utils.contains('DISTRO_FEATURES', 'vc4graphics', '', 'userland', d)}"
+
+# Ensure we'll get the Thunder version  into the versions.txt file part of the build image
+do_add_version () {
+    echo "WPEFRAMEWORK-VERSION=${THUNDER_RELEASE_TAG_NAME}" > ${EXTRA_VERSIONS_PATH}/${PN}.txt
+}
+
