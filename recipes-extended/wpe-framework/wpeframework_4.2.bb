@@ -96,7 +96,7 @@ PACKAGECONFIG[com] = "-DCOM=ON,,,"
 PACKAGECONFIG[pluginactivator] = "-DBUILD_PLUGIN_ACTIVATOR=ON,,,"
 PACKAGECONFIG[sdnotify] = ",,systemd,"
 
-SRC_URI += "${@bb.utils.contains('PACKAGECONFIG', 'sdnotify', 'file://wpeframework-sd_notify.patch ', '', d)}"
+SRC_URI += "${@bb.utils.contains('PACKAGECONFIG', 'sdnotify', 'file://r4.2/R4-wpeframework-sd_notify.patch ', '', d)}"
 
 # FIXME, determine this a little smarter
 # Provision event is required for libprovision and provision plugin
