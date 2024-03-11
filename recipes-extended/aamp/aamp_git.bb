@@ -14,7 +14,7 @@ RDEPENDS_${PN} += "gst-plugins-rdk-aamp devicesettings"
 
 NO_RECOMMENDATIONS = "1"
 
-AAMP_RELEASE_TAG_NAME ?= "6.2.2.0"
+AAMP_RELEASE_TAG_NAME ?= "6.3.1.0"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk' , '-DENABLE_PTS_RESTAMP=1', '', d)}"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk' , '-DENABLE_USE_SINGLE_PIPELINE=1', '', d)}"
 
