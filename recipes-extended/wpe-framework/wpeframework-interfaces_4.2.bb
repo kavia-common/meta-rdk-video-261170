@@ -30,6 +30,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r4.2/0001-Add-a-new-metrics-punch-through-on-the-OCDM-interface_4.2.patch \
 	   file://r4.2/0001-RDK-44975-HomeKitAccessory-plugin-refactoring.patch \
            file://r4.2/DeviceInfo_SKU_R4.2.patch \
+           file://r4.2/0001-RDK-45037-Secure-Storage-Thunder-Plugin.patch \
            "
 
 SRC_URI_append_kirkstone = " file://r4/kirkstone_version_r4.patch"
