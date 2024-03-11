@@ -2,7 +2,7 @@ Index: git/Source/WPEFramework/WPEFramework.conf.in
 ===================================================================
 --- git.orig/Source/WPEFramework/WPEFramework.conf.in
 +++ git/Source/WPEFramework/WPEFramework.conf.in
-@@ -75,25 +75,70 @@ if boolean('@MESSAGING@'):
+@@ -75,25 +75,71 @@ if boolean('@MESSAGING@'):
  
    __notification = {
         "category" : "Notification",
@@ -65,6 +65,7 @@ Index: git/Source/WPEFramework/WPEFramework.conf.in
    
 +  __warn= {
 +       "category" : "Warning",
++       "module" : "Plugin_LocationSync",
 +       "enabled" : True
 +      }
 +
