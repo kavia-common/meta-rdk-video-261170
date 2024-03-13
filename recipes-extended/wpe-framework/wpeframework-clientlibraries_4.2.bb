@@ -25,6 +25,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://r4.2/0001-CSXIONE-69-Cryptography-CipherNetflix.r4.patch \
            file://0001-reconnect-if-connection-establishment-is-failed.patch \
            file://0001-check-_session-has-a-valid-pointer.patch \           
+           file://0001-DELIA-64727-Prealloc-secure-memory-before-decrypt.patch \
            "
 
 # Sep 29, 2022

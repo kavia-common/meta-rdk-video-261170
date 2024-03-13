@@ -22,6 +22,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://r4.4/DELIA-64604-RialtoServer-crash-clientlibraries.patch \
            file://0001-reconnect-if-connection-establishment-is-failed.patch \
            file://0001-check-_session-has-a-valid-pointer.patch \
+           file://0001-DELIA-64727-Prealloc-secure-memory-before-decrypt.patch \
           "
 
 # Oct 17, 2023

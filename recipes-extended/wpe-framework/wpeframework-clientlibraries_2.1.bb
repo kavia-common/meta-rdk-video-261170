@@ -27,6 +27,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://r2/0001-remove-decrypt-ex-method-in-rdk-adapter.patch \
            file://r2/0001-Release-memory-allocated-for-buffer.patch \
            file://r2/0001-Modification-for-MediaProperties-related-fix.patch \
+           file://0001-DELIA-64727-Prealloc-secure-memory-before-decrypt.patch \
            "
 
 # Sep 11, 2023
@@ -53,7 +54,7 @@ RDEPENDS_${PN}_remove_morty = "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp'
 RDEPENDS_${PN}_remove_morty = "wpeframework"
 RDEPENDS_${PN}_remove_morty = "rdkperf"
 
-#Cryptography library 
+#Cryptography library
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_icrypto_openssl','openssl', 'virtual/secapi', d)}"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_icrypto_openssl','', 'secapi-netflix', d)}"
 DEPENDS +=  "${@bb.utils.contains('DISTRO_FEATURES', 'enable_icrypto_openssl',"", bb.utils.contains('DISTRO_FEATURES', 'netflix_cryptanium', 'virtual/secapi-crypto', "", d), d)}"

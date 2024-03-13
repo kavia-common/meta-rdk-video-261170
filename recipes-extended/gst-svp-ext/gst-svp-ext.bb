@@ -31,6 +31,7 @@ do_install() {
         install -m 0644 ${S}/gst_svp_performance.h  ${D}/usr/include
         install -m 0644 ${S}/gst_svp_header.h       ${D}/usr/include
         #install -m 0644 ${S}/GstPerf.h              ${D}/usr/include
+        install -m 0644 ${S}/gst_svp_adapter_encrypted_data.h       ${D}/usr/include
 }
 
 
