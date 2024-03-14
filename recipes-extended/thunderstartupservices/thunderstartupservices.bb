@@ -24,7 +24,6 @@ SERVICES_COMMON = "\
     wpeframework-monitor.service \
     wpeframework-network.service \
     wpeframework-ocdm.service \
-    wpeframework-ocicontainer.service \
     wpeframework-packager.service \
     wpeframework-persistentstore.service \
     wpeframework-playerinfo.service \
