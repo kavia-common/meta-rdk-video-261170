@@ -41,7 +41,7 @@ SRC_URI += "file://r2/0003-OCDM-increase-RPC-comm-timeout.patch \
 # 0001-cmakepp-support-for-cmake-version-3.22.patch - can be removed once we migrate to thunder version R4, where python is used to generate the config.
 SRC_URI_append_kirkstone = " file://r2/0001-cmakepp-support-for-cmake-version-3.22.patch"
 
-inherit systemd update-rc.d python3native
+inherit systemd update-rc.d python3native add-version
 
 WPEFRAMEWORK_PERSISTENT_PATH = "/opt/persistent/rdkservices"
 WPEFRAMEWORK_SYSTEM_PREFIX = "OE"
@@ -195,3 +195,8 @@ RDEPENDS_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-e
 RDEPENDS_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'sage_svp', 'gst-svp-ext', '', d)}"
 
 RDEPENDS_${PN}_append_rpi = " ${@bb.utils.contains('DISTRO_FEATURES', 'vc4graphics', '', 'userland', d)}"
+
+# Ensure we'll get the Thunder version  into the versions.txt file part of the build image
+do_add_version () {
+    echo "WPEFRAMEWORK-VERSION=${THUNDER_RELEASE_TAG_NAME}" > ${EXTRA_VERSIONS_PATH}/${PN}.txt
+}
