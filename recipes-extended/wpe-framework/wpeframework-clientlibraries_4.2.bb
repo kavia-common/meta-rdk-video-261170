@@ -11,24 +11,18 @@ PV = "4.2+git${SRCPV}"
 
 SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;branch=R4;name=wpeframework-clientlibraries \
            file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging-ClientLibs.patch \
-           file://0001-OCDM-enhancement-for-rdk-ocdm-adapter.patch \
+           file://0001-Add-functionality-to-construct-Session-private-data.patch \
+           file://0001-RDK-OCDM-adapter.patch \
            file://r4.2/Library-version-Matched-With-Release-ClientLibs.patch \
            file://r4.2/0004-Cipher-CipherNetflix-methods-return-type-changes.patch \
-           file://r4.2/R4.1_compilation_error_fix_temp.patch \
            file://r4.2/0003_MediaType_name_changed.patch \
+           file://0001-OCDM-enhancement-for-ocdm-adapter.patch \
            file://r4.2/0004-R4-Security-Agent-Library-NameChange.patch \
            file://0001-link-secapi-crypto.patch \
            file://r4.2/R4.1_Trace_enabled_error_wpeframework_clientlibraries.patch \
-           file://r4.2/0001-OCDM-enhancement-for-ocdm-adapter.patch \
            file://r4.2/R4.2_compilation_error_assert.patch \
-           file://0001-fixing-netflix-ocdm-playback-failure.patch \
            file://r4.2/0001-Add-a-new-metrics-punch-through-on-the-OCDM-framework_4.2.patch \
-           file://0001-add-svp-header-to-data-before-decryption.patch \
            file://r4.2/0001-CSXIONE-69-Cryptography-CipherNetflix.r4.patch \
-           file://0001-remove-decrypt-ex-method-in-rdk-adapter.patch \
-           file://0001-Changing-log-levels-in-CapsParser.patch \
-           file://0001-Release-memory-allocated-for-buffer.patch \
-           file://0001-Modification-for-MediaProperties-related-fix.patch \
            file://0001-reconnect-if-connection-establishment-is-failed.patch \
            "
 
