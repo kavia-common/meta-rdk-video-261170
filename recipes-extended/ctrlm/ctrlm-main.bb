@@ -51,6 +51,7 @@ BREAKPAD_BIN = "controlMgr"
 BREAKPAD_SHARED_LIBS ="libstdc++.so libffi.so libglib-2.0.so ld-2.22.so libc-2.22.so libpthread-2.22.so libgobject-2.0.so libcurl.so librdkversion.so librdkx-logger.so libbsd.so libxr-timestamp.so libxr-timer.so libxr_mq.so libxraudio-eos.so libxraudio-adpcm.so libxraudio.so libxraudio-hal.so libxrsv.so libxrsr.so libcrypto.so libssl.so libnopoll.so libjansson.so libxr-voice-sdk.so"
 
 INCLUDE_DIRS = " \
+    -I=${includedir} \
     -I=${includedir}/glib-2.0 \
     -I=${libdir}/glib-2.0/include \
     -I=${includedir}/gio-unix-2.0 \
@@ -126,17 +127,35 @@ DEPENDS_append      = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' telem
 LDFLAGS_append      = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' -ltelemetry_msgsender', '', d)}"
 EXTRA_OECONF_append = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' --enable-telemetry-support', '', d)}"
 
-# BLE support
-RDEPENDS_${PN}_append = "${@bb.utils.contains('MACHINE_FEATURES', 'ble-rcu', ' asbluetoothrcu', '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('MACHINE_FEATURES', 'ble-rcu', ' --enable-ble', '', d)}"
+##################################################
+# BLE support BEGIN
+
+BLERCUDAEMON_ENABLE ??= "false"
+RDEPENDS_${PN}_append = "${@bb.utils.contains('BLERCUDAEMON_ENABLE', 'true', bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' asbluetoothrcu', '', d), '', d)}"
+EXTRA_OECONF_append = "${@bb.utils.contains('BLERCUDAEMON_ENABLE', 'true', ' --enable-blercudaemon', '', d)}"
+
+RDEPENDS_${PN}_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' bluez5', '', d)}"
+
+RDEPENDS_${PN}_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' bluetooth-mgr', '', d)}"
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' bluetooth-mgr', '', d)}"
+LDFLAGS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' -lBTMgr', '', d)}"
+
+EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' --enable-ble', '', d)}"
+SRC_URI_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' file://2_bluetooth.conf', '', d)}"
+FILES_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', '${systemd_unitdir}/system/ctrlm-main.service.d/2_bluetooth.conf', '', d)}"
+
 #100 byte ADPCM coming from BLE remote needs to be decoded to PCM before sending to endpoint
-CXXFLAGS_append = "${@bb.utils.contains('MACHINE_FEATURES', 'ble-rcu', ' -DAUDIO_DECODE', '', d)}"
+CXXFLAGS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' -DAUDIO_DECODE', '', d)}"
+
 # libevdev is needed for BLE enabled platforms or if the IR input device needs to be found by the name instead of the path
 IR_INPUT_DEVICE_BY_NAME ??= "false"
-LIBEVDEV_DEPENDENCY = "${@bb.utils.contains('MACHINE_FEATURES', 'ble-rcu' ,'true', bb.utils.contains('IR_INPUT_DEVICE_BY_NAME', 'true' ,'true', 'false', d), d)}"
+LIBEVDEV_DEPENDENCY = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth' ,'true', bb.utils.contains('IR_INPUT_DEVICE_BY_NAME', 'true' ,'true', 'false', d), d)}"
 DEPENDS_append = "${@bb.utils.contains('LIBEVDEV_DEPENDENCY', 'true', ' libevdev', '', d)}"
 LDFLAGS_append = "${@bb.utils.contains('LIBEVDEV_DEPENDENCY', 'true', ' -levdev', '', d)}"
 EXTRA_OECONF_append = "${@bb.utils.contains('LIBEVDEV_DEPENDENCY', 'true', ' --enable-ir-input-device-by-name', '', d)}"
+
+# BLE support END
+##################################################
 
 CTRLM_GENERIC = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_generic', 'true', 'false', d)}"
 
@@ -172,9 +191,16 @@ EXTRA_OECONF_append = "${@bb.utils.contains('VOICE_NEXTGEN_MAC', 'true', ' --ena
 VOICE_KEYWORD_BEEP ??= "false"
 EXTRA_OECONF_append = "${@bb.utils.contains('VOICE_KEYWORD_BEEP', 'true', ' --enable-voice-keyword-beep', '', d)}"
 
-XLOG_MODULE_NAME="CTRLM"
-LOGGER:="${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_voice_sdk', 'rdkx-logger', '', d)}"
-inherit ${LOGGER}
+# RDKX Logger Support
+DEPENDS_append  = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_voice_sdk', ' rdkx-logger', '', d)}"
+RDEPENDS_${PN}_append  = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_voice_sdk', ' rdkx-logger', '', d)}"
+
+CFLAGS_append   = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_voice_sdk', ' -DUSE_RDKX_LOGGER', '', d)}"
+CXXFLAGS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_voice_sdk', ' -DUSE_RDKX_LOGGER', '', d)}"
+LDFLAGS_append  = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_voice_sdk', ' -lrdkx-logger', '', d)}"
+
+EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_voice_sdk', ' --enable-rdkxlogger', '', d)}"
+
 
 # if/when ctrlm only uses vsdk, remove the duplicated script files in the repository and always use VSDK_UTILS
 VSDK_UTILS_JSON_TO_HEADER ?= ""
@@ -212,6 +238,11 @@ do_install_append() {
     if ${@bb.utils.contains('EXTRA_OECONF', '--enable-rf4ce', 'true', 'false', d)}; then
        install -d ${D}${systemd_unitdir}/system/ctrlm-main.service.d/
        install -m 0644 ${RECIPEDIR}/1_rf4ce.conf ${D}${systemd_unitdir}/system/ctrlm-main.service.d/
+    fi
+
+    if ${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', 'true', 'false', d)}; then
+       install -d ${D}${systemd_unitdir}/system/ctrlm-main.service.d/
+       install -m 0644 ${RECIPEDIR}/2_bluetooth.conf ${D}${systemd_unitdir}/system/ctrlm-main.service.d/
     fi
 
     if [ "${CTRLM_GENERIC}" = "true" ]; then
