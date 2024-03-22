@@ -12,10 +12,10 @@ PV = "1.x+git${SRCPV}"
 
 S = "${WORKDIR}/git"
 
-#Oct 03 2023
+#Feb 29 2024
 SRC_URI = "git://github.com/rdkcentral/RDKShell;branch=master \
           "
-SRCREV = "bc6b9fd7c9bb08d7a73f3cabf35e120f630a8a09"
+SRCREV = "df9ea5f6a52b5d8865a01104160e27202ec863e4"
 
 # Adding this as patch for development phase. This can be upstreamed once kirkstone builds are verified
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
