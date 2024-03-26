@@ -45,6 +45,13 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/wpeframework_version_r4.2.patch \
             file://r4.2/PR_1268_Close_half_way_open_sockets.patch \
             file://r4.2/1001-Disable-MessageDispatcher-Enable-stderr.patch \
+            file://r4.2/RDKTV-16258-WPEWebProcess-crash.patch \
+            file://r4.2/DELIA-58171-use-CLOCK_MONOTONIC-for-sem_clockwait.patch \
+            file://r4.2/RDKTV-19382-Change-QualifiedName-to-HostAddress.patch \
+	    file://r4.2/RDKTV-15803-WPEFramework-crash-malloc-printerr.patch \
+            file://r4.2/0001-RDKTV-15888-Unregister-During-Socket-close.patch \
+            file://r4.2/DELIA-54331-Do-not-set-the-receive-buffer.patch \
+            file://r4.2/RDKTV-16992-Added_timeout-and-synchronisation-when-stopping-containers.patch \
             "
 
 inherit systemd update-rc.d python3native add-version
