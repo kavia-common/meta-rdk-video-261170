@@ -8,7 +8,7 @@ PV = "3.0+git${SRCPV}"
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig python3native
 
-SRC_URI = "git://github.com/hgfell683/rdkservices.git;protocol=git;branch=stable2 \
+SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main \
            file://0002-RDK-28534-Comcast-Security-Agent-changes.patch \
            file://index.html \
            file://osmc-devinput-remote.json \
@@ -34,8 +34,8 @@ SRC_URI = "git://github.com/hgfell683/rdkservices.git;protocol=git;branch=stable
            ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0007-R4.4.1_DeviceIdentifcation_activation.patch','',d)} \
           "
 
-# Jan 30 2024
-SRCREV = "${AUTOREV}"
+# March 28 2024
+SRCREV = "374ccef1f59e3022d567d7083c99003cf59198ee"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
