@@ -142,15 +142,13 @@ FILES_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', '${systemd_
 #100 byte ADPCM coming from BLE remote needs to be decoded to PCM before sending to endpoint
 CXXFLAGS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' -DAUDIO_DECODE', '', d)}"
 
-# libevdev is needed for BLE enabled platforms or if the IR input device needs to be found by the name instead of the path
-IR_INPUT_DEVICE_BY_NAME ??= "false"
-LIBEVDEV_DEPENDENCY = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth' ,'true', bb.utils.contains('IR_INPUT_DEVICE_BY_NAME', 'true' ,'true', 'false', d), d)}"
-DEPENDS_append = "${@bb.utils.contains('LIBEVDEV_DEPENDENCY', 'true', ' libevdev', '', d)}"
-LDFLAGS_append = "${@bb.utils.contains('LIBEVDEV_DEPENDENCY', 'true', ' -levdev', '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('LIBEVDEV_DEPENDENCY', 'true', ' --enable-ir-input-device-by-name', '', d)}"
-
 # BLE support END
 ##################################################
+
+# libevdev is needed for BLE platforms and IR key monitor thread
+DEPENDS_append = " libevdev"
+LDFLAGS_append = " -levdev"
+CXXFLAGS_append  = ' -DIR_INPUT_DEVICE_NAME="\\"${IR_INPUT_DEVICE_NAME}\\""'
 
 CTRLM_GENERIC = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_generic', 'true', 'false', d)}"
 
