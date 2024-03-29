@@ -24,7 +24,7 @@ index 066311c9..5f914629 100644
  #define SEC_OBJECTID_CW_NETFLIX_STORAGE_KEY     0x0361000003610001ULL
  #define SEC_OBJECTID_CW_YOUTUBE_STORAGE_KEY     0x0361000003610002ULL
  #define SEC_OBJECTID_CW_HLU_STORAGE_KEY         0x0361000003610003ULL
-@@ -726,10 +731,19 @@ namespace WPEFramework {
+@@ -726,13 +731,22 @@ namespace WPEFramework {
  		std::string ContinueWatchingImpl::sha256(const std::string str)
  		{
  			unsigned char hash[SHA256_DIGEST_LENGTH];
@@ -38,7 +38,10 @@ index 066311c9..5f914629 100644
 +#else
  			SHA256_CTX sha256Ctx;
  			SHA256_Init(&sha256Ctx);
- 			SHA256_Update(&sha256Ctx, str.c_str(), str.size());
+			int check_update = SHA256_Update(&sha256Ctx, str.c_str(), str.size());
+			if(check_update == 0){
+				LOGWARN("Failed hash update");
+			}
  			SHA256_Final(hash, &sha256Ctx);
 +#endif
  			std::stringstream strStream;
