@@ -220,3 +220,9 @@ FILES_${PN} += "${libdir}/wpeframework/plugins/*.so ${libdir}/*.so ${datadir}/WP
 
 INSANE_SKIP_${PN} += "libdir staticdev dev-so"
 INSANE_SKIP_${PN}-dbg += "libdir"
+
+PACKAGES =+ "${PN}-screencapture"
+FILES_${PN}-screencapture = "\
+     ${libdir}/wpeframework/plugins/libWPEFrameworkScreenCapture.so \
+     /etc/WPEFramework/plugins/ScreenCapture.json \
+"
