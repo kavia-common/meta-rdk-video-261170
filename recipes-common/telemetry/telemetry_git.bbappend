@@ -8,6 +8,7 @@ SYSLOG-NG_LOGRATE_telemetry2_0 = "high"
 DEPENDS += " webconfig-framework"
 
 CFLAGS += " -DENABLE_RDKV_SUPPORT -DENABLE_PS_PROCESS_SEARCH -DFEATURE_SUPPORT_WEBCONFIG "
+CFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'whoami_enabled', '-DWHOAMI_ENABLED', '', d)}"
 
 do_install_append () {
 
