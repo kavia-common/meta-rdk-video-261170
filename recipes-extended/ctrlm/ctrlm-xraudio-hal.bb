@@ -3,7 +3,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=2a944942e1496af1886903d274dedb13"
 
 SECTION = "base"
-DEPENDS = "xraudioh ctrlm-xraudio-hal-headers"
+DEPENDS = "xr-voice-sdk-headers ctrlm-xraudio-hal-headers"
 
 SRC_URI  = "${CMF_GIT_ROOT}/rdk/components/generic/xraudio-hal_ctrlm;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH}"
 SRCREV = "${AUTOREV}"
