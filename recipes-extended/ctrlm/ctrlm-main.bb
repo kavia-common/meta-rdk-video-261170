@@ -45,7 +45,6 @@ GPERFTOOLS_HEAPCHECK_CLASS := "${@bb.utils.contains('BBLAYERS', '${RDKROOT}/meta
 inherit systemd coverity ${GPERFTOOLS_HEAPCHECK_CLASS}
 
 BREAKPAD_BIN = "controlMgr"
-BREAKPAD_SHARED_LIBS ="libstdc++.so libffi.so libglib-2.0.so ld-2.22.so libc-2.22.so libpthread-2.22.so libgobject-2.0.so libcurl.so librdkversion.so libbsd.so libxraudio-eos.so libxraudio-adpcm.so libxraudio-hal.so libcrypto.so libssl.so libnopoll.so libjansson.so libxr-voice-sdk.so"
 
 INCLUDE_DIRS = " \
     -I=${includedir} \
@@ -78,7 +77,7 @@ CXXFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAF
 #CXXFLAGS_append = " -DMEM_DEBUG"
 #CXXFLAGS_append = " -DANSI_CODES_DISABLED"
 
-LDFLAGS=" -lrt -lpthread -lstdc++ -lsqlite3 -lcurl -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lz -lpthread -ljansson -ldbus-1 -luuid -lIARMBus -lds -lnopoll -lssl -lcrypto -lsystemd -ldshalcli -lrfcapi -lrdkversion -lsecure_wrapper -lxr-voice-sdk -lxraudio-hal"
+LDFLAGS=" -lrt -lpthread -lstdc++ -lsqlite3 -lcurl -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lz -lpthread -ljansson -ldbus-1 -luuid -lIARMBus -lds -lnopoll -lssl -lcrypto -lsystemd -ldshalcli -lrfcapi -lrdkversion -lsecure_wrapper -lxr-voice-sdk"
 
 # Default to STB Platform
 PLATFORM ??= "STB"
