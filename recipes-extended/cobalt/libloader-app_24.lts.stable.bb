@@ -15,14 +15,14 @@ require starboard_revision.inc
 TOOLCHAIN = "gcc"
 
 SRC_URI  = "git://github.com/youtube/cobalt.git;protocol=https;name=cobalt;branch=24.lts.stable"
-SRC_URI += "${STARBOARD_SRC_URI};protocol=${CMF_GIT_PROTOCOL};destsuffix=starboard;name=starboard;branch=24.lts.dev"
+SRC_URI += "${STARBOARD_SRC_URI};protocol=${CMF_GIT_PROTOCOL};destsuffix=starboard;name=starboard;branch=master"
 SRC_URI += "file://24/0001-Include-RDK-platforms.patch"
 SRC_URI += "file://24/0002-Fix-crashpad-build.patch"
 SRC_URI += "file://24/0003-breakpad-add-mapping-info.patch"
 SRC_URI += "file://24/0004-Build-fix-for-ARM64.patch"
 SRC_URI += "file://24/0005-Use-Yocto-host-toolchain.patch"
 
-PR = "20"
+PR = "40"
 SRCREV_cobalt = "24.lts.${PR}"
 SRCREV_starboard = "${STARBOARD_SRCREV_24}"
 SRCREV_FORMAT = "cobalt_starboard"

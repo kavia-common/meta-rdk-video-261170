@@ -18,8 +18,8 @@ SRC_URI += "https://commondatastorage.googleapis.com/chromium-browser-clang/Linu
 
 SRC_URI[clang.sha256sum] = "b4afdf625aa4b72c5d188ed28a13dd352a881a2a4149542f0c903698d0498017"
 
-PV = "4.20.2"
-SRCREV_cobalt = "24.lts.20"
+PV = "4.40.2"
+SRCREV_cobalt = "24.lts.40"
 do_fetch[vardeps] += " SRCREV_FORMAT SRCREV_cobalt"
 
 DEPENDS  = "ninja-native bison-native openssl-native gn-native ccache-native"
