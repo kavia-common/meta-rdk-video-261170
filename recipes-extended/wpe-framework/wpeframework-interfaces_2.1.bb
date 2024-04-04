@@ -24,6 +24,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r2/0001-Add-a-new-metrics-punch-through-on-the-OCDM-interface_2.1.patch \
            file://r2/DeviceInfo_SKU_R2.1.16.patch \
            file://r2/0001-RDK-45037-Secure-Storage-Thunder-Plugin.patch \
+           file://0001-RDKTV-29897-Manufacturer-name-isn-t-displayed-on-Pio.patch \
            "
 
 SRC_URI_append_kirkstone = " file://r2/kirkstone_version_r2.patch"
