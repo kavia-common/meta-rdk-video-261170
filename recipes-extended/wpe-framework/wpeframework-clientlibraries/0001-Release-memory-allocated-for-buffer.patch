@@ -1,0 +1,24 @@
+From 87b09d7a8a8a291217e2460d71cba0b9290f3268 Mon Sep 17 00:00:00 2001
+From: kkanag314 <krishnapriya_kanagaraj@comcast.com>
+Date: Fri, 5 Apr 2024 14:59:11 +0000
+Subject: [PATCH] Release memory allocated for buffer
+
+---
+ Source/ocdm/adapter/rdk/open_cdm_adapter.cpp | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp b/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
+index 02aec45..cd9a131 100644
+--- a/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
++++ b/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
+@@ -395,6 +395,7 @@ OpenCDMError opencdm_gstreamer_session_decrypt_buffer(struct OpenCDMSession* ses
+             // no encrypted data, skip decryption...
+             // But still need to transform buffer for SVP support
+                 gst_buffer_svp_transform_from_cleardata(session->GetSVPContext(), buffer, mediaType);
++                gst_buffer_unmap(buffer, &dataMap);
+                 return(ERROR_NONE);
+             }
+ 
+-- 
+2.25.1
+
