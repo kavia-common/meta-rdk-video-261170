@@ -1,0 +1,13 @@
+diff --git a/Source/websocket/JSONRPCLink.h b/Source/websocket/JSONRPCLink.h
+index cb5d8b62..77ccfa62 100644
+--- a/Source/websocket/JSONRPCLink.h
++++ b/Source/websocket/JSONRPCLink.h
+@@ -90,7 +90,7 @@ namespace WPEFramework {
+ 				public:
+ 					static FactoryImpl& Instance()
+ 					{
+-						static FactoryImpl& _singleton = Core::SingletonType<FactoryImpl>::Instance();
++						static FactoryImpl& _singleton;
+ 
+ 						return (_singleton);
+ 					}
