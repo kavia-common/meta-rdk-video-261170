@@ -23,6 +23,7 @@ FILES_${PN}-staticdev += "${libdir}/gstreamer-*/*.a "
 DEPENDS = "curl rmfgeneric libtinyxml"
 DEPENDS += " ${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'gstreamer1.0', 'gstreamer', d)}"
 RDEPENDS_${PN}_dunfell += "${VIRTUAL-RUNTIME_dtcpmgr}"
+RDEPENDS_${PN}_kirkstone += "${VIRTUAL-RUNTIME_dtcpmgr}"
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 DEPENDS += "safec-common-wrapper"
 

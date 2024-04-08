@@ -47,10 +47,12 @@ DEPENDS = " \
 
 RDEPENDS_${PN}_append_dunfell = "${@bb.utils.contains('DISTRO_FEATURES', 'sage_svp', ' gst-svp-ext', '', d)}"
 RDEPENDS_${PN}_append_dunfell = "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', ' gst-svp-ext', '', d)}"
-RDEPENDS_${PN}_append_dunfell += " wpeframework"
-RDEPENDS_${PN}_append_dunfell += " rdkperf"
+RDEPENDS_${PN}_append_dunfell = " wpeframework"
+RDEPENDS_${PN}_append_dunfell = " rdkperf"
 
 
+RDEPENDS_${PN}_append_kirkstone = " wpeframework"
+RDEPENDS_${PN}_append_kirkstone = " rdkperf"
 RDEPENDS_${PN}_append_kirkstone = "${@bb.utils.contains('DISTRO_FEATURES', 'sage_svp', ' gst-svp-ext', '', d)}"
 RDEPENDS_${PN}_append_kirkstone = "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', ' gst-svp-ext', '', d)}"
 
