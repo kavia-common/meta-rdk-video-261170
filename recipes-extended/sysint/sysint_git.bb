@@ -445,9 +445,6 @@ do_install_append_rdktv() {
         install -m 0644 ${S}/../rdktv/systemd_units/vdec-statistics.service ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/../rdktv/systemd_units/disk-check.service ${D}${systemd_unitdir}/system
         install -m 0755 ${S}/../rdktv/lib/rdk/get-reboot-reason.sh ${D}${base_libdir}/rdk/get-reboot-reason.sh
-        install -m 0755 ${S}/../rdktv/lib/rdk/dibbler_start_client.sh ${D}${base_libdir}/rdk/dibbler_start_client.sh
-
-        rm -rf ${D}${base_libdir}/systemd/system/dnsmerge-dibbler.path
 }
 
 SYSTEMD_SERVICE_${PN} = "hosts.service"
@@ -526,7 +523,6 @@ SYSTEMD_SERVICE_${PN}_append_client = " dnsmerge-udhcpc.path"
 SYSTEMD_SERVICE_${PN}_append_client = " dnsmerge-upnp.path"
 SYSTEMD_SERVICE_${PN}_append_client = " dnsmerge@.service"
 SYSTEMD_SERVICE_${PN}_append_client = " dnsmerge-dibbler.path"
-SYSTEMD_SERVICE_${PN}_remove_rdktv = " dnsmerge-dibbler.path"
 SYSTEMD_SERVICE_${PN}_append_client = " schedule_maintenance.service"
 SYSTEMD_SERVICE_${PN}_append_client = " checkforinterface.service"
 
