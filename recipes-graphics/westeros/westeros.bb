@@ -4,7 +4,7 @@ SUMMARY = "This receipe compiles the westeros compositor component"
 
 LICENSE = "Apache-2.0"
 
-PACKAGECONFIG ??= "incapp inctest increndergl incsbprotocol xdgv4"
+PACKAGECONFIG ??= "incapp inctest increndergl incsbprotocol xdgv4 "
 PACKAGECONFIG[incapp] = "--enable-app=yes"
 PACKAGECONFIG[inctest] = "--enable-test=yes"
 PACKAGECONFIG[incplayer] = "--enable-player=yes"
@@ -17,6 +17,9 @@ PACKAGECONFIG[xdgstable] = "--enable-xdgstable=yes"
 PACKAGECONFIG[modules] = "--enable-modules=yes,,virtual/westeros-soc"
 
 S = "${WORKDIR}/git"
+
+FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
+SRC_URI_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'upstream_wayland_egl', 'file://0001-brcm-remove-ENABLE_LEXPSYNCPROTOCOL-from-public-head.patch', '', d)}"
 
 DEPENDS = "wayland libxkbcommon westeros-simplebuffer westeros-simpleshell virtual/westeros-soc wayland-native"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'gstreamer1.0', 'may-not-be-built-without-gstreamer1', d)}"
@@ -33,4 +36,5 @@ do_compile_prepend() {
    export SCANNER_TOOL=${STAGING_BINDIR_NATIVE}/wayland-scanner
    oe_runmake -C ${S}/protocol
    oe_runmake -C ${S}/linux-dmabuf/protocol
+   oe_runmake -C ${S}/linux-expsync/protocol
 }
