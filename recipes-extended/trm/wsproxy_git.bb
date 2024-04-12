@@ -13,7 +13,7 @@ export USE_DELIA_GATEWAY="yes"
 
 S = "${WORKDIR}/git/wsproxy"
 
-DEPENDS = "trm-common qtbase qtwebsockets safec-common-wrapper"
+DEPENDS = "trm-common qtbase qtwebsockets safec-common-wrapper mountutils libsyswrapper"
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', '', d)}"
 DEPENDS += " rfc"
 
