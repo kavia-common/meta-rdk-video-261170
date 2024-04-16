@@ -133,7 +133,6 @@ do_install() {
     install -d ${D}${sysconfdir}
 
 
-
     for i in sysmgr power ir rdmmgr receiver; do
         install -d ${D}${includedir}/rdk/iarmmgrs/$i
         install -m 0644 ${S}/$i/include/*.h ${D}${includedir}/rdk/iarmmgrs/$i
@@ -178,6 +177,11 @@ do_install() {
 do_install_append() {
     install -d ${D}${libdir}
     ln -sf libuinput.so.0.0.0 ${D}${libdir}/libuinput.so
+
+    if ${@bb.utils.contains('DISTRO_FEATURES', 'use_legacy_shutdown', 'true', 'false', d)}; then
+       sed -i "/Type=notify/aEnvironment="ENABLE_LEGACY_SHUTDOWN=1"" ${D}${systemd_unitdir}/system/pwrmgr.service
+       sed -i "/Type=notify/aEnvironment="ENABLE_LEGACY_SHUTDOWN=1"" ${D}${systemd_unitdir}/system/pwrmgr2.service
+    fi
 }
 
 #INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
