@@ -20,29 +20,30 @@ TDK_DL_PACK:= "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_rdm', '${PN}-dl', ''
 PACKAGE_BEFORE_PN += "${TDK_DL_PACK}"
 
 ENABLE_GST1 = "--enable-gstreamer1=${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'yes', 'no', d)}"
-EXTRA_OECONF += "${ENABLE_GST1}"
+EXTRA_OECONF_append = " ${ENABLE_GST1}"
 
-EXTRA_OECONF += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_firebolt_compliance_tdk',' --enable-fireboltcompliance', '', d)}"
-EXTRA_OECONF += "--enable-xupnp"
-EXTRA_OECONF += " --enable-westeroshal"
+EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'enable_firebolt_compliance_tdk',' --enable-fireboltcompliance', '', d)}"
+EXTRA_OECONF_append = " --enable-xupnp"
+EXTRA_OECONF_append = " --enable-westeroshal"
 
-EXTRA_OECONF += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone',' --disable-defaultComponents', ' --enable-defaultComponents', d)}"
+EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone',' --disable-defaultComponents', ' --enable-defaultComponents', d)}"
 
 DEPENDS = "${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', ' gstreamer1.0 gstreamer1.0-plugins-base ', 'gstreamer', d)}"
 
 #Standalone compilation of TDK with tdk_standalone distro
-DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone',' tdk-libraries ', ' ', d)}"
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone',' tdk-libraries ', ' ', d)}"
 
 #Waymetric compilation
-DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', ' tdk_standalone enable_firebolt_compliance_tdk ',' waymetric ', ' ', d)}"
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', ' tdk_standalone enable_firebolt_compliance_tdk ',' waymetric ', ' ', d)}"
 
 #Compilation of TDK without tdk_standalone distro
-DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' iarmbus devicesettings rdk-logger iarmmgrs servicemanager westeros aamp ', d)}"
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' iarmbus devicesettings rdk-logger iarmmgrs westeros aamp ', d)}"
 DEPENDS_append_client = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' netsrvmgr moca-hal ', d)}"
 DEPENDS_append_hybrid = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' xupnp virtual/dtcpmgr ', d)}"
 
-DEPENDS += " libxml2  jsoncpp jsonrpc "
-RDEPENDS_${PN}  += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone' , ' tdk-libraries bash ' , ' jsoncpp jsonrpc bash devicesettings ', d)}"
+DEPENDS_append = " jansson "
+DEPENDS_append = " libxml2  jsoncpp jsonrpc "
+RDEPENDS_${PN}_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone' , ' tdk-libraries bash ' , ' jsoncpp jsonrpc bash devicesettings ', d)}"
 
 # This variable used as the condition for compiling TDK components
 # for hybrid and client devices
