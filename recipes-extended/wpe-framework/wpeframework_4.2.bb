@@ -53,6 +53,8 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/DELIA-54331-Do-not-set-the-receive-buffer.patch \
             file://r4.2/RDKTV-16992-Added_timeout-and-synchronisation-when-stopping-containers.patch \
             file://r4.2/0001-Wpeframework-build-failure.patch \
+            file://r4.2/Fix_DeadLock_In_PluginServer_Closed.patch \
+            file://r4.2/Enable_Trace_To_print_backtrace.patch \
             "
 
 inherit systemd update-rc.d python3native add-version
