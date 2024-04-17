@@ -24,7 +24,7 @@ index 91a470953c..051747142c 100755
  		{
 -			AAMPLOG_TRACE("Caps is %s", gst_caps_to_string(caps));
 -			retValue = AAMPOCDMGSTSessionDecrypt(m_pOpenCDMSession, buffer, subSamplesBuffer, subSampleCount, ivBuffer, keyIDBuffer, 0, caps);
-+            AAMPLOG_TRACE("Caps is %s", gst_caps_to_string(caps));
++            //AAMPLOG_TRACE("Caps is %s", gst_caps_to_string(caps));
 +            GstProtectionMeta* protectionMeta = reinterpret_cast<GstProtectionMeta*>(gst_buffer_get_protection_meta(buffer));
 +
 +            if (protectionMeta != nullptr) {
