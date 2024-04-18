@@ -1,0 +1,33 @@
+From 5a06e260c1a3184d2c378e05fc60220c8220a8d2 Mon Sep 17 00:00:00 2001
+From: Sergiy Gladkyy <sgladkyy@productengine.com>
+Date: Thu, 4 Apr 2024 16:29:08 +0200
+Subject: [PATCH] RDKTV-29897:Manufacturer name isn't displayed on Pioneer 2K
+ (interf.)
+
+Reason for change: missing validation data in Pioneer V2 2k
+Implements: update in DeviceInfo.json
+Test Procedure: described in the ticket
+Risks: No
+Source: COMCAST
+License: Apache-2.0
+Upstream-Status: Pending
+Signed-off-by: Sergiy Gladkyy <sgladkyy@productengine.com>
+---
+ jsonrpc/DeviceInfo.json | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/jsonrpc/DeviceInfo.json b/jsonrpc/DeviceInfo.json
+index a32018f..c7014db 100644
+--- a/jsonrpc/DeviceInfo.json
++++ b/jsonrpc/DeviceInfo.json
+@@ -291,6 +291,7 @@
+       "type": "string",
+       "enum": [
+         "platco",
++        "pioneer",
+         "llama",
+         "hisense",
+         "element",
+-- 
+2.44.0
+

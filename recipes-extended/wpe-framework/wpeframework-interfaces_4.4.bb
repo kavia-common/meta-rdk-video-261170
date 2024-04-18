@@ -23,6 +23,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r4.2/JDolbyOutput.h \
            file://r4.4/0002-Revert-IBrowser-changes-webkitbrowser-plugin.patch \
            file://r4.4/0001-RDK-45037-Secure-Storage-Thunder-Plugin.patch \
+           file://0001-RDKTV-29897-Manufacturer-name-isn-t-displayed-on-Pio.patch \
            "
 
 #           file://r4.2/0001-RDK-37042-Add-interfaces-for-Airplay-Plugin.patch \
