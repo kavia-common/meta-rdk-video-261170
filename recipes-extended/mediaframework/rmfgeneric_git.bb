@@ -43,6 +43,7 @@ DEPENDS_append_hybrid = " net-snmp trh"
 
 RDEPENDS_${PN} += "virtual/dtcpmgr rmfosal"
 RDEPENDS_${PN}_dunfell += "${VIRTUAL-RUNTIME_dtcpmgr}"
+RDEPENDS_${PN}_kirkstone += "${VIRTUAL-RUNTIME_dtcpmgr}"
 INHIBIT_PACKAGE_STRIP_FILES = "${PKGD}${libdir}/librbi.a"
 
 inherit autotools pkgconfig systemd coverity syslog-ng-config-gen
