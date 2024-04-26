@@ -28,6 +28,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://0001-remove-decrypt-ex-method-in-rdk-adapter.patch \
            file://0001-Changing-log-levels-in-CapsParser.patch \
            file://0001-Release-memory-allocated-for-buffer.patch \
+           file://0001-Modification-for-MediaProperties-related-fix.patch \
            "
 
 # Sep 29, 2022
