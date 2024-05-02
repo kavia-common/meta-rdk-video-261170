@@ -44,11 +44,6 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/Enable_Trace_To_print_backtrace.patch \
            "
 
-#Additional patches specific to Comcast
-#            file://r4.2/Enable_Thunder_Logging_R4.patch \ --> once added this patch after added messagecontrol
-#            "
-
-
 inherit systemd update-rc.d python3native add-version
 
 WPEFRAMEWORK_PERSISTENT_PATH = "/opt/persistent/rdkservices"
