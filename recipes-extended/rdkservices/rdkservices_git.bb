@@ -27,7 +27,6 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            file://0002-Adding-Support-For-R4.patch \
            file://0001-Add-a-new-metrics-punch-through-on-the-OCDM-framework-rdkservice.patch \
            file://0003-UseJsonDirect.patch \
-           file://0001-RDK-46054-WhoAmI-Ontology-Update.patch \
            ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4','file://0001-Activation-Deactivation-api-performancemetrics.patch','',d)} \
            ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0003-R4.4.1-LocationSync-compilation-error.patch','',d)} \
            ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0003-R4.4.1-SystemAudioPlayer-compilation-error.patch','',d)} \
@@ -36,7 +35,7 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
           "
 
 # May 06, 2024
-SRCREV = "c344223721de06925eba0c3a297a2e2192eabeb8"
+SRCREV = "1414d59988f2cfca8ec203587d2f2a044c817385"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
