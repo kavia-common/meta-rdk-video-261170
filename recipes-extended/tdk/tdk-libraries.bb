@@ -11,18 +11,12 @@ S = "${WORKDIR}/git"
 
 SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/iarmmgrs;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/iarmmgrs_source;name=iarmmgrs_source"
 SRCREV_iarmmgrs_source = "${AUTOREV}"
-SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/hdmicec;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/hdmicec_source;name=hdmicec_source"
-SRCREV_hdmicec_source = "${AUTOREV}"
 SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/devicesettings;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/devicesettings_source;name=devicesettings_source"
 SRCREV_devicesettings_source = "${AUTOREV}"
 SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/bluetooth;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/bluetooth_source;name=bluetooth_source"
 SRCREV_bluetooth_source = "${AUTOREV}"
-SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/wifi;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/wifi_source;name=wifi_source"
-SRCREV_wifi_source = "${AUTOREV}"
 SRC_URI += "${CMF_GIT_ROOT}/components/opensource/westeros;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_MASTER_BRANCH};destsuffix=git/RDK_Source/westeros_source;name=westeros_source"
 SRCREV_westeros_source = "${AUTOREV}"
-SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/iarmbus;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/iarmbus_source;name=iarmbus_source"
-SRCREV_iarmbus_source = "${AUTOREV}"
 
 fetch_aamp() {
     AAMP_TAG=$(cat "${THISDIR}/../aamp/$1_git.bb" | grep $2 | cut -d "=" -f 2 | head -1 | awk '{$1=$1; gsub(/^"|"$/, ""); print}')
@@ -56,6 +50,9 @@ WESTEROS_HAL_TYPE ?= "DRM"
 
 DEPENDS = "wayland virtual/egl libxkbcommon glib-2.0 wayland-native curl cjson "
 
+#Hal Headers bbappend
+DEPENDS_append = " hdmicecheader devicesettings-hal-headers2 iarmmgrs-hal-headers wifi-hal-headers "
+
 #Set the versions of the RDK libraries
 #For example if library is libtdk.so.0.0.0
 #EXTRA_OEMAKE_append = "  TDK_HAL_LIB_VERSION=0.0.0 "
@@ -79,7 +76,6 @@ do_configure() {
 }
 
 do_compile_prepend() {
-    cp ${S}/RDK_Source/iarmbus_source/core/include/*.h  ${S}/RDK_Source/iarmmgrs_source/hal/include/
     export SCANNER_TOOL=${STAGING_BINDIR_NATIVE}/wayland-scanner
     oe_runmake -C ${S}/RDK_Source/westeros_source/simpleshell/protocol
 }
@@ -94,7 +90,6 @@ do_compile() {
     compile MfrHal
     compile DeepSleepHal
     compile WiFiHal
-    compile IARMBus
     compile Essos
     compile Westeros_SimpleShell
     if [ "${WESTEROS_HAL_TYPE}" = "BRCM" ]; then
@@ -114,7 +109,6 @@ do_install() {
     copy_libraries MfrHal   
     copy_libraries DeepSleepHal
     copy_libraries WiFiHal
-    copy_libraries IARMBus
     copy_libraries Essos
     copy_libraries Westeros_SimpleShell
     if [ "${WESTEROS_HAL_TYPE}" = "BRCM" ]; then
@@ -127,13 +121,6 @@ do_install() {
     install -d ${D}${includedir}/rdk/iarmmgrs-hal
     install -d ${D}${includedir}/rdk/ds-hal
     install -d ${D}${includedir}/ccec/drivers
-    install -m 0644 ${S}/RDK_Source/iarmmgrs_source/hal/include/*.h ${D}${includedir}/rdk/iarmmgrs-hal
-    install -m 0644 ${S}/RDK_Source/iarmmgrs_source/mfr/include/*.h ${D}${includedir}/rdk/iarmmgrs-hal
-    install -m 0644 ${S}/RDK_Source/wifi_source/include/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/devicesettings_source/hal/include/*.h ${D}${includedir}/rdk/ds-hal
-    rm -f ${D}${includedir}/rdk/ds-hal/*_sample.h
-    install -m 0644 ${S}/RDK_Source/hdmicec_source/ccec/include/ccec/driver/*.h ${D}${includedir}/ccec/drivers
-    install -m 0644 ${S}/RDK_Source/hdmicec_source/ccec/drivers/include/ccec/drivers/iarmbus/*.h ${D}${includedir}/ccec/drivers
     install -m 0644 ${S}/RDK_Source/bluetooth_source/include/*.h ${D}${includedir}/
     if [ "${WESTEROS_HAL_TYPE}" = "BRCM" ]; then
          install -m 0644 ${S}/RDK_Source/westeros_source/brcm/westeros-gl/*.h ${D}${includedir}/
@@ -142,7 +129,6 @@ do_install() {
     fi
     install -m 0644 ${S}/RDK_Source/westeros_source/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/westeros_source/essos/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/iarmbus_source/core/include/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/westeros_source/simpleshell/protocol/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/aamp_source/Aamp*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/aamp_source/main_aamp.h ${D}${includedir}/
