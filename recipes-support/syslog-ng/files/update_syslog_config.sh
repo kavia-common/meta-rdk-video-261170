@@ -40,9 +40,9 @@ touch /tmp/.powerstatechange
 current_power_state=1
 
 # Check current power state of the box
-/QueryPowerState | grep "STANDBY\|LIGHTSLEEP"
+/QueryPowerState | grep "STANDBY\|LIGHTSLEEP\|DEEPSLEEP"
 if [ $? -eq 0 ]; then
-   echo "[syslog-ng]:Current Power State : STANDBY OR LIGHTSLEEP"
+   echo "[syslog-ng]:Current Power State : STANDBY OR LIGHTSLEEP OR DEEPSLEEP"
    current_power_state=0
 else
    echo "[syslog-ng]:Current Power State : ACTIVE"
