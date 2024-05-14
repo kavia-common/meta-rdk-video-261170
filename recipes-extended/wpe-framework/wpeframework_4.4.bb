@@ -35,7 +35,7 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.4/1001-Disable-MessageDispatcher-Enable-stderr.patch \
             file://r4.4/DELIA-64604-RialtoServer-crash.patch \
             file://r4.4/1002-Update-CMake-Module-Path.patch \
-            file://r4.2/DELIA-58171-use-CLOCK_MONOTONIC-for-sem_clockwait.patch \
+            file://r4.2/0009-Use-CLOCK_MONOTONIC.patch \
             file://r4.2/RDKTV-15803-WPEFramework-crash-malloc-printerr.patch \
             file://r4.2/0001-RDKTV-15888-Unregister-During-Socket-close.patch \
             file://r4.2/DELIA-54331-Do-not-set-the-receive-buffer.patch \

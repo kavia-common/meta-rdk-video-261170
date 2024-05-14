@@ -47,7 +47,7 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/PR_1268_Close_half_way_open_sockets.patch \
             file://r4.2/1001-Disable-MessageDispatcher-Enable-stderr.patch \
             file://r4.2/RDKTV-16258-WPEWebProcess-crash.patch \
-            file://r4.2/DELIA-58171-use-CLOCK_MONOTONIC-for-sem_clockwait.patch \
+            file://r4.2/0009-Use-CLOCK_MONOTONIC.patch \
             file://r4.2/RDKTV-19382-Change-QualifiedName-to-HostAddress.patch \
             file://r4.2/RDKTV-15803-WPEFramework-crash-malloc-printerr.patch \
             file://r4.2/0001-RDKTV-15888-Unregister-During-Socket-close.patch \
