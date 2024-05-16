@@ -35,7 +35,7 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/1011-WebSocket-CornerCase-BugFix-PR1632.patch \
             file://r4.2/activationevent.patch \
             file://r4.2/wpeframework_added_optimization_flag_improvement.patch \
-            file://r4.2/DELIA-56519_wpeframework_fix_R4.patch \
+            file://r4.2/Enable_Trace_And_ASSERT_VERBOSE_in_wpeframework_R4.patch \
             file://r4.2/LLAMA-2254_fix_netlink_buffer_size_error.patch \
             file://r4.2/R4.3.2_Wait_for_Open_in_Communication_Channel.patch \
             file://r4.2/RDKTV-24021.patch \

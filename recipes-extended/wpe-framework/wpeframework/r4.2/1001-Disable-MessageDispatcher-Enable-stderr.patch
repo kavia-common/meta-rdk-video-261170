@@ -33,3 +33,28 @@ Index: git/Source/core/Trace.h
      TRACE_FORMATTING_IMPL(fmt, ##__VA_ARGS__)
  #else
  #define TRACE_FORMATTING(fmt, ...)                                                                            \
+diff --git a/Source/messaging/DirectOutput.cpp b/Source/messaging/DirectOutput.cpp
+index daf3f6f3..76f074fd 100644
+--- a/Source/messaging/DirectOutput.cpp
++++ b/Source/messaging/DirectOutput.cpp
+@@ -28,17 +28,15 @@ namespace WPEFramework {
+             string result;
+ 
+             ASSERT(message != nullptr);
++            Core::Time now(info.TimeStamp());
++            string time(now.ToRFC1123(true));
+ 
+             if (_abbreviate == true) {
+-                result = Core::Format("[%11ju us]:[%s] %s",
+-                    static_cast<uintmax_t>(info.TimeStamp() - _baseTime),
++                result = Core::Format("[%s]: %s",
+                     info.Category().c_str(),
+                     message->Data().c_str());
+             }
+             else {
+-                Core::Time now(info.TimeStamp());
+-                string time(now.ToRFC1123(true));
+-
+                 result = Core::Format("[%s]:[%s:%d]:[%s]:[%s]: %s", time.c_str(),
+                     Core::FileNameOnly(info.FileName().c_str()),
+                     info.LineNumber(),
