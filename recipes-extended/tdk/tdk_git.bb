@@ -64,7 +64,6 @@ inherit autotools systemd pkgconfig
 
 # Until the TDK scripts change, we have to manually install in ${TDK_TARGETDIR}
 do_install_append () {
-    install -d ${D}/opt
     install -d ${D}${TDK_TARGETDIR}
     install -d ${D}${TDK_TARGETDIR}/scripts
     install -d ${D}${TDK_TARGETDIR}/opensourcecomptest
@@ -160,7 +159,7 @@ do_install_append () {
     install -d ${D}${includedir}/rdk/tdk
     install -m 0644 ${S}/agent/include/*.h ${D}${includedir}/rdk/tdk
     install -m 0644 ${S}/agent/scripts/TDK_version.txt ${D}${TDK_TARGETDIR}/
-    install -m 755 ${WORKDIR}/TDK.env ${D}/opt
+    install -m 755 ${WORKDIR}/TDK.env ${D}${TDK_TARGETDIR}/
     install -m 755 ${S}/agent/scripts/runSysStat.sh ${D}${TDK_TARGETDIR}/
     install -m 755 ${S}/agent/scripts/RemoveLogs.sh ${D}${TDK_TARGETDIR}/
     install -m 755 ${S}/agent/scripts/file_copy.sh ${D}${TDK_TARGETDIR}/
@@ -230,7 +229,7 @@ FILES_${PN} = " \
 FILES_${PN} += "${@bb.utils.contains('DISTRO_FEATURES','ENABLE_IPK','',' ${systemd_unitdir}/system/tdk.service ',d)}"
 
 #All artifacts will be part of tdk package when tdk_rdm distro is not present (in traditional tdk builds)
-FILES_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_rdm', ' ', ' ${TDK_TARGETDIR}/* ${TDK_TARGETDIR}/scripts/* ${TDK_TARGETDIR}/opensourcecomptest/* ${bindir}/*  ${libdir}/*.so* /opt/TDK.env ', d)"
+FILES_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_rdm', ' ', ' ${TDK_TARGETDIR}/* ${TDK_TARGETDIR}/scripts/* ${TDK_TARGETDIR}/opensourcecomptest/* ${bindir}/*  ${libdir}/*.so* ', d)"
 
 #All artifacts will be packed in tdk-dl package when tdk_rdm distro is enabled
 FILES_${PN}-dl = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_rdm', ' ${TDK_TARGETDIR}/* ${TDK_TARGETDIR}/scripts/* ${TDK_TARGETDIR}/opensourcecomptest/* ${bindir}/*  ${libdir}/*.so* /etc/* ', '', d)"
