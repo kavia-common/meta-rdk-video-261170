@@ -124,10 +124,6 @@ EXTRA_OECONF_append = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' --ena
 ##################################################
 # BLE support BEGIN
 
-BLERCUDAEMON_ENABLE ??= "false"
-RDEPENDS_${PN}_append = "${@bb.utils.contains('BLERCUDAEMON_ENABLE', 'true', bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' asbluetoothrcu', '', d), '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('BLERCUDAEMON_ENABLE', 'true', ' --enable-blercudaemon', '', d)}"
-
 RDEPENDS_${PN}_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' bluez5', '', d)}"
 
 RDEPENDS_${PN}_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' bluetooth-mgr', '', d)}"
