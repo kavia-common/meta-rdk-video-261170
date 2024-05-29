@@ -141,6 +141,7 @@ PACKAGECONFIG[monitor]              = "-DPLUGIN_MONITOR=ON ${MONITOR_PLUGIN_ARGS
 PACKAGECONFIG[motiondetection]      = "-DPLUGIN_MOTION_DETECTION=ON,,motiondetector-hal,motiondetector-hal"
 PACKAGECONFIG[network]              = "-DPLUGIN_NETWORK=ON,-DPLUGIN_NETWORK=OFF,iarmbus iarmmgrs rfc,iarmbus rfc netsrvmgr"
 PACKAGECONFIG[persistent_store]     = "-DPLUGIN_PERSISTENTSTORE=ON,-DPLUGIN_PERSISTENTSTORE=OFF,sqlite3 wpeframework-interfaces iarmbus iarmmgrs rfc grpc grpc-native,wpeframework-interfaces iarmbus rfc"
+PACKAGECONFIG[ps_in_process]        = "-DPLUGIN_PERSISTENTSTORE_WITH_ACCOUNT_SCOPE=false -DPLUGIN_PERSISTENTSTORE_MODE=Off,"
 PACKAGECONFIG[playerinfo]           = "-DPLUGIN_PLAYERINFO=ON -DUSE_DEVICESETTINGS=1,-DPLUGIN_PLAYERINFO=OFF,iarmbus iarmmgrs wpeframework-interfaces devicesettings gstreamer1.0,iarmbus wpeframework-interfaces devicesettings gstreamer1.0"
 PACKAGECONFIG[rdkshell]             = "-DPLUGIN_RDKSHELL=ON,-DPLUGIN_RDKSHELL=OFF,rdkshell wpeframework-interfaces,rdkshell wpeframework-interfaces"
 PACKAGECONFIG[remoteactionmapping]  = "-DPLUGIN_REMOTEACTIONMAPPING=ON,-DPLUGIN_REMOTEACTIONMAPPING=OFF,iarmbus iarmmgrs ctrlm-headers,iarmbus ctrlm"
