@@ -8,6 +8,8 @@ PV = "4.2+git${SRCPV}"
 SRC_URI = "git://github.com/rdkcentral/Thunder.git;protocol=git;branch=R4"
 SRC_URI += "file://0001-startuporder-configure-config-generator.patch"
 SRC_URI += "file://0009-Generate-COM-RPC-ProxyStubs-that-support-large-strin.patch"
+SRC_URI += "file://0010-bad-escape-in-deprecation-line.patch"
+SRC_URI += "file://0012-FindDoxyString-find-more-than-one-tag.patch"
 
 SRCREV = "R4.2"
 
