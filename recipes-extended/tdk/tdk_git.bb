@@ -25,6 +25,7 @@ EXTRA_OECONF_append = " ${ENABLE_GST1}"
 EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'enable_firebolt_compliance_tdk',' --enable-fireboltcompliance', '', d)}"
 EXTRA_OECONF_append = " --enable-xupnp"
 EXTRA_OECONF_append = " --enable-westeroshal"
+EXTRA_OECONF_append = " --enable-storagemanager"
 
 EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone',' --disable-defaultComponents', ' --enable-defaultComponents', d)}"
 
@@ -37,7 +38,7 @@ DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone',' tdk
 DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', ' tdk_standalone enable_firebolt_compliance_tdk ',' waymetric ', ' ', d)}"
 
 #Compilation of TDK without tdk_standalone distro
-DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' iarmbus devicesettings rdk-logger iarmmgrs westeros aamp ', d)}"
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' iarmbus devicesettings rdk-logger iarmmgrs westeros aamp storagemanager ', d)}"
 DEPENDS_append_client = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' netsrvmgr moca-hal ', d)}"
 DEPENDS_append_hybrid = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' xupnp virtual/dtcpmgr ', d)}"
 
