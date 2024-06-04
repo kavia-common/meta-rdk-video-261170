@@ -45,6 +45,7 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.4/WorkerPool_Increase.patch \
             file://r4.2/Enable_Trace_To_print_backtrace.patch \
             file://r4.4/0001-WPEFramework-Regex-Removal-r4.4.1.patch \
+            file://r4.4/0002_Add_INSTALLATION_as_Subsystem.patch \
            "
 
 inherit systemd update-rc.d python3native add-version
