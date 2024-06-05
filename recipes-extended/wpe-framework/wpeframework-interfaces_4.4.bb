@@ -24,13 +24,10 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r4.4/0002-Revert-IBrowser-changes-webkitbrowser-plugin.patch \
            file://r4.4/0001-RDK-45037-Secure-Storage-Thunder-Plugin.patch \
            file://0001-RDKTV-29897-Manufacturer-name-isn-t-displayed-on-Pio.patch \
+           file://r4.4/0001-RDK-37042-Add-interfaces-for-Airplay-Plugin.patch \
+           file://r4.4/0001-RDK-40478-Run-AirplayDaemon-as-thunder-plugin.patch \
+           file://r4.4/0001-RDK-44975-HomeKitAccessory-plugin-refactoring.patch \
            "
-
-#           file://r4.2/0001-RDK-37042-Add-interfaces-for-Airplay-Plugin.patch \
-#           file://r4.2/0001-RDK-40478-Run-AirplayDaemon-as-thunder-plugin.patch \
-#           file://r4.2/0001-Add-a-new-metrics-punch-through-on-the-OCDM-interface_4.2.patch \
-#           "
-
 #
 # Oct 17, 2023
 SRCREV_wpeframework-interfaces = "${THUNDER_RELEASE_TAG_NAME}"
@@ -54,15 +51,6 @@ do_install_append() {
         install -m 0644 ${D}${includedir}/WPEFramework/interfaces/IDRM.h ${D}${includedir}/cdmi.h
     fi
 }
-
-
-#########
-# FIXME # Mitigation to Thunder 4.2; Must be removed when upgraded to R4.3 & above   #
-#########
-#do_install_append() {
-#    install -m 0644 ${WORKDIR}/r4.2/JDolbyOutput.h ${D}${includedir}/WPEFramework/interfaces/json/JDolbyOutput.h
-#}
-#########
 
 
 # ----------------------------------------------------------------------------

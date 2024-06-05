@@ -19,7 +19,8 @@ inherit cmake systemd
 DEPENDS = "glib-2.0 iarmbus tvsettings-hal-headers virtual/tvsettings-hal hdmicec wpeframework wpeframework-clientlibraries tvsettings-plugins"
 RDEPENDS_${PN} += " devicesettings"
 
-EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4', ' -DUSE_THUNDER_R4=ON', '', d)}"
+DISTRO_FEATURES_CHECK = "wpe_r4_4 wpe_r4"
+EXTRA_OECMAKE += "${@bb.utils.contains_any('DISTRO_FEATURES', '${DISTRO_FEATURES_CHECK}', ' -DUSE_THUNDER_R4=ON', '', d)}"
 
 do_install() {
    install -d ${D}${includedir}/rdk/tv
