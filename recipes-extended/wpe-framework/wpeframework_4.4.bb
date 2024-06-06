@@ -41,6 +41,7 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/DELIA-54331-Do-not-set-the-receive-buffer.patch \
             file://r4.4/RDKTV-16992-Added_timeout-and-synchronisation-when-stopping-containers.patch \
             file://r4.4/Fix_DeadLock_In_PluginServer_Closed.patch \
+            file://r4.4/WorkerPool_Increase.patch \
             file://r4.2/Enable_Trace_To_print_backtrace.patch \
             file://r4.4/0001-WPEFramework-Regex-Removal-r4.4.1.patch \
            "
