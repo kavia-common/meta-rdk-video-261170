@@ -500,7 +500,7 @@ index 0000000..bd43ce8
 +                                                totalEncrypted,
 +                                                &sampleInfo,
 +                                                spPtr);
-+               delete ocdm_perf;
++                delete ocdm_perf;
 +
 +               if(result == ERROR_NONE) {
 +                  GstPerf* svpTransform_perf3 = new GstPerf("opencdm_svp_transform_subsample");

@@ -112,8 +112,7 @@ index b5bce6b..a435fef 100644
 +                                                dataBlockSize,
                                                  &sampleInfo,
                                                  spPtr);
--               delete ocdm_perf;
-+                delete ocdm_perf;
+                 delete ocdm_perf;
  
                 if(result == ERROR_NONE) {
                    GstPerf* svpTransform_perf3 = new GstPerf("opencdm_svp_transform_subsample");
