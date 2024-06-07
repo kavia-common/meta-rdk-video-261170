@@ -1,0 +1,47 @@
+From 612ae507c36e8ffb51a55b55afdc55ffbbd2e58a Mon Sep 17 00:00:00 2001
+From: kkanag314 <krishnapriya_kanagaraj@comcast.com>
+Date: Fri, 26 Apr 2024 08:09:55 +0000
+Subject: [PATCH] Modification for MediaProperties related fix
+
+---
+ Source/ocdm/adapter/rdk/open_cdm_adapter.cpp | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp b/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
+index f2f28b4..4bb4a9b 100644
+--- a/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
++++ b/Source/ocdm/adapter/rdk/open_cdm_adapter.cpp
+@@ -344,12 +344,11 @@ OpenCDMError opencdm_gstreamer_session_decrypt_buffer(struct OpenCDMSession* ses
+ 
+             std::string perfString(__FUNCTION__);
+             //Get Stream Properties from GstCaps
+-            MediaProperties *spPtr = nullptr;
++            MediaProperties streamProperties = { 0 }; 
+             if(caps != nullptr){
+                 gchar *capsStr = gst_caps_to_string (caps);
+                 if (capsStr != nullptr) {
+                     WPEFramework::Plugin::CapsParser capsParser;
+-                    MediaProperties streamProperties;
+                     capsParser.Parse(reinterpret_cast<const uint8_t*>(capsStr), strlen(capsStr));
+                     streamProperties.height = capsParser.GetHeight();
+                     streamProperties.width = capsParser.GetWidth();
+@@ -382,7 +381,6 @@ OpenCDMError opencdm_gstreamer_session_decrypt_buffer(struct OpenCDMSession* ses
+                        perfString += "_clearData";
+                     }
+ 
+-                    spPtr = &streamProperties;
+                     g_free(capsStr);
+                 } else {
+                     perfString += "_NoGstCaps";
+@@ -451,7 +449,7 @@ OpenCDMError opencdm_gstreamer_session_decrypt_buffer(struct OpenCDMSession* ses
+                                                 svpData,
+                                                 dataBlockSize,
+                                                 &sampleInfo,
+-                                                spPtr);
++                                                &streamProperties);
+                 delete ocdm_perf;
+ 
+                if(result == ERROR_NONE) {
+-- 
+2.17.1
+
