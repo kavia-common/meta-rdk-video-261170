@@ -55,7 +55,10 @@ def get_spark_git_details(d):
     spark_details_s = bb.utils.contains('DISTRO_FEATURES', 'enable_spark_tip', 'git://github.com/rdkcentral/pxCore;branch=master', 'git://github.com/rdkcentral/pxCore;branch=master', d)
     return spark_details_s
 
-inherit pkgconfig cmake pythonnative
+#override this from corresponding machines if different version is required
+native_python ?= "python3native"
+
+inherit cmake pkgconfig ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "${native_python}", "pythonnative", d)}
 
 PV = "2.x+git${SRCPV}"
 
