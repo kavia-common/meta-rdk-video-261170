@@ -42,6 +42,7 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/linking_messaging_library.patch \
             file://r4.2/Enable_Thunder_Logging_R4.patch \
             file://r4.2/wpeframework_version_r4.2.patch \
+            file://r4.2/0001_Remove_DEBUG_Macro_Definition.patch \
             file://r4.2/PR_1268_Close_half_way_open_sockets.patch \
             file://r4.2/1001-Disable-MessageDispatcher-Enable-stderr.patch \
             file://r4.2/RDKTV-16258-WPEWebProcess-crash.patch \
@@ -132,7 +133,7 @@ EXTRA_OECMAKE += " \
     -DTREE_REFERENCE=${SRCREV_thunder} \
     -DPORT=${WPEFRAMEWORK_PORT} \
     -DBINDING=${WPEFRAMEWORK_BINDING} \
-    -DENABLED_TRACING_LEVEL=2 \
+    -DENABLED_TRACING_LEVEL=0 \
     -DPERSISTENT_PATH=${WPEFRAMEWORK_PERSISTENT_PATH} \
     -DSYSTEM_PREFIX=${WPEFRAMEWORK_SYSTEM_PREFIX} \
     -DIDLE_TIME=${WPEFRAMEWORK_IDLE_TIME} \

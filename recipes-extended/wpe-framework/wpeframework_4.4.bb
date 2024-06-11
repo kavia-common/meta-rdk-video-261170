@@ -22,6 +22,7 @@ SRC_URI += "file://wpeframework-init \
            file://r4.4/Library_version_matched_with_release_tag.patch \
            file://r4.4/Remove_versioning_for_executables.patch \
            file://r4.4/wpeframework_version_r4.4.1.patch \
+           file://r4.2/0001_Remove_DEBUG_Macro_Definition.patch \
            "
 
 #Additional patches specific to Comcast
@@ -124,7 +125,7 @@ EXTRA_OECMAKE += " \
     -DTREE_REFERENCE=${SRCREV_thunder} \
     -DPORT=${WPEFRAMEWORK_PORT} \
     -DBINDING=${WPEFRAMEWORK_BINDING} \
-    -DENABLED_TRACING_LEVEL=2 \
+    -DENABLED_TRACING_LEVEL=0 \
     -DPERSISTENT_PATH=${WPEFRAMEWORK_PERSISTENT_PATH} \
     -DSYSTEM_PREFIX=${WPEFRAMEWORK_SYSTEM_PREFIX} \
     -DIDLE_TIME=${WPEFRAMEWORK_IDLE_TIME} \
