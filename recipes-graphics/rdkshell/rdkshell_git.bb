@@ -15,7 +15,7 @@ S = "${WORKDIR}/git"
 #May 24 2024
 SRC_URI = "git://github.com/rdkcentral/RDKShell;branch=master \
           "
-SRCREV = "5d1b201ffe1d2314fa52ac270b21ed1e4a19ef6c"
+SRCREV = "a0a88b812d39ee57b15b48f00488c4d9ba737f14"
 
 # Adding this as patch for development phase. This can be upstreamed once kirkstone builds are verified
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
