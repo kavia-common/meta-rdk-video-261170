@@ -4,7 +4,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
 SECTION = "base"
 
-DEPENDS = "iarmbus rdkversion ctrlm-headers xr-voice-sdk nopoll safec-common-wrapper"
+DEPENDS = "iarmbus rdkversion ctrlm-headers xr-voice-sdk xr-voice-sdk-headers nopoll safec-common-wrapper"
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 
 RDEPENDS_${PN}_append = " iarmbus"

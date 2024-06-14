@@ -14,7 +14,7 @@ SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/xr-voice-sdk;protocol=${CMF_GI
 
 S = "${WORKDIR}/git"
 
-DEPENDS = "libbsd util-linux safec-common-wrapper gperf-native jansson rdkversion ctrlm-xraudio-hal"
+DEPENDS = "libbsd util-linux safec-common-wrapper gperf-native jansson rdkversion"
 
 INHERIT_BREAKPAD_WRAPPER := "${@bb.utils.contains('BBLAYERS', '${RDKROOT}/meta-rdk', 'breakpad-wrapper', '',d)}"
 
@@ -31,24 +31,25 @@ ENABLE_SDT_SUPPORT     ?= "0"
 
 RDK_PLATFORM_TYPE?="stb"
 
-XRSR_ALLOW_INPUT_FAILURE ?= "0"
+XRSR_ALLOW_INPUT_FAILURE  ?= "0"
 
-XRSR_KEYWORD_PHRASE   ?= ""
+XRSR_KEYWORD_PHRASE       ?= ""
 
-XRAUDIO_KWD_COMPONENT ?= ""
-XRAUDIO_EOS_COMPONENT ?= ""
-XRAUDIO_DGA_COMPONENT ?= ""
-XRAUDIO_SDF_COMPONENT ?= ""
-XRAUDIO_OVC_COMPONENT ?= ""
-XRAUDIO_PPR_COMPONENT ?= ""
-XRAUDIO_DECODE_ADPCM  ?= "1"
-XRAUDIO_DECODE_OPUS   ?= "1"
-XRAUDIO_RESOURCE_MGMT ?= "0"
-XRAUDIO_USE_CURTAIL   ?= "0"
+XRAUDIO_KWD_COMPONENT     ?= ""
+XRAUDIO_EOS_COMPONENT     ?= ""
+XRAUDIO_DGA_COMPONENT     ?= ""
+XRAUDIO_SDF_COMPONENT     ?= ""
+XRAUDIO_OVC_COMPONENT     ?= ""
+XRAUDIO_PPR_COMPONENT     ?= ""
+XRAUDIO_FFV_HAL_COMPONENT ?= ""
+XRAUDIO_DECODE_ADPCM      ?= "1"
+XRAUDIO_DECODE_OPUS       ?= "1"
+XRAUDIO_RESOURCE_MGMT     ?= "0"
+XRAUDIO_USE_CURTAIL       ?= "0"
 
-XLOG_USE_CURTAIL      ?= "0"
+XLOG_USE_CURTAIL          ?= "0"
 
-DEPENDS_append = " ${XRAUDIO_KWD_COMPONENT} ${XRAUDIO_EOS_COMPONENT} ${XRAUDIO_DGA_COMPONENT} ${XRAUDIO_SDF_COMPONENT} ${XRAUDIO_OVC_COMPONENT} ${XRAUDIO_PPR_COMPONENT}"
+DEPENDS_append = " ${XRAUDIO_KWD_COMPONENT} ${XRAUDIO_EOS_COMPONENT} ${XRAUDIO_DGA_COMPONENT} ${XRAUDIO_SDF_COMPONENT} ${XRAUDIO_OVC_COMPONENT} ${XRAUDIO_PPR_COMPONENT} ${XRAUDIO_FFV_HAL_COMPONENT}"
 
 DEPENDS_append = "${@ ' curl'    if (d.getVar('ENABLE_HTTP_SUPPORT', expand=False) == "1") else ''}"
 DEPENDS_append = "${@ ' nopoll'  if (d.getVar('ENABLE_WS_SUPPORT',   expand=False) == "1") else ''}"
