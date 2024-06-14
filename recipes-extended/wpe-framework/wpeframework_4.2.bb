@@ -29,8 +29,6 @@ SRC_URI += "file://wpeframework-init \
 SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch \
             file://r4.2/0003-OCDM-increase-RPC-comm-timeout.patch \
             file://r4.2/0001-Thunder_json_quoted_string_parsing_fix.patch \
-            file://r4.2/0001-DEADLOCK-Deadlock-prevention-by-locking-the-ServiceA.patch \
-            file://r4.2/0001-DEADLOCK-Next-to-closing-the-deadlock-on-the-open-of.patch \
             file://r4.2/0007-Make-size-type-of-Core-Frame-Text-configurable.patch \
             file://r4.2/0008-Fix-calculation-of-handled-size.patch \
             file://r4.2/0001_Reverted_changes_Fix_JSON_Reset_R3.5_for_SystemServicesPlugin.patch \
