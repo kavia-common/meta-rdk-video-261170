@@ -31,6 +31,7 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/0001-Thunder_json_quoted_string_parsing_fix.patch \
             file://r4.2/0007-Make-size-type-of-Core-Frame-Text-configurable.patch \
             file://r4.2/0008-Fix-calculation-of-handled-size.patch \
+            file://r4.2/1011-WebSocket-CornerCase-BugFix-PR1632.patch \
             file://r4.2/activationevent.patch \
             file://r4.2/wpeframework_added_optimization_flag_improvement.patch \
             file://r4.2/DELIA-56519_wpeframework_fix_R4.patch \

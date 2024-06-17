@@ -28,6 +28,7 @@ SRC_URI += "file://wpeframework-init \
 #Additional patches specific to Comcast
 SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch \
             file://r4.2/0003-OCDM-increase-RPC-comm-timeout.patch \
+            file://r4.2/1011-WebSocket-CornerCase-BugFix-PR1632.patch \
             file://r4.2/wpeframework_added_optimization_flag_improvement.patch \
             file://r4.2/DELIA-56519_wpeframework_fix_R4.patch \
             file://r4.4/LLAMA-2254_fix_netlink_buffer_size_error.patch \
