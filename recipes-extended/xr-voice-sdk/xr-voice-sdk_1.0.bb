@@ -29,8 +29,6 @@ ENABLE_HTTP_SUPPORT    ?= "0"
 ENABLE_WS_SUPPORT      ?= "1"
 ENABLE_SDT_SUPPORT     ?= "0"
 
-RDK_PLATFORM_TYPE?="stb"
-
 XRSR_ALLOW_INPUT_FAILURE  ?= "0"
 
 XRSR_KEYWORD_PHRASE       ?= ""
@@ -80,7 +78,6 @@ EXTRA_OECMAKE_append = " -DSTAGING_BINDIR_NATIVE=${STAGING_BINDIR_NATIVE}"
 
 EXTRA_OECMAKE_append = " -DGIT_BRANCH=${CMF_GIT_BRANCH}"
 
-EXTRA_OECMAKE_append = "${@ ' -DRDK_PLATFORM_TV=ON' if (d.getVar('RDK_PLATFORM_TYPE',   expand=False) == 'tv') else ''}"
 EXTRA_OECMAKE_append = "${@ ' -DHTTP_ENABLED=ON'    if (d.getVar('ENABLE_HTTP_SUPPORT', expand=False) == "1")  else ''}"
 EXTRA_OECMAKE_append = "${@ ' -DWS_ENABLED=ON -DWS_NOPOLL_PATCHES=ON' if (d.getVar('ENABLE_WS_SUPPORT',   expand=False) == "1")  else ''}"
 EXTRA_OECMAKE_append = "${@ ' -DSDT_ENABLED=ON'     if (d.getVar('ENABLE_SDT_SUPPORT',  expand=False) == "1")  else ''}"
