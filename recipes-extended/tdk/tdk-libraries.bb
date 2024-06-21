@@ -17,6 +17,10 @@ SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/bluetooth;protocol=${CMF_GIT_
 SRCREV_bluetooth_source = "${AUTOREV}"
 SRC_URI += "${CMF_GIT_ROOT}/components/opensource/westeros;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_MASTER_BRANCH};destsuffix=git/RDK_Source/westeros_source;name=westeros_source"
 SRCREV_westeros_source = "${AUTOREV}"
+SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/storagemanager;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/storagemanager_source;name=storagemanager_source"
+SRCREV_storagemanager_source = "${AUTOREV}"
+SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/netsrvmgr;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/netsrvmgr_source;name=netsrvmgr_source"
+SRCREV_netsrvmgr_source = "${AUTOREV}"
 
 fetch_aamp() {
     AAMP_TAG=$(cat "${THISDIR}/../aamp/$1_git.bb" | grep $2 | cut -d "=" -f 2 | head -1 | awk '{$1=$1; gsub(/^"|"$/, ""); print}')
@@ -68,6 +72,7 @@ EXTRA_OEMAKE_append = " ESSOS_LIB_VERSION=0 "
 EXTRA_OEMAKE_append = " WESTEROS_LIB_VERSION=0 "
 EXTRA_OEMAKE_append = " AAMP_LIB_VERSION="" "
 EXTRA_OEMAKE_append = " DS_LIB_VERSION="" "
+EXTRA_OEMAKE_append = " STMGR_LIB_VERSION=2 "
 
 do_configure() {
     fetch_aamp aamp AAMP_RELEASE_TAG_NAME
@@ -97,6 +102,7 @@ do_compile() {
     elif [ "${WESTEROS_HAL_TYPE}" = "DRM" ]; then
          compile WesterosHal_DRM
     fi
+    compile StorageManager
 }
 
 do_install() {
@@ -116,6 +122,7 @@ do_install() {
     elif [ "${WESTEROS_HAL_TYPE}" = "DRM" ]; then
          copy_libraries WesterosHal_DRM
     fi
+    copy_libraries StorageManager
 
     install -d ${D}${includedir}
     install -d ${D}${includedir}/rdk/iarmmgrs-hal
@@ -141,6 +148,9 @@ do_install() {
     install -m 0644 ${S}/RDK_Source/aampabr_source/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/aampmetrics_source/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/devicesettings_source/ds/include/manager.hpp ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/storagemanager_source/refactored/include/*.h ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/netsrvmgr_source/src/main/include/*.h ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/netsrvmgr_source/src/services/wifi/include/*.h ${D}${includedir}/
 }
 
 INSANE_SKIP_${PN} += "dev-so"
