@@ -55,6 +55,7 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/0001-Wpeframework-build-failure.patch \
             file://r4.2/Fix_DeadLock_In_PluginServer_Closed.patch \
             file://r4.2/Enable_Trace_To_print_backtrace.patch \
+            file://r4.2/crash_debug_callstack_R4_2.patch \
             "
 
 inherit systemd update-rc.d python3native add-version
