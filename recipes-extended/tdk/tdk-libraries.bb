@@ -103,6 +103,7 @@ do_compile() {
          compile WesterosHal_DRM
     fi
     compile StorageManager
+    compile Graphics
 }
 
 do_install() {
@@ -123,6 +124,7 @@ do_install() {
          copy_libraries WesterosHal_DRM
     fi
     copy_libraries StorageManager
+    copy_libraries Graphics
 
     install -d ${D}${includedir}
     install -d ${D}${includedir}/rdk/iarmmgrs-hal
@@ -147,7 +149,8 @@ do_install() {
     install -m 0644 ${S}/RDK_Source/aamp_source/closedcaptions/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/aampabr_source/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/aampmetrics_source/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/devicesettings_source/ds/include/manager.hpp ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/devicesettings_source/ds/include/*.hpp ${D}${includedir}/
+    install -m 0644 ${S}/RDK_Source/devicesettings_source/ds/*.hpp ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/storagemanager_source/refactored/include/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/netsrvmgr_source/src/main/include/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/netsrvmgr_source/src/services/wifi/include/*.h ${D}${includedir}/

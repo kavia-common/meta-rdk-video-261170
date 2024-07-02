@@ -46,6 +46,8 @@ DEPENDS_append = " jansson "
 DEPENDS_append = " libxml2  jsoncpp jsonrpc "
 RDEPENDS_${PN}_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone' , ' tdk-libraries bash ' , ' jsoncpp jsonrpc bash devicesettings ', d)}"
 
+EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone' , ' --enable-tdkgraphics ', ' --disable-tdkgraphics ', d)}"
+
 # This variable used as the condition for compiling TDK components
 # for hybrid and client devices
 EXTRA_OECONF_append_hybrid = " --enable-hybrid"
