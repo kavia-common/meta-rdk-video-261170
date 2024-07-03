@@ -51,6 +51,9 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.4/JSON_Parsing_Escape_Sequence.patch \
             file://r4.4/crash_debug_callstack_R4_4.patch \
             file://r4.4/0001-Refernce-counted-Library-COMRPC-objects.patch \
+            file://r4.4/wpeframework_persistentpathchanges.patch \
+            file://r4.4/R4.4.1_Process_container_compilation_fix_PR-1376-1386-1441-1650.patch \
+            file://r4.4/0001-DELIA-65784-Hibernation-fixes-for-R4.4.patch \
            "
 
 inherit systemd update-rc.d python3native add-version
@@ -69,7 +72,6 @@ PACKAGECONFIG ?= " \
     websocket \
     "
 
-PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'DOBBY_CONTAINERS','processcontainers processcontainers_dobby', '',d)}"
 
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'thunder_startup_services', 'com pluginactivator', '', d)}"
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'wpeframework_systemd_notify', 'sdnotify', '', d)}"
@@ -88,8 +90,8 @@ PACKAGECONFIG[testloader]       = "-DTEST_LOADER=ON,-DTEST_LOADER=OFF,"
 PACKAGECONFIG[virtualinput]     = "-DVIRTUALINPUT=ON,-DVIRTUALINPUT=OFF,"
 PACKAGECONFIG[bluetooth]        = "-DBLUETOOTH_SUPPORT=ON,-DBLUETOOTH_SUPPORT=OFF,"
 
-PACKAGECONFIG[processcontainers]          = "-DPROCESSCONTAINERS=OFF,-DPROCESSCONTAINERS=OFF,"
-PACKAGECONFIG[processcontainers_dobby]    = "-DPROCESSCONTAINERS_DOBBY=OFF,,dobby"
+PACKAGECONFIG[processcontainers]          = "-DPROCESSCONTAINERS=ON,-DPROCESSCONTAINERS=OFF,"
+PACKAGECONFIG[processcontainers_dobby]    = "-DPROCESSCONTAINERS_DOBBY=ON,,dobby"
 
 # FIXME
 # The WPEFramework also needs limited Plugin info in order to determine what to put in the "resumes" configuration

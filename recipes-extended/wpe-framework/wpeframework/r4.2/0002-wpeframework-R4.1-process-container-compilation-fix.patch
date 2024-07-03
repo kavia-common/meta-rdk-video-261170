@@ -1,0 +1,31 @@
+Index: git/Source/processcontainers/implementations/DobbyImplementation/DobbyImplementation.cpp
+===================================================================
+--- git.orig/Source/processcontainers/implementations/DobbyImplementation/DobbyImplementation.cpp
++++ git/Source/processcontainers/implementations/DobbyImplementation/DobbyImplementation.cpp
+@@ -384,7 +384,7 @@ namespace ProcessContainers {
+             TRACE(ProcessContainers::ProcessContainerization, (_T("started %s container! descriptor: %d"), _name.c_str(), _descriptor));
+             result = true;
+         }
+-        _adminLock.UnLock();
++        _adminLock.Unlock();
+ 
+         return result;
+     }
+
+diff --git a/Source/processcontainers/Tracing.h b/Source/processcontainers/Tracing.h
+index 55a83d9e..da3fecc3 100644
+--- a/Source/processcontainers/Tracing.h
++++ b/Source/processcontainers/Tracing.h
+@@ -21,7 +21,11 @@
+
+ #include "Module.h"
+
+-#include "../tracing/tracing.h"
++#ifdef __CORE_MESSAGING__
++#include <messaging/messaging.h>
++#else
++#include <tracing/tracing.h>
++#endif
+
+ namespace WPEFramework {
+ namespace ProcessContainers {
