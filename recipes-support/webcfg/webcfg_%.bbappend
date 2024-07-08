@@ -1,9 +1,16 @@
-inherit syslog-ng-config-gen systemd
+inherit syslog-ng-config-gen systemd logrotate
 
 SYSLOG-NG_FILTER = "webconfig"
 SYSLOG-NG_SERVICE_webconfig = "webconfig.service"
 SYSLOG-NG_DESTINATION_webconfig = "webconfig.log"
 SYSLOG-NG_LOGRATE_webconfig = "high"
+
+LOGROTATE_NAME = "webconfig"
+LOGROTATE_LOGNAME_webconfig = "webconfig.log"
+LOGROTATE_SIZE_webconfig = "512000"
+LOGROTATE_ROTATION_webconfig = "2"
+LOGROTATE_SIZE_MEM_webconfig = "512000"
+LOGROTATE_ROTATION_MEM_webconfig = "2"
 
 CFLAGS_append += "-DRDK_PERSISTENT_PATH_VIDEO"
 CFLAGS_append += "-DRDK_USE_DEFAULT_INTERFACE"

@@ -29,7 +29,7 @@ RDEPENDS_${PN}_append  = " ${@bb.utils.contains('DISTRO_FEATURES', 'rrd',' remot
 CXXFLAGS_append     = "${@bb.utils.contains('DISTRO_FEATURES', 'rrd', ' -DUSE_REMOTE_DEBUGGER', '', d)}"
 CXXFLAGS_append     = "${@bb.utils.contains('DISTRO_FEATURES', 'rrd', ' -I=${includedir}/rrd/ -I=${includedir}/rdk/iarmmgrs/rdmmgr/', '', d)}"
 
-inherit pkgconfig breakpad-logmapper syslog-ng-config-gen
+inherit pkgconfig breakpad-logmapper syslog-ng-config-gen logrotate
 SYSLOG-NG_FILTER = "parodus tr69hostif"
 SYSLOG-NG_SERVICE_tr69hostif = "tr69hostif.service"
 SYSLOG-NG_DESTINATION_tr69hostif = "tr69hostif.log"
@@ -37,6 +37,20 @@ SYSLOG-NG_LOGRATE_tr69hostif = "high"
 SYSLOG-NG_SERVICE_parodus = "parodus.service"
 SYSLOG-NG_DESTINATION_parodus = "parodus.log"
 SYSLOG-NG_LOGRATE_parodus = "high"
+
+LOGROTATE_NAME="parodus tr69hostif"
+LOGROTATE_LOGNAME_parodus="parodus.log"
+LOGROTATE_LOGNAME_tr69hostif="tr69hostif.log"
+#HDD_ENABLE
+LOGROTATE_SIZE_parodus="128000"
+LOGROTATE_ROTATION_parodus="3"
+LOGROTATE_SIZE_tr69hostif="1572864"
+LOGROTATE_ROTATION_tr69hostif="3"
+#HDD_DISABLE
+LOGROTATE_SIZE_MEM_parodus="128000"
+LOGROTATE_ROTATION_MEM_parodus="3"
+LOGROTATE_SIZE_MEM_tr69hostif="1572864"
+LOGROTATE_ROTATION_MEM_tr69hostif="3"
 
 CXXFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' `pkg-config --cflags libsafec`', ' -fPIC', d)}"
 CXXFLAGS_append_client = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' `pkg-config --cflags libsafec`', ' -fPIC', d)}"

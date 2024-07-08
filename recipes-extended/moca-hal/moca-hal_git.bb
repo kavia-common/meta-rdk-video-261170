@@ -10,11 +10,20 @@ SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/mocahal;protocol=${CMF_GIT_PRO
 SRCREV = "${AUTOREV}"
 S = "${WORKDIR}/git"
 DEPENDS="systemd rfc "
-inherit autotools systemd pkgconfig coverity syslog-ng-config-gen
+inherit autotools systemd pkgconfig coverity syslog-ng-config-gen logrotate
 SYSLOG-NG_FILTER = "moca-status"
 SYSLOG-NG_SERVICE_moca-status = "moca-status.service"
 SYSLOG-NG_DESTINATION_moca-status = "mocaStatus.log"
 SYSLOG-NG_LOGRATE_moca-status = "medium"
+
+LOGROTATE_NAME="mocastatus"
+LOGROTATE_LOGNAME_mocastatus="mocaStatus.log"
+#HDD_DISABLE
+LOGROTATE_SIZE_MEM_mocastatus="512000"
+LOGROTATE_ROTATION_MEM_mocastatus="3"
+#HDD_ENABLE
+LOGROTATE_SIZE_mocastatus="1048576"
+LOGROTATE_ROTATION_mocastatus="4"
 
 SYSTEMD_SERVICE_${PN} += "moca-status.service"
 FILES_${PN} += "${systemd_unitdir}/system/moca-status.service"

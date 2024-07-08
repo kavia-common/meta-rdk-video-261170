@@ -22,12 +22,20 @@ LDFLAGS += "-lsystemd"
 DEPENDS="libxml2 dbus glib-2.0"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'systemd', 'systemd', '', d)}"
 
-inherit autotools pkgconfig systemd coverity syslog-ng-config-gen
+inherit autotools pkgconfig systemd coverity syslog-ng-config-gen logrotate
 SYSLOG-NG_FILTER = "uimgr"
 SYSLOG-NG_SERVICE_uimgr = "iarmbusd.service"
 SYSLOG-NG_DESTINATION_uimgr = "uimgr_log.txt"
 SYSLOG-NG_LOGRATE_uimgr = "very-high"
 
+LOGROTATE_NAME="uimgr"
+LOGROTATE_LOGNAME_uimgr="uimgr_log.txt"
+#HDD_DISABLE
+LOGROTATE_SIZE_MEM_uimgr="512000"
+LOGROTATE_ROTATION_MEM_uimgr="1"
+#HDD_ENABLE
+LOGROTATE_SIZE_uimgr="20971520"
+LOGROTATE_ROTATION_uimgr="25"
 
 DEPENDS += "safec-common-wrapper"
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"

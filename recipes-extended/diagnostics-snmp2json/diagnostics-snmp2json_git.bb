@@ -20,6 +20,15 @@ do_configure_prepend() {
 }
 
 
-inherit autotools
+inherit autotools logrotate
+
+LOGROTATE_NAME="snmp2json"
+LOGROTATE_LOGNAME_snmp2json = "snmp2json.log"
+#HDD_ENABLE
+LOGROTATE_SIZE_snmp2json = "1572864"
+LOGROTATE_ROTATION_snmp2json = "3"
+#HDD_DISABLE
+LOGROTATE_SIZE_MEM_snmp2json = "1572864"
+LOGROTATE_ROTATION_MEM_snmp2json = "3"
 
 FILES_${PN} += "snmp2json "

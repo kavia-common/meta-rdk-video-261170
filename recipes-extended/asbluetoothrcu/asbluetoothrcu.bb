@@ -46,10 +46,20 @@ USERADD_PACKAGES = "${PN}"
 GROUPADD_PARAM_${PN} = "-g 1200 blercu"
 USERADD_PARAM_${PN} = "-u 1200 -g blercu -G input -d /nonexistent -r -s /bin/nologin blercu"
 
-inherit syslog-ng-config-gen
+inherit syslog-ng-config-gen logrotate
 
 SYSLOG-NG_FILTER = "sky-messages"
 SYSLOG-NG_SERVICE_sky-messages = "sky-bluetoothrcu.service"
 #The log rate and destination are mentioned at sky-dropbear.bb, to avoid duplication of variables set we have commented the below variables.
 #SYSLOG-NG_DESTINATION_sky-messages = "sky-messages.log"
 #SYSLOG-NG_LOGRATE_sky-messages = "low"
+
+
+LOGROTATE_NAME="sky-messages"
+LOGROTATE_LOGNAME_sky-messages="sky-messages.log"
+#HDD_ENABLE
+LOGROTATE_SIZE_sky-messages="10485760"
+LOGROTATE_ROTATION_sky-messages="4"
+#HDD_DISABLE
+LOGROTATE_SIZE_MEM_sky-messages="10485760"
+LOGROTATE_ROTATION_MEM_sky-messages="4"

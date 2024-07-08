@@ -21,7 +21,7 @@ export RDK_FSROOT_PATH = '${STAGING_DIR_TARGET}'
 
 LDFLAGS += "-lprivilege"
 
-inherit autotools pkgconfig systemd breakpad-logmapper
+inherit autotools pkgconfig systemd breakpad-logmapper logrotate
 
 do_install_append() {
    install -d ${D}${systemd_unitdir}/system
@@ -32,3 +32,10 @@ SYSTEMD_SERVICE_${PN} = "ledmgr.service"
 # Breakpad processname and logfile mapping
 BREAKPAD_LOGMAPPER_PROCLIST = "ledmgr"
 BREAKPAD_LOGMAPPER_LOGLIST = "uimgr_log.txt"
+
+LOGROTATE_NAME = "ledmgr"
+LOGROTATE_LOGNAME_ledmgr = "uimgr_log.txt"
+LOGROTATE_SIZE_ledmgr = "128000"
+LOGROTATE_ROTATION_ledmgr = "3"
+LOGROTATE_SIZE_MEM_ledmgr = "128000"
+LOGROTATE_ROTATION_MEM_ledmgr = "3"

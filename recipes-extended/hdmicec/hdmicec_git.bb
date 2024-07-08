@@ -22,11 +22,20 @@ S = "${WORKDIR}/git"
 
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 
-inherit systemd autotools pkgconfig coverity breakpad-logmapper syslog-ng-config-gen
+inherit systemd autotools pkgconfig coverity breakpad-logmapper syslog-ng-config-gen logrotate
 SYSLOG-NG_FILTER = "cec"
 SYSLOG-NG_SERVICE_cec = "cecdaemon.service cecdevmgr.service"
 SYSLOG-NG_DESTINATION_cec = "cec_log.txt"
 SYSLOG-NG_LOGRATE_cec = "medium"
+
+LOGROTATE_NAME="cec"
+LOGROTATE_LOGNAME_cec="cec_log.txt"
+#HDD_ENABLE
+LOGROTATE_SIZE_cec="5242880"
+LOGROTATE_ROTATION_cec="1"
+#HDD_DISABLE
+LOGROTATE_SIZE_MEM_cec="128000"
+LOGROTATE_ROTATION_MEM_cec="1"
 
 CFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec',  ' `pkg-config --cflags libsafec`', '-fPIC', d)}"
 

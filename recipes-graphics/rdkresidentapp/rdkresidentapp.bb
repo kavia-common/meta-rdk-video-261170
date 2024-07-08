@@ -6,11 +6,20 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3cc4d276e918f48b04eb2faf952d0537"
 
 DEPENDS = "wpeframework"
 RDEPENDS_${PN} += "bash"
-inherit systemd syslog-ng-config-gen
+inherit systemd syslog-ng-config-gen logrotate
 SYSLOG-NG_FILTER = "residentapp"
 SYSLOG-NG_SERVICE_residentapp = "residentapp.service"
 SYSLOG-NG_DESTINATION_residentapp = "residentapp.log"
 SYSLOG-NG_LOGRATE_residentapp = "low"
+
+LOGROTATE_NAME="residentapp"
+LOGROTATE_LOGNAME_residentapp="residentapp.log"
+#HDD_ENABLE
+LOGROTATE_SIZE_residentapp="1572864"
+LOGROTATE_ROTATION_residentapp="3"
+#HDD_DISABLE
+LOGROTATE_SIZE_MEM_residentapp="1572864"
+LOGROTATE_ROTATION_MEM_residentapp="3"
 
 S = "${WORKDIR}/git"
 

@@ -16,8 +16,9 @@ SRCREV_sysintdevice = "${AUTOREV}"
 SRCREV_FORMAT = "sysintgeneric_sysintdevice"
 
 S = "${WORKDIR}/git/device"
-inherit systemd syslog-ng-config-gen
 SYSLOG-NG_FILTER = " systemd dropbear gstreamer-cleanup card-provision-check dibbler rfc-config update-device-details ping-telemetry applications vitalprocess-info iptables mount_log swupdate reboot-reason messages rdnssd"
+inherit systemd syslog-ng-config-gen logrotate
+
 SYSLOG-NG_FILTER_append_client = " ConnectionStats systemd_timesyncd"
 SYSLOG-NG_SERVICE_ConnectionStats_client = "network-connection-stats.service eth-connection-stats.service"
 SYSLOG-NG_DESTINATION_ConnectionStats_client = "ConnectionStats.txt"
@@ -123,6 +124,7 @@ do_install() {
         install -d ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/../systemd_units/hosts.service ${D}${systemd_unitdir}/system/hosts.service
 	install -d ${D}${systemd_unitdir}/system ${D}${sysconfdir}
+
         if [ "${ENABLE_MAINTENANCE}" = "false" ]; then
 	       install -m 0644 ${S}/../systemd_units/dcm-log.service ${D}${systemd_unitdir}/system
 
@@ -147,8 +149,6 @@ do_install() {
 	fi
         install -m 0644 ${S}/../systemd_units/vitalprocess-info.timer ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/../systemd_units/vitalprocess-info.service ${D}${systemd_unitdir}/system
-	install -m 0644 ${S}/../systemd_units/logrotate.service ${D}${systemd_unitdir}/system
-	install -m 0644 ${S}/../systemd_units/logrotate.timer ${D}${systemd_unitdir}/system
 	install -m 0755 ${S}/../systemd_units/update_hosts.sh ${D}${bindir}/update_hosts.sh
 	install -m 0644 ${S}/../systemd_units/scheduled-reboot.service ${D}${systemd_unitdir}/system
 	install -m 0644 ${S}/../systemd_units/dump-backup.service ${D}${systemd_unitdir}/system
@@ -183,6 +183,7 @@ do_install() {
         install -m 0644 ${S}/../systemd_units/ping-telemetry.timer ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/../systemd_units/gstreamer-cleanup.service ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/../systemd_units/oops-dump.service ${D}${systemd_unitdir}/system
+        install -m 0644 ${S}/../systemd_units/gstreamer-cleanup.service ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/../systemd_units/path-fail-notifier@.service ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/../systemd_units/build-time-setter.service ${D}${systemd_unitdir}/system
 
@@ -312,6 +313,7 @@ do_install() {
                echo "ENABLE_SOFTWARE_OPTOUT=true" >> ${D}${sysconfdir}/device.properties
            fi
         fi
+
 }
 
 do_install_append_hybrid() {
@@ -357,8 +359,6 @@ do_install_append_hybrid() {
             rm -f ${D}${base_libdir}/rdk/prepare_sdcard
         fi
 
-	sed -i -e 's/After=.*/After=rmfstreamer.service runpod.service runsnmp.service/g' ${D}${systemd_unitdir}/system/logrotate.service
-	sed -i -e 's/Requires=.*/Requires=rmfstreamer.service runpod.service runsnmp.service/g' ${D}${systemd_unitdir}/system/logrotate.service
 }
 
 do_install_append_client() {
@@ -456,7 +456,6 @@ SYSTEMD_SERVICE_${PN} += "previous-log-backup.service"
 SYSTEMD_SERVICE_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_maintenance_manager', '', 'swupdate.service',d)}"
 SYSTEMD_SERVICE_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'syslog-ng', '', 'dump-log.timer',d)}"
 SYSTEMD_SERVICE_${PN} += "vitalprocess-info.timer"
-SYSTEMD_SERVICE_${PN} += "logrotate.timer"
 SYSTEMD_SERVICE_${PN} += "scheduled-reboot.service"
 SYSTEMD_SERVICE_${PN} += "dump-backup.service"
 SYSTEMD_SERVICE_${PN} += "disk-check.service"
