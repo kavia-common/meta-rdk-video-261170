@@ -25,6 +25,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://0001-Changing-log-levels-in-CapsParser.patch \
            file://0001-Release-memory-allocated-for-buffer.patch \
            file://0001-Modification-for-MediaProperties-related-fix.patch \
+           file://0001-reconnect-if-connection-establishment-is-failed.patch \
           "
 #           file://r4.2/R4.2_compilation_error_assert.patch \
 #           file://0001-fixing-netflix-ocdm-playback-failure.patch \
