@@ -210,10 +210,12 @@ do_install_append () {
 do_create_tdk_package() {
     if ${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', 'true', 'false', d)}; then
         cd ${D}
-        tar -czvf TDK_Package.tar.gz *
+        DATE=$(date +'%Y_%m_%d')
+        PACKAGE_NAME="TDK_Package_${MACHINE}_${DATE}.tar.gz"
+        tar -czvf $PACKAGE_NAME *
         rm -rf additional_libs
         rm -rf additional_bins
-        mv TDK_Package.tar.gz  ../
+        mv $PACKAGE_NAME ../
     fi
 }
 

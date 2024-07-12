@@ -35,18 +35,26 @@ FILES_SOLIBSDEV = ""
 
 inherit autotools systemd pkgconfig
 
+disable_compilation() {
+    local source_dir="${S}/RDK_Libraries/$1"
+    touch "${source_dir}/disable_compilation"
+}
+
 compile() {
     local source_dir="${S}/RDK_Libraries/$1"
-    oe_runmake -C "$source_dir"
+    if [ ! -e "${source_dir}/disable_compilation" ];then
+        oe_runmake -C "$source_dir"
+    fi
 }
 
 copy_libraries() {
     local source_dir="${S}/RDK_Libraries/$1"
     cd "$source_dir" || exit 1
-
-    for i in *.so*; do
-        install -D -p -m 755 "$i" "${D}${libdir}/$(basename "$i")"
-    done
+    if [ ! -e "$source_dir/disable_compilation" ];then
+        for i in *.so*; do
+            install -D -p -m 755 "$i" "${D}${libdir}/$(basename "$i")"
+        done
+    fi
 
 }
 
@@ -151,9 +159,14 @@ do_install() {
     install -m 0644 ${S}/RDK_Source/aampmetrics_source/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/devicesettings_source/ds/include/*.hpp ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/devicesettings_source/ds/*.hpp ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/storagemanager_source/refactored/include/*.h ${D}${includedir}/
+
+    if [ -d "${S}/RDK_Source/storagemanager_source" ]; then
+        install -m 0644 ${S}/RDK_Source/storagemanager_source/refactored/include/*.h ${D}${includedir}/
+    fi
+
     install -m 0644 ${S}/RDK_Source/netsrvmgr_source/src/main/include/*.h ${D}${includedir}/
     install -m 0644 ${S}/RDK_Source/netsrvmgr_source/src/services/wifi/include/*.h ${D}${includedir}/
 }
 
 INSANE_SKIP_${PN} += "dev-so"
+FILES_${PN} += "${libdir}/lib*.so"
