@@ -7,4 +7,4 @@
 #
 # Please contact DL-Rialto@sky.uk if you want to change this file or in case of problems
 
-RIALTO_VERSION ?= "v0.2.2"
+RIALTO_VERSION ?= "v0.5.0"
