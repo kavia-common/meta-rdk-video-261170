@@ -29,6 +29,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r4.4/0001-RDK-40478-Run-AirplayDaemon-as-thunder-plugin.patch \
            file://r4.4/0001-RDK-44975-HomeKitAccessory-plugin-refactoring.patch \
            file://r4.4/0001-RDKV-48604-User-Settings-Thunder-Plugin_4.4.patch \
+           file://0001-RDKTV-31830-add-json-tags.patch \
            "
 #
 # Oct 17, 2023

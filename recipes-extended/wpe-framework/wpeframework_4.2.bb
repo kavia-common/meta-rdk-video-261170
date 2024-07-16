@@ -59,6 +59,7 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/crash_debug_callstack_R4_2.patch \
             file://r4.2/0001-Refernce-counted-Library-COMRPC-objects.patch \
             file://r4.2/0002-wpeframework-R4.1-process-container-compilation-fix.patch \
+            file://r4.2/0001-Update-SocketServer.h-1619.patch \
             "
 
 inherit systemd update-rc.d python3native add-version

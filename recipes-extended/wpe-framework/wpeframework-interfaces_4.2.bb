@@ -34,6 +34,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://0001-RDKTV-29897-Manufacturer-name-isn-t-displayed-on-Pio.patch \
            file://0021-RDKTV-31447-Manufacturer-name-Sky-CP.patch \
            file://r4.2/0001-RDKV-48604-User-Settings-Thunder-Plugin.patch \
+           file://0001-RDKTV-31830-add-json-tags.patch \
            "
 
 SRC_URI_append_kirkstone = " file://r4/kirkstone_version_r4.patch"
