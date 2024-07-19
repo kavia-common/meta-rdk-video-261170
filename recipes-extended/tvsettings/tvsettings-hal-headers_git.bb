@@ -2,11 +2,13 @@ SUMMARY = "TVsettings HAL headers"
 SECTION = "console/utils"
 
 LICENSE = "Apache-2.0"
-LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
 PV = "git${SRCPV}"
-SRCREV = "${AUTOREV}"
-SRC_URI = "${CMF_RDK_COMPONENTS_ROOT_GIT}/opensource/tvsettings;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};"
+
+SRC_URI = "git://github.com/rdkcentral/rdkv-halif-tvsettings.git;protocol=git;branch=develop"
+#Component tag
+SRCREV = "1.2.0"
 
 S = "${WORKDIR}/git"
 
@@ -22,5 +24,5 @@ ALLOW_EMPTY_${PN} = "1"
 
 do_install() {
     install -d ${D}${includedir}/rdk/tv-hal
-    install -m 0644 ${S}/hal/include/*.h ${D}${includedir}/rdk/tv-hal
+    install -m 0644 ${S}/include/*.h ${D}${includedir}/rdk/tv-hal
 }
