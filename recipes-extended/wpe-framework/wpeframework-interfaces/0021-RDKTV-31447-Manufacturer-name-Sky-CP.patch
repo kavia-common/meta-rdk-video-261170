@@ -1,0 +1,12 @@
+diff --git a/jsonrpc/DeviceInfo.json b/jsonrpc/DeviceInfo.json
+index c0519fc..b8acd9c 100644
+--- a/jsonrpc/DeviceInfo.json
++++ b/jsonrpc/DeviceInfo.json
+@@ -347,6 +347,7 @@
+         "llama",
+         "hisense",
+         "element",
++	"Sky_CP",
+         "sky",
+         "sercomm",
+         "commscope",
