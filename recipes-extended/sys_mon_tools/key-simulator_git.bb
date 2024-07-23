@@ -12,7 +12,8 @@ SRCREV = "${AUTOREV}"
 SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/sys_mon_tools/key_simulator;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH}"
 S = "${WORKDIR}/git"
 
-CFLAGS_append = " -D_SKQ_KEY_MAP_1_"
+CFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'disable_irmgr_support',  ' -DDISABLE_IRMGR_SUPPORT', '-D_SKQ_KEY_MAP_1_', d)}"
+EXTRA_OECONF += " ${@bb.utils.contains('DISTRO_FEATURES', 'disable_irmgr_support', ' --enable-irdisable', '', d)}"
 
 DEPENDS = "iarmbus iarmmgrs dbus glib-2.0"
 RDEPENDS_${PN} += "iarmmgrs"

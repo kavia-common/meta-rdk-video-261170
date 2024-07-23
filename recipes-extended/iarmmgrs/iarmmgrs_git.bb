@@ -27,7 +27,8 @@ ENABLE_PWRMGR2="${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr2', 'true', 'fals
 
 inherit pkgconfig breakpad-logmapper syslog-ng-config-gen
 SYSLOG-NG_FILTER = "uimgr"
-SYSLOG-NG_SERVICE_uimgr += "irmgr.service dsmgr.service pwrmgr.service pwrmgr2.service mfrmgr.service sysmgr.service"
+SYSLOG-NG_SERVICE_uimgr += "dsmgr.service pwrmgr.service pwrmgr2.service mfrmgr.service sysmgr.service"
+SYSLOG-NG_SERVICE_uimgr += " ${@bb.utils.contains('DISTRO_FEATURES', 'disable_irmgr_support',  '', ' irmgr.service', d)}"
 #The log rate and destination are mentioned at iarmbus_git.bb, to avoid duplication of variables set we have commented the below variables.
 #SYSLOG-NG_DESTINATION_uimgr = "uimgr_log.txt"
 #SYSLOG-NG_LOGRATE_uimgr = "very-high"
@@ -45,13 +46,16 @@ CFLAGS_append= "${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr2',' -DUSE_PWR_MG
 CXXFLAGS_append= "${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr2',' -DUSE_PWR_MGR2', '',d)}"
 EXTRA_OECONF += " ${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr2',' --enable-pwrmgr2', '',d)}"
 
+CFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'disable_irmgr_support',  ' -DDISABLE_IRMGR_SUPPORT', '', d)}"
+CFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'disable_irmgr_support',  '', ' -I${S}/ir/include', d)}"
+DISABLE_IR="${@bb.utils.contains('DISTRO_FEATURES', 'disable_irmgr_support', 'true', 'false', d)}"
+
 EXTRA_OECONF = " --enable-yocto"
 # this component doesn't build with -Wl,-as-needed, remove the flag for now
 ASNEEDED = ""
 
 INCLUDE_DIRS = " \
     -I${S}/power/include \
-    -I${S}/ir/include \
     -I${S}/mfr/include \
     -I${S}/sysmgr/include \
     -I${S}/dsmgr \
@@ -99,6 +103,7 @@ CFLAGS_append_client = " -DMEDIA_CLIENT"
 CFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'wifi', '-DENABLE_MFR_WIFI', '', d)}"
 CFLAGS_append = " ${@bb.utils.contains_any('DISTRO_FEATURES', 'build_rne flex2_rdk firebolt_rdk_certify', '-DENABLE_LINUX_REMOTE_KEYS', '', d)}"
 CFLAGS_append = " -DUSE_YAJL2"
+IR_DISABLE="${@bb.utils.contains('DISTRO_FEATURES', 'disable_irmgr_support', '1', '0', d)}"
 EXTRA_OEMAKE += "-e MAKEFLAGS="
 
 do_compile() {
@@ -106,7 +111,15 @@ do_compile() {
     #LDFLAGS="-lsystemd ${LDFLAGS}" CFLAGS="-DENABLE_SD_NOTIFY ${CFLAGS}" oe_runmake -B -C ${S}/sysmgr/
     LDFLAGS="${LDFLAGS}" CFLAGS="-DENABLE_SD_NOTIFY ${CFLAGS}" oe_runmake -B -C ${S}/sysmgr/
     LDFLAGS="-lds -lds-hal -ldshalsrv -ldl ${LDFLAGS}" oe_runmake -B -C ${S}/dsmgr/
-    LDFLAGS="-liarmmgrs-ir-hal -ldshalcli -lds ${LDFLAGS}" oe_runmake -B -C ${S}/ir/
+    if [ "${DISABLE_IR}" = "false" ]; then
+     export IR_DISABLE=0
+     LDFLAGS="-liarmmgrs-ir-hal -ldshalcli -lds ${LDFLAGS}" oe_runmake -B -C ${S}/ir/
+     #oe_runmake IR_DISABLE=${IR_DISABLE} -B -C ${S}/test/
+    else
+     export IR_DISABLE=1
+     oe_runmake IR_DISABLE=${IR_DISABLE} -B -C ${S}/test/
+    fi
+
     LDFLAGS="-ldshalcli -lds -liarmmgrs-power-hal ${LDFLAGS}" oe_runmake -B -C ${S}/power/
 
     if [ "${ENABLE_PWRMGR2}" = "true" ] ; then
@@ -131,15 +144,14 @@ do_install() {
 
     install -d ${D}${bindir}
     install -d ${D}${sysconfdir}
-
-
-    for i in sysmgr power ir rdmmgr receiver; do
+    
+    for i in sysmgr power rdmmgr receiver; do
         install -d ${D}${includedir}/rdk/iarmmgrs/$i
         install -m 0644 ${S}/$i/include/*.h ${D}${includedir}/rdk/iarmmgrs/$i
     done
 
     install -d ${D}${bindir}
-    for i in dsmgr/*Main sysmgr/*Main power/*Main pwrstate/pwrstate_notifier ir/*Main; do
+    for i in dsmgr/*Main sysmgr/*Main power/*Main pwrstate/pwrstate_notifier; do
         install -m 0755 ${S}/$i ${D}${bindir}
     done
 
@@ -147,11 +159,8 @@ do_install() {
         install -m 0755 ${S}/pwrmgr2/*Main2 ${D}${bindir}
     fi
 
-    install -d ${D}${libdir}
-    install -m 0755 ${S}/ir/libuinput.so ${D}${libdir}/libuinput.so.0.0.0
     install -d ${D}${systemd_unitdir}/system
     install -m 0644 ${S}/conf/dsmgr.service ${D}${systemd_unitdir}/system
-    install -m 0644 ${S}/conf/irmgr.service ${D}${systemd_unitdir}/system
     install -m 0644 ${S}/conf/pwrmgrSwitch.service ${D}${systemd_unitdir}/system
     install -m 0644 ${S}/conf/pwrmgr.service ${D}${systemd_unitdir}/system
     install -m 0644 ${S}/conf/pwrmgr.path ${D}${systemd_unitdir}/system
@@ -162,9 +171,6 @@ do_install() {
     if [ "${ENABLE_PWRMGR2}" = "true" ] ; then
         install -D -m 0644 ${S}/conf/pwrmgr2.conf ${D}${systemd_unitdir}/system/dsmgr.service.d/dsmgr2.conf
     fi
-    install -d ${D}${base_libdir}/udev/rules.d/
-    install -m 0644 ${S}/ir/59-ir-keyboard.rules ${D}${base_libdir}/udev/rules.d/
-    ln -rsf ${D}${libdir}/libuinput.so.0.0.0  ${D}${base_libdir}/libuinput.so
 
     if [ "${@bb.utils.contains('PACKAGECONFIG', 'mfr', 'mfr', '', d)}" != "" ]; then
         install -d ${D}${includedir}/rdk/iarmmgrs/mfr ${D}${systemd_unitdir}/system
@@ -172,11 +178,25 @@ do_install() {
         install -m 0755 ${S}/mfr/*Main ${D}${bindir}
         install -m 0644 ${S}/conf/mfrmgr.service ${D}${systemd_unitdir}/system
     fi
+
+    if [ "${DISABLE_IR}" = "false" ]; then
+     install -d ${D}${includedir}/rdk/iarmmgrs/ir
+     install -m 0644 ${S}/ir/include/*.h ${D}${includedir}/rdk/iarmmgrs/ir
+     install -m 0755 ${S}/ir/*Main ${D}${bindir}
+     install -d ${D}${libdir}
+     install -m 0755 ${S}/ir/libuinput.so ${D}${libdir}/libuinput.so.0.0.0
+     install -m 0644 ${S}/conf/irmgr.service ${D}${systemd_unitdir}/system
+     install -d ${D}${base_libdir}/udev/rules.d/
+     install -m 0644 ${S}/ir/59-ir-keyboard.rules ${D}${base_libdir}/udev/rules.d/
+     ln -rsf ${D}${libdir}/libuinput.so.0.0.0  ${D}${base_libdir}/libuinput.so
+    fi
 }
 
 do_install_append() {
-    install -d ${D}${libdir}
-    ln -sf libuinput.so.0.0.0 ${D}${libdir}/libuinput.so
+    if ["${DISABLE_IR}" = "false" ]; then
+     install -d ${D}${libdir}
+     ln -sf libuinput.so.0.0.0 ${D}${libdir}/libuinput.so
+    fi
 
     if ${@bb.utils.contains('DISTRO_FEATURES', 'use_legacy_shutdown', 'true', 'false', d)}; then
        sed -i "/Type=notify/aEnvironment="ENABLE_LEGACY_SHUTDOWN=1"" ${D}${systemd_unitdir}/system/pwrmgr.service
@@ -190,7 +210,7 @@ PACKAGECONFIG ??= ""
 PACKAGECONFIG[mfr] = "-DUSE_MFR,,,"
 
 SYSTEMD_SERVICE_${PN} += "dsmgr.service"
-SYSTEMD_SERVICE_${PN} += "irmgr.service"
+SYSTEMD_SERVICE_${PN} += " ${@bb.utils.contains('DISTRO_FEATURES', 'disable_irmgr_support',  ' ', 'irmgr.service', d)}"
 SYSTEMD_SERVICE_${PN} += "pwrmgrSwitch.service"
 SYSTEMD_SERVICE_${PN} += "pwrmgr.service"
 SYSTEMD_SERVICE_${PN} += "pwrmgr.path"
@@ -201,10 +221,11 @@ SYSTEMD_SERVICE_${PN} += "sysmgr.service"
 SYSTEMD_SERVICE_${PN} += "${@bb.utils.contains('PACKAGECONFIG', 'mfr', 'mfrmgr.service', '', d)}"
 FILES_${PN} += "${systemd_unitdir}/system/*.service"
 FILES_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'pwrmgr2','${systemd_unitdir}/system/dsmgr.service.d/dsmgr2.conf', '',d)}"
-FILES_${PN} += "${libdir}/*"
+FILES_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'disable_irmgr_support', '', '${libdir}/*', d)}"
 FILES_SOLIBSDEV = ""
 SOLIBS = ".so"
 INSANE_SKIP_${PN} += "dev-so"
 # Breakpad processname and logfile mapping
-BREAKPAD_LOGMAPPER_PROCLIST = "dsMgrMain,IARMDaemonMain,pwrMgrMain,irMgrMain,deepSleepMgrMain,mfrMgrMain,sysMgrMain"
+BREAKPAD_LOGMAPPER_PROCLIST = "dsMgrMain,IARMDaemonMain,pwrMgrMain,deepSleepMgrMain,mfrMgrMain,sysMgrMain"
+BREAKPAD_LOGMAPPER_PROCLIST += " ${@bb.utils.contains('DISTRO_FEATURES', 'disable_irmgr_support',  '', 'irMgrMain', d)}"
 BREAKPAD_LOGMAPPER_LOGLIST = "uimgr_log.txt"
