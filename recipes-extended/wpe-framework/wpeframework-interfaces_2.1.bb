@@ -26,6 +26,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r2/0001-RDK-45037-Secure-Storage-Thunder-Plugin.patch \
            file://0001-RDKTV-29897-Manufacturer-name-isn-t-displayed-on-Pio.patch \
            file://0021-RDKTV-31447-Manufacturer-name-Sky-CP.patch \
+           file://r2/0001-RDK-51273-Add-IAnalytics-interface-R2.patch \
            "
 
 SRC_URI_append_kirkstone = " file://r2/kirkstone_version_r2.patch"
