@@ -19,13 +19,11 @@ require recipes-extended/tdk/tdk.inc
 TDK_DL_PACK:= "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_rdm', '${PN}-dl', '', d)}"
 PACKAGE_BEFORE_PN += "${TDK_DL_PACK}"
 
-ENABLE_GST1 = "--enable-gstreamer1=${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'yes', 'no', d)}"
-EXTRA_OECONF_append = " ${ENABLE_GST1}"
-
 EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'enable_firebolt_compliance_tdk',' --enable-fireboltcompliance', '', d)}"
 EXTRA_OECONF_append = " --enable-xupnp"
 EXTRA_OECONF_append = " --enable-westeroshal"
 EXTRA_OECONF_append = " --enable-storagemanager"
+EXTRA_OECONF_append = " --enable-mediautils"
 
 EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone',' --disable-defaultComponents', ' --enable-defaultComponents', d)}"
 
@@ -38,7 +36,7 @@ DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone',' tdk
 DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', ' tdk_standalone enable_firebolt_compliance_tdk ',' waymetric ', ' ', d)}"
 
 #Compilation of TDK without tdk_standalone distro
-DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' iarmbus devicesettings rdk-logger iarmmgrs westeros aamp storagemanager ', d)}"
+DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' iarmbus devicesettings rdk-logger iarmmgrs westeros aamp storagemanager virtual/media-utils ', d)}"
 DEPENDS_append_client = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' netsrvmgr moca-hal ', d)}"
 DEPENDS_append_hybrid = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' xupnp virtual/dtcpmgr ', d)}"
 

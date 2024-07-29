@@ -8,19 +8,30 @@ SRC_URI = "${CMF_GIT_ROOT}/rdkv/tools/tdkv;protocol=${CMF_GIT_PROTOCOL};branch=$
 SRCREV_tdk = "${AUTOREV}"
 SRCREV_FORMAT = "tdk"
 S = "${WORKDIR}/git"
+RDKSOURCEDIR = "${WORKDIR}/git/RDK_Source/"
 
-SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/iarmmgrs;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/iarmmgrs_source;name=iarmmgrs_source"
+#PACKAGE_TYPE is corresponding to the image type the TDK_Package should be created
+#for OSS profile provide PACKAGE_TYPE = "oss" as this will not compile or clone restricted components
+#for ipstb profile provide PACKAGE_TYPE = "video-restricted"
+#by default PACKAGE_TYPE is set to "video-restricted"
+#in order to override provide PACKAGE_TYPE in bbappend
+PACKAGE_TYPE ?= "video-restricted"
+
+SRC_URI_append = " ${CMF_GIT_ROOT}/rdk/components/generic/iarmmgrs;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/iarmmgrs_source;name=iarmmgrs_source"
 SRCREV_iarmmgrs_source = "${AUTOREV}"
-SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/devicesettings;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/devicesettings_source;name=devicesettings_source"
+SRC_URI_append = " ${CMF_GIT_ROOT}/rdk/components/generic/devicesettings;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/devicesettings_source;name=devicesettings_source"
 SRCREV_devicesettings_source = "${AUTOREV}"
-SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/bluetooth;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/bluetooth_source;name=bluetooth_source"
+SRC_URI_append = " ${CMF_GIT_ROOT}/rdk/components/generic/bluetooth;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/bluetooth_source;name=bluetooth_source"
 SRCREV_bluetooth_source = "${AUTOREV}"
-SRC_URI += "${CMF_GIT_ROOT}/components/opensource/westeros;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_MASTER_BRANCH};destsuffix=git/RDK_Source/westeros_source;name=westeros_source"
+SRC_URI_append = " ${CMF_GIT_ROOT}/components/opensource/westeros;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_MASTER_BRANCH};destsuffix=git/RDK_Source/westeros_source;name=westeros_source"
 SRCREV_westeros_source = "${AUTOREV}"
-SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/storagemanager;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/storagemanager_source;name=storagemanager_source"
-SRCREV_storagemanager_source = "${AUTOREV}"
-SRC_URI += "${CMF_GIT_ROOT}/rdk/components/generic/netsrvmgr;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/netsrvmgr_source;name=netsrvmgr_source"
+SRC_URI_append = " ${CMF_GIT_ROOT}/rdk/components/generic/netsrvmgr;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/netsrvmgr_source;name=netsrvmgr_source"
 SRCREV_netsrvmgr_source = "${AUTOREV}"
+
+#Fetch storagemanger only if PACKAGE_TYPE is video-restricted
+SRC_URI_append = "${@bb.utils.contains('PACKAGE_TYPE', 'video-restricted', ' ${CMF_GIT_ROOT}/rdk/components/generic/storagemanager;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};destsuffix=git/RDK_Source/storagemanager_source;name=storagemanager_source', '', d)}"
+SRCREV_storagemanager_source = "${AUTOREV}"
+
 
 fetch_aamp() {
     AAMP_TAG=$(cat "${THISDIR}/../aamp/$1_git.bb" | grep $2 | cut -d "=" -f 2 | head -1 | awk '{$1=$1; gsub(/^"|"$/, ""); print}')
@@ -35,26 +46,18 @@ FILES_SOLIBSDEV = ""
 
 inherit autotools systemd pkgconfig
 
-disable_compilation() {
-    local source_dir="${S}/RDK_Libraries/$1"
-    touch "${source_dir}/disable_compilation"
-}
-
 compile() {
     local source_dir="${S}/RDK_Libraries/$1"
-    if [ ! -e "${source_dir}/disable_compilation" ];then
-        oe_runmake -C "$source_dir"
-    fi
+    oe_runmake -C "$source_dir"
 }
 
 copy_libraries() {
     local source_dir="${S}/RDK_Libraries/$1"
     cd "$source_dir" || exit 1
-    if [ ! -e "$source_dir/disable_compilation" ];then
-        for i in *.so*; do
-            install -D -p -m 755 "$i" "${D}${libdir}/$(basename "$i")"
-        done
-    fi
+
+    for i in *.so*; do
+        install -D -p -m 755 "$i" "${D}${libdir}/$(basename "$i")"
+    done
 
 }
 
@@ -64,6 +67,7 @@ DEPENDS = "wayland virtual/egl libxkbcommon glib-2.0 wayland-native curl cjson "
 
 #Hal Headers bbappend
 DEPENDS_append = " hdmicecheader devicesettings-hal-headers2 iarmmgrs-hal-headers wifi-hal-headers "
+DEPENDS_append = "${@bb.utils.contains('PACKAGE_TYPE', 'video-restricted', ' media-utils-headers ', '', d)}"
 
 #Set the versions of the RDK libraries
 #For example if library is libtdk.so.0.0.0
@@ -81,6 +85,7 @@ EXTRA_OEMAKE_append = " WESTEROS_LIB_VERSION=0 "
 EXTRA_OEMAKE_append = " AAMP_LIB_VERSION="" "
 EXTRA_OEMAKE_append = " DS_LIB_VERSION="" "
 EXTRA_OEMAKE_append = " STMGR_LIB_VERSION=2 "
+EXTRA_OEMAKE_append = " AUDIO_CAPTURE_MGR_LIB_VERSION=0.0.0 " 
 
 do_configure() {
     fetch_aamp aamp AAMP_RELEASE_TAG_NAME
@@ -110,8 +115,12 @@ do_compile() {
     elif [ "${WESTEROS_HAL_TYPE}" = "DRM" ]; then
          compile WesterosHal_DRM
     fi
-    compile StorageManager
+    if [ "${PACKAGE_TYPE}" = "video-restricted" ]; then
+         compile StorageManager
+         compile AudioCaptureMgr
+    fi
     compile Graphics
+    #compile AudioCaptureMgr 
 }
 
 do_install() {
@@ -131,41 +140,43 @@ do_install() {
     elif [ "${WESTEROS_HAL_TYPE}" = "DRM" ]; then
          copy_libraries WesterosHal_DRM
     fi
-    copy_libraries StorageManager
+    if [ "${PACKAGE_TYPE}" = "video-restricted" ]; then
+	 copy_libraries StorageManager
+         copy_libraries AudioCaptureMgr
+    fi
     copy_libraries Graphics
+    #copy_libraries AudioCaptureMgr
 
     install -d ${D}${includedir}
     install -d ${D}${includedir}/rdk/iarmmgrs-hal
     install -d ${D}${includedir}/rdk/ds-hal
     install -d ${D}${includedir}/ccec/drivers
-    install -m 0644 ${S}/RDK_Source/bluetooth_source/include/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/bluetooth_source/include/*.h ${D}${includedir}/
     if [ "${WESTEROS_HAL_TYPE}" = "BRCM" ]; then
-         install -m 0644 ${S}/RDK_Source/westeros_source/brcm/westeros-gl/*.h ${D}${includedir}/
+         install -m 0644 ${RDKSOURCEDIR}/westeros_source/brcm/westeros-gl/*.h ${D}${includedir}/
     elif [ "${WESTEROS_HAL_TYPE}" = "DRM" ]; then
-         install -m 0644 ${S}/RDK_Source/westeros_source/drm/westeros-gl/*.h ${D}${includedir}/
+         install -m 0644 ${RDKSOURCEDIR}/westeros_source/drm/westeros-gl/*.h ${D}${includedir}/
     fi
-    install -m 0644 ${S}/RDK_Source/westeros_source/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/westeros_source/essos/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/westeros_source/simpleshell/protocol/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/aamp_source/Aamp*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/aamp_source/main_aamp.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/aamp_source/Accessibility.hpp ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/aamp_source/subtitle/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/aamp_source/drm/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/aamp_source/drm/helper/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/aamp_source/downloader/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/aamp_source/closedcaptions/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/aampabr_source/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/aampmetrics_source/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/devicesettings_source/ds/include/*.hpp ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/devicesettings_source/ds/*.hpp ${D}${includedir}/
-
-    if [ -d "${S}/RDK_Source/storagemanager_source" ]; then
-        install -m 0644 ${S}/RDK_Source/storagemanager_source/refactored/include/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/westeros_source/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/westeros_source/essos/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/westeros_source/simpleshell/protocol/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aamp_source/Aamp*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aamp_source/main_aamp.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aamp_source/Accessibility.hpp ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aamp_source/subtitle/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aamp_source/drm/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aamp_source/drm/helper/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aamp_source/downloader/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aamp_source/closedcaptions/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aampabr_source/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aampmetrics_source/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/devicesettings_source/ds/include/*.hpp ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/devicesettings_source/ds/*.hpp ${D}${includedir}/
+    if [ "${PACKAGE_TYPE}" = "video-restricted" ]; then
+         install -m 0644 ${RDKSOURCEDIR}/storagemanager_source/refactored/include/*.h ${D}${includedir}/
     fi
-
-    install -m 0644 ${S}/RDK_Source/netsrvmgr_source/src/main/include/*.h ${D}${includedir}/
-    install -m 0644 ${S}/RDK_Source/netsrvmgr_source/src/services/wifi/include/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/netsrvmgr_source/src/main/include/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/netsrvmgr_source/src/services/wifi/include/*.h ${D}${includedir}/
 }
 
 INSANE_SKIP_${PN} += "dev-so"
