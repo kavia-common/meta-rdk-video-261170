@@ -33,8 +33,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0007-R4.4.1_DeviceIdentifcation_activation.patch','',d)} \
           "
 
-# Jul 26, 2024
-SRCREV = "ebb3530021d7469517e3fe01058914d6e88d042b"
+# Jul 31, 2024
+SRCREV = "9b06e9463498e3bd26d922678b66f80b67a6756d"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
