@@ -87,6 +87,51 @@ do_install() {
     install -m 644 ${S}/src/thunder/ctrlm_thunder_controller.h ${D}${includedir}/ctrlm_private
     install -m 644 ${S}/src/ipc/ctrlm_rcp_ipc_iarm_thunder.h ${D}${includedir}/ctrlm_private
     install -m 644 ${S}/src/ipc/ctrlm_rcp_ipc_event.h ${D}${includedir}/ctrlm_private
+
+    # BLE services
+    install -d ${D}${includedir}/ctrlm_private/blercu
+    install -m 644 ${S}/src/ble/hal/blercu/blercuerror.h           ${D}${includedir}/ctrlm_private/blercu
+    install -m 644 ${S}/src/ble/hal/blercu/blegattservice.h        ${D}${includedir}/ctrlm_private/blercu
+    install -m 644 ${S}/src/ble/hal/blercu/blegattcharacteristic.h ${D}${includedir}/ctrlm_private/blercu
+    
+    install -d ${D}${includedir}/ctrlm_private/blercu/bleservices
+    install -m 644 ${S}/src/ble/hal/blercu/bleservices/blercuaudioservice.h      ${D}${includedir}/ctrlm_private/blercu/bleservices
+    install -m 644 ${S}/src/ble/hal/blercu/bleservices/blercuinfraredservice.h   ${D}${includedir}/ctrlm_private/blercu/bleservices
+    install -m 644 ${S}/src/ble/hal/blercu/bleservices/blercuupgradeservice.h    ${D}${includedir}/ctrlm_private/blercu/bleservices
+    install -m 644 ${S}/src/ble/hal/blercu/bleservices/blercudeviceinfoservice.h ${D}${includedir}/ctrlm_private/blercu/bleservices
+
+    install -d ${D}${includedir}/ctrlm_private/blercu/bleservices/gatt
+    install -m 644 ${S}/src/ble/hal/blercu/bleservices/gatt/gatt_audiopipe.h         ${D}${includedir}/ctrlm_private/blercu/bleservices/gatt
+    install -m 644 ${S}/src/ble/hal/blercu/bleservices/gatt/gatt_audioservice.h      ${D}${includedir}/ctrlm_private/blercu/bleservices/gatt
+    install -m 644 ${S}/src/ble/hal/blercu/bleservices/gatt/gatt_infraredservice.h   ${D}${includedir}/ctrlm_private/blercu/bleservices/gatt
+    install -m 644 ${S}/src/ble/hal/blercu/bleservices/gatt/gatt_infraredsignal.h    ${D}${includedir}/ctrlm_private/blercu/bleservices/gatt
+    install -m 644 ${S}/src/ble/hal/blercu/bleservices/gatt/gatt_upgradeservice.h    ${D}${includedir}/ctrlm_private/blercu/bleservices/gatt
+    install -m 644 ${S}/src/ble/hal/blercu/bleservices/gatt/gatt_deviceinfoservice.h ${D}${includedir}/ctrlm_private/blercu/bleservices/gatt
+    install -m 644 ${S}/src/ble/hal/blercu/bleservices/gatt/gatt_external_services.h ${D}${includedir}/ctrlm_private/blercu/bleservices/gatt
+
+    install -d ${D}${includedir}/ctrlm_private/ble
+    install -d ${D}${includedir}/ctrlm_private/ble/hal
+    install -m 644 ${S}/src/ble/hal/ctrlm_log_ble.h               ${D}${includedir}/ctrlm_private/ble/hal
+
+    install -d ${D}${includedir}/ctrlm_private/ble/hal/dbus
+    install -m 644 ${S}/src/ble/hal/dbus/dbusvariant.h            ${D}${includedir}/ctrlm_private/ble/hal/dbus
+    install -m 644 ${S}/src/ble/hal/dbus/dbusabstractinterface.h  ${D}${includedir}/ctrlm_private/ble/hal/dbus
+    install -m 644 ${S}/src/ble/hal/dbus/gdbusabstractinterface.h ${D}${includedir}/ctrlm_private/ble/hal/dbus
+
+    install -d ${D}${includedir}/ctrlm_private/configsettings
+    install -m 644 ${S}/src/ble/hal/configsettings/configsettings.h      ${D}${includedir}/ctrlm_private/configsettings
+    install -m 644 ${S}/src/ble/hal/configsettings/configmodelsettings.h ${D}${includedir}/ctrlm_private/configsettings
+
+    install -d ${D}${includedir}/ctrlm_private/utils
+    install -m 644 ${S}/src/ble/hal/utils/slot.h             ${D}${includedir}/ctrlm_private/utils
+    install -m 644 ${S}/src/ble/hal/utils/bleuuid.h          ${D}${includedir}/ctrlm_private/utils
+    install -m 644 ${S}/src/ble/hal/utils/bleaddress.h       ${D}${includedir}/ctrlm_private/utils
+    install -m 644 ${S}/src/ble/hal/utils/audioformat.h      ${D}${includedir}/ctrlm_private/utils
+    install -m 644 ${S}/src/ble/hal/utils/pendingreply.h     ${D}${includedir}/ctrlm_private/utils
+    install -m 644 ${S}/src/ble/hal/utils/filedescriptor.h   ${D}${includedir}/ctrlm_private/utils
+    install -m 644 ${S}/src/ble/hal/utils/statemachine.h     ${D}${includedir}/ctrlm_private/utils
+    install -m 644 ${S}/src/ble/hal/utils/futureaggregator.h ${D}${includedir}/ctrlm_private/utils
+    install -m 644 ${S}/src/ble/hal/utils/fwimagefile.h      ${D}${includedir}/ctrlm_private/utils
 }
 
 ALLOW_EMPTY_${PN} = "1"

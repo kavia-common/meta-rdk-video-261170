@@ -137,6 +137,11 @@ FILES_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', '${systemd_
 #100 byte ADPCM coming from BLE remote needs to be decoded to PCM before sending to endpoint
 CXXFLAGS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' -DAUDIO_DECODE', '', d)}"
 
+# BLE Services Implementation
+BLE_SERVICES       ??= "false"
+DEPENDS_append       = "${@bb.utils.contains('BLE_SERVICES', 'true', ' ctrlm-ble-services', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('BLE_SERVICES', 'true', ' -DBLE_SERVICES=ON', '', d)}"
+
 # BLE support END
 ##################################################
 
