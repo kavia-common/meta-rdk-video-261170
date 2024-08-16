@@ -1,0 +1,44 @@
+Index: git/Source/core/Services.h
+===================================================================
+--- git.orig/Source/core/Services.h
++++ git/Source/core/Services.h
+@@ -96,10 +96,6 @@ namespace Core {
+         static ServiceAdministrator& Instance();
+ 
+     public:
+-        Library LoadLibrary(const TCHAR libraryName[]) {
+-            Core::SafeSyncType<Core::CriticalSection> lock(_adminLock);
+-            return (Library(libraryName));
+-        }
+         // There is *NO* locking around the _callback pointer. SO this callback 
+         // must be set, before any Service Object is created ore released!!!
+         void Callback(ICallback* callback)
+Index: git/Source/WPEFramework/PluginServer.h
+===================================================================
+--- git.orig/Source/WPEFramework/PluginServer.h
++++ git/Source/WPEFramework/PluginServer.h
+@@ -1798,10 +1798,7 @@ namespace PluginHost {
+             void LoadMetadata() {
+                 const string locator(PluginHost::Service::Configuration().Locator.Value());
+                 if (locator.empty() == false) {
+-                    Core::Library loadedLib = LoadLibrary(locator);
+-                    if (loadedLib.IsLoaded() == true) {
+-                        Core::ServiceAdministrator::Instance().ReleaseLibrary(std::move(loadedLib));
+-                    }
++                    LoadLibrary(locator);
+                 }
+             }
+ 
+@@ -1868,11 +1865,7 @@ namespace PluginHost {
+                             progressedState = 1;
+                         }
+ 
+-                        // Loading a library, in the static initializers, might register Service::MetaData structures. As
+-                        // the dlopen has a process wide system lock, make sure that the, during open used lock of the 
+-                        // ServiceAdministrator, is already taken before entering the dlopen. This can only be achieved
+-                        // by forwarding this call to the ServiceAdministrator, so please so...
+-                        Core::Library newLib = Core::ServiceAdministrator::Instance().LoadLibrary(iter->c_str());
++                        Core::Library newLib = Core::Library(iter->c_str());
+ 
+                         if (newLib.IsLoaded() == true) {
+                             if (progressedState == 1) {
