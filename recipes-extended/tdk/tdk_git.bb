@@ -37,7 +37,7 @@ DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', ' tdk_standalone enabl
 
 #Compilation of TDK without tdk_standalone distro
 DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' iarmbus devicesettings rdk-logger iarmmgrs westeros aamp storagemanager virtual/media-utils ', d)}"
-DEPENDS_append_client = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' netsrvmgr moca-hal ', d)}"
+DEPENDS_append_client = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' netsrvmgr ', d)}"
 DEPENDS_append_hybrid = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' xupnp virtual/dtcpmgr ', d)}"
 
 DEPENDS_append = " jansson "

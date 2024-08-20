@@ -87,6 +87,9 @@ EXTRA_OEMAKE_append = " DS_LIB_VERSION="" "
 EXTRA_OEMAKE_append = " STMGR_LIB_VERSION=2 "
 EXTRA_OEMAKE_append = " AUDIO_CAPTURE_MGR_LIB_VERSION=0.0.0 " 
 
+# To resolve build error in Slave VM
+do_configure[network] = "1"
+
 do_configure() {
     fetch_aamp aamp AAMP_RELEASE_TAG_NAME
     fetch_aamp aampabr AAMP_ABR_RELEASE_TAG_NAME
