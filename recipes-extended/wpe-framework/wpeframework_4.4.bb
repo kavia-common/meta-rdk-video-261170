@@ -55,7 +55,6 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.4/R4.4.1_Process_container_compilation_fix_PR-1376-1386-1441-1650.patch \
             file://r4.4/0001-DELIA-65784-Hibernation-fixes-for-R4.4.patch \
             file://r4.4/0001-Update-SocketServer.h-1619.patch \
-            file://r4.4/Reverted-PR-1202-ThunderR4.4.1.patch \
            "
 
 inherit systemd update-rc.d python3native add-version
