@@ -5,10 +5,10 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=b1e01b26bacfc2232046c90a330332b3"
 
 PV = "${RDK_RELEASE}+gitr${SRCPV}"
-PN = "media-utils-headers"
 
-SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/media_utils;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH}"
-SRCREV = "${AUTOREV}"
+SRCREV_FORMAT = "rmfaudioheader"
+SRC_URI = "git://github.com/rdkcentral/rdk-halif-rmf_audio_capture.git;protocol=https;branch=main;name=rmfaudioheader"
+SRCREV_rmfaudioheader = "ba963275db7111b78172480fb5142bd04a544026"
 
 S = "${WORKDIR}/git"
 
