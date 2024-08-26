@@ -18,6 +18,7 @@ SERVICES_COMMON = "\
     wpeframework-deviceinfo.service \
     wpeframework-authservice.service \
     wpeframework-bluetooth.service \
+    wpeframework-cloudstore.service \
     wpeframework-deviceprovisioning.service \
     wpeframework-displayinfo.service \
     wpeframework-displaysettings.service \
@@ -34,6 +35,7 @@ SERVICES_COMMON = "\
     wpeframework-playerinfo.service \
     wpeframework-secmanager.service \
     wpeframework-remotecontrol.service \
+    wpeframework-sharedstorage.service \
     wpeframework-system.service \
     wpeframework-systemaudioplayer.service \
     wpeframework-telemetry.service \
