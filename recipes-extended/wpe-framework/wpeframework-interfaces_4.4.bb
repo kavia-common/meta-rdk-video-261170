@@ -31,6 +31,8 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r4.4/0001-RDKV-48604-User-Settings-Thunder-Plugin_4.4.patch \
            file://0001-RDKTV-31830-add-json-tags.patch \
            file://0001-DELIA-66115-ScopeType-enum-case-371.patch \
+           file://r4.4/Use_Legact_Alt_In_ThunderInterfaces_Based_On_ThunderTools_R4.4.3.patch \
+           file://r4.4/ThunderR4.4.1-Dolby-changes.patch \
            "
 #
 # Oct 17, 2023

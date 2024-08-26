@@ -1,0 +1,48 @@
+##########################################
+From: Thamim Razith Abbas Ali
+Date:  Mon, 16 Sep 2024 05:08:47 +0000
+Subject: [PATCH] ThunderR4.4.1-Dolby-changes.patch
+DELIA-66257:: added @text for dolby_*methods* ,dolby_"events* to generate in IDolbyOutput.h based on ThunderTools-R4.4.3
+
+Source: COMCAST
+Upstream-Status: Pending
+Signed-off-by: Thamim Razith Abbas Ali <tabbas651@cable.comcast.com>
+#########################################
+diff --git a/interfaces/IDolby.h b/interfaces/IDolby.h
+index 9afe774..73b3479 100644
+--- a/interfaces/IDolby.h
++++ b/interfaces/IDolby.h
+@@ -58,6 +58,7 @@ namespace Exchange {
+                 enum { ID = ID_DOLBY_OUTPUT_NOTIFICATION };
+
+                 ~INotification() override = default;
++                // @text dolby_audiomodechanged
+                 virtual void AudioModeChanged(const Dolby::IOutput::SoundModes mode, const bool enabled) = 0;
+             };
+
+@@ -66,22 +67,26 @@ namespace Exchange {
+
+             // @property
+             // @brief Atmos capabilities of Sink
++            // @text dolby_atmosmetadata
+             // @return supported: atmos supported or unsupported
+             virtual uint32_t AtmosMetadata(bool& supported /* @out */) const = 0;
+
+             // @property
+             // @brief Sound Mode - Mono/Stereo/Surround
++            // @text dolby_soundmode
+             // @return mode: sound mode
+             virtual uint32_t SoundMode(Dolby::IOutput::SoundModes& mode /* @out */) const = 0;
+
+             // @property
+             // @brief Enable Atmos Audio Output
+             // @param enable: enable/disable
++            // @text dolby_enableatmosoutput
+             virtual uint32_t EnableAtmosOutput(const bool& enable /* @in */) = 0;
+
+             // @property
+             // @brief Dolby Mode
+             // @param mode: dolby mode type
++            // @text dolby_mode
+             virtual uint32_t Mode(const Dolby::IOutput::Type& mode) = 0;
+             virtual uint32_t Mode(Dolby::IOutput::Type& mode /* @out */) const = 0;

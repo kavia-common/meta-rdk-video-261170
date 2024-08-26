@@ -6,12 +6,12 @@ require include/thunder.inc
 PV = "4.4+git${SRCPV}"
 
 SRC_URI = "git://github.com/rdkcentral/ThunderTools.git;protocol=git;branch=R4_4"
-SRC_URI += "file://DELIA-64571-global-buffer-overflow-in-WPEFrameworkCom.patch"
+
 SRC_URI += "file://0003-R4.4-Change-MODULE-PATH.patch"
 SRC_URI += "file://0010-bad-escape-in-deprecation-line_4.4.patch"
 SRC_URI += "file://0012-FindDoxyString-find-more-than-one-tag_4.4.patch"
 
-SRCREV = "R4.4.1"
+SRCREV = "R4.4.3"
 
 inherit cmake pkgconfig python3native
 
