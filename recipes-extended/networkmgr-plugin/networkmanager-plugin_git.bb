@@ -14,13 +14,13 @@ NETWORKMANAGER_STUN_PORT ?= "19302"
 NETWORKMANAGER_LOGLEVEL ?= "3"
 
 PR = "r1"
-PV = "0.2.10"
+PV = "0.2.11"
 S = "${WORKDIR}/git/NetworkManager"
 
 SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=https;branch=main"
 
-# Aug 23, 2024
-SRCREV = "6459012391baac5d25eb448fdab44cdc9080ba5d"
+# Aug 28, 2024
+SRCREV = "db6a17abfd0a3a387650823dacdf29640d68ad01"
 
 DEPENDS = "openssl zlib boost curl glib-2.0 wpeframework wpeframework-tools-native wpeframework-interfaces iarmbus iarmmgrs"
 RDEPENDS_${PN} += "wpeframework curl iarmbus iarmmgrs"
