@@ -1,3 +1,14 @@
+##########################################
+From: Thamim Razith Abbas Ali
+Date: Tue, 16 Jul 2024 02:39:47 +0000
+Subject: [PATCH] 0002-wpeframework-R4.1-process-container-compilation-fix.patch
+DELIA-65591: WPEProcess Crashed When Apps ran in container mode
+BackPorted the changes from latest Thunder R4.4.1
+
+Source: COMCAST
+Upstream-Status: Backported
+Signed-off-by: Thamim Razith Abbas Ali <tabbas651@cable.comcast.com>
+##########################################
 Index: git/Source/processcontainers/implementations/DobbyImplementation/DobbyImplementation.cpp
 ===================================================================
 --- git.orig/Source/processcontainers/implementations/DobbyImplementation/DobbyImplementation.cpp

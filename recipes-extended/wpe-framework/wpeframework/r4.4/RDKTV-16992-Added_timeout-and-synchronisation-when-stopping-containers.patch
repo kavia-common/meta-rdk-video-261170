@@ -1,3 +1,15 @@
+##########################################
+From: Thamim razith Abbas Ali
+Date: Wed, 3 Apr 2022 11:50:32 +0200
+Source: COMCAST
+Upstream-Status: Pending
+Subject: [PATCH] RDKTV-16992: Synchronisation of container stop functionality
+
+This change adopts the producer consumer pattern to queue
+container stop requests and process them synchronously in a
+persistent thread.
+Signed-off-by:Thamim razith Abbas Ali <tabbas651@cable.comcast.com>
+##########################################
 diff --git a/Source/processcontainers/implementations/DobbyImplementation/DobbyImplementation.cpp b/Source/processcontainers/implementations/DobbyImplementation/DobbyImplementation.cpp
 index 07f0d8d2..d261c3f8 100644
 --- a/Source/extensions/processcontainers/implementations/DobbyImplementation/DobbyImplementation.cpp

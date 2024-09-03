@@ -1,3 +1,13 @@
+##########################################
+From: Zameerun Rasheed M S
+Date:  Thu 21 Mar 2024 12:19:47 +0000
+Subject: [PATCH] RDKTV-15803-WPEFramework-crash-malloc-printerr.patch
+Setting unused pointer to nul
+
+Source: COMCAST
+Upstream-Status: Pending
+Signed-off-by:Zameerun Rasheed M S <zmamoo711@cable.comcast.com>
+#########################################
 diff --git a/Source/core/SocketPort.cpp b/Source/core/SocketPort.cpp
 index 183bd905..6a49cefe 100644
 --- a/Source/core/SocketPort.cpp

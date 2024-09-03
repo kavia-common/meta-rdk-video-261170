@@ -1,3 +1,13 @@
+##########################################
+From: Thamim Razith Abbas Ali
+Date:  Wed 29 May 2024 11:29:47 +0000
+Subject: [PATCH] 1011-WebSocket-CornerCase-BugFix-PR1632.patch
+[websocket] fix cornercase when header is at end of read buffer
+
+Source: COMCAST
+Upstream-Status: Backported
+Signed-off-by: Thamim Razith Abbas Ali <tabbas651@cable.comcast.com>
+#########################################
 diff --git a/Source/websocket/WebSocketLink.h b/Source/websocket/WebSocketLink.h
 index 581e822c..9efc8c58 100644
 --- a/Source/websocket/WebSocketLink.h

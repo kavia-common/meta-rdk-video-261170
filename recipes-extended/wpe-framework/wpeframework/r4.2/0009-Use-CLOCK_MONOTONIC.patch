@@ -1,3 +1,14 @@
+##########################################
+From: Thamim Razith Abbas Ali
+Date:  Wed 29 May 2024 11:29:47 +0000
+Subject: [PATCH] 0009-Use-CLOCK_MONOTONIC.patch
+Intergrate Thunder R4.4.3 Tools with legacy Alt support 
+DELIA-65256 : Use CLOCK_MONOTONIC for all the mutex and semaphores instead of CLOCK_REALTIME
+
+Source: COMCAST
+Upstream-Status: Backported
+Signed-off-by: Thamim Razith Abbas Ali <tabbas651@cable.comcast.com>
+#########################################
 diff --git a/Source/core/SharedBuffer.cpp b/Source/core/SharedBuffer.cpp
 index e21e154e..deff147e 100644
 --- a/Source/core/SharedBuffer.cpp

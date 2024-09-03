@@ -18,15 +18,15 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://r2/0001-IPersistent_API_Cobalt.patch \
            file://r2/0001-SecurityUtilityApp-input-args-support.patch \
            file://r2/0001-OCDM-enhancement-for-BCOM-ocdm-adapter.patch \
-           file://0001-OCDM-enhancement-for-rdk-ocdm-adapter.patch \
-           file://0001-fixing-netflix-ocdm-playback-failure.patch \
+           file://r2/0001-OCDM-enhancement-for-rdk-ocdm-adapter.patch \
+           file://r2/0001-fixing-netflix-ocdm-playback-failure.patch \
            file://r2//R2_compilation_error_Hash.patch \
            file://r2/0001-Add-a-new-metrics-punch-through-on-the-OCDM-framework_2.1.patch \
-           file://0001-add-svp-header-to-data-before-decryption.patch \
+           file://r2/0001-add-svp-header-to-data-before-decryption.patch \
            file://r2/0001-CSXIONE-69-Cryptography-CipherNetflix.patch \
-           file://0001-remove-decrypt-ex-method-in-rdk-adapter.patch \
-           file://0001-Release-memory-allocated-for-buffer.patch \
-           file://0001-Modification-for-MediaProperties-related-fix.patch \
+           file://r2/0001-remove-decrypt-ex-method-in-rdk-adapter.patch \
+           file://r2/0001-Release-memory-allocated-for-buffer.patch \
+           file://r2/0001-Modification-for-MediaProperties-related-fix.patch \
            "
 
 # Sep 11, 2023

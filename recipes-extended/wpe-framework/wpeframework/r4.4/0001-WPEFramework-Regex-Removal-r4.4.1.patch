@@ -1,10 +1,14 @@
-Reason for change: Remove Regex replace which removes Productwide compiler options,
+##########################################
+From: Thamim Razith
+Date: Wed, 26 Jul 2022 10:53:28 +0000
+Subject: [PATCH] Remove Regex replace which removes Productwide compiler options,
 like -g1 -g2 etc. This is affecting the machine name containing -g.
-Test Procedure:  Build and verify
-Risks:  None
-Priority:  P1
 
+Source: COMCAST
+Upstream-Status: Pending
 Signed-off-by: Thamim Razith  <tabbas651@cable.comcast.com>
+##########################################
+
 ---------------------------------------------------------
  CMakeLists.txt         | 5 ++++----
  cmake/project.cmake.in | 7 ++++----

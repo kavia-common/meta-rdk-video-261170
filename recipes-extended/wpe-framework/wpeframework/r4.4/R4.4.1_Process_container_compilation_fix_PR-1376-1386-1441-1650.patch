@@ -1,3 +1,13 @@
+##########################################
+From: Thamim Razith Abbas Ali
+Date: Tue, 16 Jul 2024 02:39:47 +0000
+Subject: [PATCH] R4.4.1_Process_container_compilation_fix_PR-1376-1386-1441-1650.patch
+[PATCH] DELIA-64511 : Rename ThunderTools recipe to be generic to support multilib arch
+
+Source: COMCAST
+Upstream-Status: Backported
+Signed-off-by: Thamim Razith Abbas Ali <tabbas651@cable.comcast.com>
+##########################################
 diff --git a/Source/WPEFramework/Config.h b/Source/WPEFramework/Config.h
 index 01b7599a..3c754d45 100644
 --- a/Source/WPEFramework/Config.h

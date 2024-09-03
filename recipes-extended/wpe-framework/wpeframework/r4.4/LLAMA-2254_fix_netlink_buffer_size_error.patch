@@ -1,3 +1,13 @@
+##########################################
+From: Ben Gray 
+Date:Fri Aug 6 2021 12:01:47 +0000
+Subject: [PATCH] LLAMA-2254_fix_netlink_buffer_size_error.patch
+LLAMA-2254: High %CPU observed for WPEFramework
+
+Source: COMCAST
+Upstream-Status: Pending
+Signed-off-by:  Nikita Poltorapavlo <Nikita Poltorapavlo <npoltorapavlo@productengine.com>>
+##########################################
 diff --git a/Source/core/SocketPort.h b/Source/core/SocketPort.h
 index 67bc3dff..10381629 100644
 --- a/Source/core/SocketPort.h

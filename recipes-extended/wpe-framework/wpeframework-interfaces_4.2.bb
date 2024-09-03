@@ -38,7 +38,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://0001-DELIA-66115-ScopeType-enum-case-371.patch \
            "
 
-SRC_URI_append_kirkstone = " file://r4/kirkstone_version_r4.patch"
+SRC_URI_append_kirkstone = " file://r4.2/kirkstone_version_r4.patch"
 #
 # Sep 29, 2022
 SRCREV_wpeframework-interfaces = "${THUNDER_RELEASE_TAG_NAME}"

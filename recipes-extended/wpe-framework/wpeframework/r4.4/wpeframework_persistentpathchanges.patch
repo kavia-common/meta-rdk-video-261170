@@ -1,3 +1,14 @@
+##########################################
+From: Thamim Razith Abbas Ali
+Date: Tue, 16 Jul 2024 02:39:47 +0000
+Subject: [PATCH] wpeframework_persistentpathchanges.patch
+DELIA-65591: WPEProcess Crashed When Apps ran in container mode
+
+
+Source: COMCAST
+Upstream-Status: Pending
+Signed-off-by: Thamim Razith Abbas Ali <tabbas651@cable.comcast.com>
+##########################################
 diff --git a/Source/WPEFramework/GenericConfig.cmake b/Source/WPEFramework/GenericConfig.cmake
 index be57d3e4..c7d9299c 100644
 --- a/Source/WPEFramework/GenericConfig.cmake

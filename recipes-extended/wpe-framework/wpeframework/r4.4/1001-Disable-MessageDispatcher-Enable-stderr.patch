@@ -1,3 +1,13 @@
+##########################################
+From: Thamim Razith Abbas Ali
+Date:  Thu 21 Mar 2024 12:19:47 +0000
+Subject: [PATCH] 1001-Disable-MessageDispatcher-Enable-stderr.patch
+ [PATCH] DELIA-64520 : Enable stderr prints for SYSLOG/TRACE calls
+
+Source: COMCAST
+Upstream-Status: Pending
+Signed-off-by: Thamim Razith Abbas Ali <tabbas651@cable.comcast.com>
+#########################################
 diff --git a/Source/core/Trace.h b/Source/core/Trace.h
 index 9dbff76a..4b5ba798 100644
 --- a/Source/core/Trace.h

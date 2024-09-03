@@ -1,3 +1,18 @@
+##########################################
+From: Nikita Poltorapavlo <Nikita_Poltorapavlo2@cable.comcast.com>
+Date: Wed, 16 Feb 2022 11:50:32 +0200
+Source: COMCAST
+Upstream-Status: Pending
+Subject: [PATCH] DELIA-54331: Don't set the receive buffer
+
+Reason for change: TCP delays caused by the receive buffer
+set after connect/accept to a value less than the localhost
+MSS and the TCP window advertised on connect/accept.
+Test Procedure: Check performance.
+Risks: Low
+Signed-off-by: Nikita Poltorapavlo <npoltorapavlo@productengine.com>
+##########################################
+
 diff --git a/Source/plugins/Channel.cpp b/Source/plugins/Channel.cpp
 index 0de06471..fe5f50ea 100644
 --- a/Source/plugins/Channel.cpp

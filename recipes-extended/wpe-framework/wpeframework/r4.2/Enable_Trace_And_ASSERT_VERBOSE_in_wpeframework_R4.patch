@@ -1,3 +1,13 @@
+##########################################
+From: Thamim Razith Abbas Ali
+Date:  Tue, 03 Jul 2024 05:39:47 +0000
+Subject: [PATCH] Enable_Trace_And_ASSERT_VERBOSE_in_wpeframework_R4.patch
+DELIA-65282: Update the tracing and syslog prints to be appropriate
+
+Source: COMCAST
+Upstream-Status: Pending
+Signed-off-by: Thamim Razith Abbas Ali <tabbas651@cable.comcast.com>
+#########################################
 diff --git a/Source/core/Trace.h b/Source/core/Trace.h
 index c235efc0..69ea8bbe 100644
 --- a/Source/core/Trace.h

@@ -1,3 +1,13 @@
+##########################################
+From: Karunakaran Amirthalingam
+Date: Feb 23 2024 2:19:47 +0000
+Subject: [PATCH] DELIA-64604-RialtoServer-crash.patch
+DELIA-64604 : This issue is in Thunder R4.4 in destructor() while shutting down the process 
+
+Source: COMCAST
+Upstream-Status: Backport
+Signed-off-by: Thamim razith <ThamimRazith_AbbasAli@comcast.com>
+##########################################
 diff --git a/Source/core/MessageStore.cpp b/Source/core/MessageStore.cpp
 index 07e2e81e..5147e413 100644
 --- a/Source/core/MessageStore.cpp

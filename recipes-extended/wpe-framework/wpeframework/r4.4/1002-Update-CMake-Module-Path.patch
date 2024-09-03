@@ -1,3 +1,13 @@
+##########################################
+From: Karunakaran Amirthalingam
+Date: Mon Feb 26 2024 12:01:47 +0000
+Subject: [PATCH] 1002-Update-CMake-Module-Path.patch
+[PATCH] DELIA-64511 : Rename ThunderTools recipe to be generic to support multilib arch
+
+Source: COMCAST
+Upstream-Status: Pending
+Signed-off-by: Karunakaran Amirthalingam <Karunakaran_Amirthalingam@cable.comcast.com>
+##########################################
 Index: git/Source/plugins/CMakeLists.txt
 ===================================================================
 --- git.orig/Source/plugins/CMakeLists.txt

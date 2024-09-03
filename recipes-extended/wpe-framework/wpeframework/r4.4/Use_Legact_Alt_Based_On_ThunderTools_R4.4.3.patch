@@ -1,3 +1,17 @@
+##########################################
+From: Thamim razith Abbas Ali
+Date:Mon, 02 Sep 2024 02:27:47 +0000
+Source: COMCAST
+Upstream-Status: Backported
+Subject: [PATCH] Use_Legact_Alt_Based_On_ThunderTools_R4.4.3.patch
+
+RDK-52751 : Intergrate Thunder R4.4.3 Tools with legact_alt support
+
+This change adopts the producer consumer pattern to queue
+container stop requests and process them synchronously in a
+persistent thread.
+Signed-off-by:Thamim razith Abbas Ali <tabbas651@cable.comcast.com>
+##########################################
 diff --git a/Source/plugins/CMakeLists.txt b/Source/plugins/CMakeLists.txt
 index 93b8c252..9357c647 100644
 --- a/Source/plugins/CMakeLists.txt

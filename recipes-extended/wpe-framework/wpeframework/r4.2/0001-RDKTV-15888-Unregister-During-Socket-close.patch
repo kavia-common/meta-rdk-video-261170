@@ -1,3 +1,18 @@
+##########################################
+From: Karunakaran Amirthalingam
+Date: Wed, 3 Apr 2022 21:41:28 +0000
+Subject: [PATCH] /0001-SocketPort_Resource_Unregister.patch
+When the socket is closed, the object pointer is not
+removed from the ResourceMonitor. This is leading to dereference the
+pointer that got destructed but not removed from ResourceMonitor when
+there is race between closing the socket and some pending event to be
+performed on the socket.
+
+Source: COMCAST
+Upstream-Status: Backport
+Signed-off-by: Karunakaran Amirthalingam <Karunakaran_Amirthalingam@cable.comcast.com>
+##########################################
+
 diff --git a/Source/core/SocketPort.cpp b/Source/core/SocketPort.cpp
 index 6a49cefe..51aedb17 100644
 --- a/Source/core/SocketPort.cpp

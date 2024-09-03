@@ -1,3 +1,13 @@
+##########################################
+From: Karunakaran Amirthalingam
+Date: Mon 2 Oct 2023 12:19:47 +0000
+Subject: [PATCH] R4.3.2_Wait_for_Open_in_Communication_Channel.patch
+DELIA-62797 : [websocket] increasing wait time for  Socket Open
+
+Source: COMCAST
+Upstream-Status: Pending
+Signed-off-by: Karunakaran Amirthalingam <Karunakaran_Amirthalingam@cable.comcast.com>
+##########################################
 Index: git/Source/websocket/JSONRPCLink.h
 ===================================================================
 --- git.orig/Source/websocket/JSONRPCLink.h
