@@ -14,7 +14,7 @@ RDEPENDS_${PN} += "gst-plugins-rdk-aamp devicesettings"
 
 NO_RECOMMENDATIONS = "1"
 
-AAMP_RELEASE_TAG_NAME ?= "6.8.1.0"
+AAMP_RELEASE_TAG_NAME ?= "6.8.2.0"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk' , '-DENABLE_PTS_RESTAMP=1', '', d)}"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk skyxione-alpaca-it sky-llama-it' , '-DENABLE_USE_SINGLE_PIPELINE=1', '', d)}"
 
@@ -36,13 +36,14 @@ EXTRA_OECMAKE_remove_rpi = "${@bb.utils.contains('DISTRO_FEATURES', 'webkit', ' 
 DISTRO_FEATURES_CHECK = "wpe_r4_4 wpe_r4"
 EXTRA_OECMAKE += "${@bb.utils.contains_any('DISTRO_FEATURES', '${DISTRO_FEATURES_CHECK}', ' -DUSE_THUNDER_R4=ON', '', d)}"
 
-PACKAGES = "${PN} ${PN}-dev ${PN}-dbg"
+PACKAGES = "${PN} ${PN}-dev ${PN}-dbg ${PN}-staticdev"
 
 FILES_${PN} += "${libdir}/lib*.so"
 FILES_${PN} += "${libdir}/aamp-cli"
 FILES_${PN} += "${libdir}/aamp/lib*.so"
 FILES_${PN} +="${libdir}/gstreamer-1.0/lib*.so"
 FILES_${PN}-dbg +="${libdir}/gstreamer-1.0/.debug/*"
+FILES_${PN}-staticdev += "${libdir}/lib*.a"
 
 INSANE_SKIP_${PN} = "dev-so"
 
