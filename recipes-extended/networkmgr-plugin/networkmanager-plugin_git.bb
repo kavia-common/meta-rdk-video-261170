@@ -19,8 +19,8 @@ S = "${WORKDIR}/git/NetworkManager"
 
 SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=https;branch=main"
 
-# Aug 28, 2024
-SRCREV = "db6a17abfd0a3a387650823dacdf29640d68ad01"
+# Sep 05, 2024
+SRCREV = "56f258aca1bad9b66cf2a1995f1b1d95e467c0d8"
 
 DEPENDS = "openssl zlib boost curl glib-2.0 wpeframework wpeframework-tools-native wpeframework-interfaces iarmbus iarmmgrs"
 RDEPENDS_${PN} += "wpeframework curl iarmbus iarmmgrs"
