@@ -75,7 +75,7 @@ PACKAGECONFIG ?= " \
 
 
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'thunder_startup_services', 'com pluginactivator', '', d)}"
-PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'wpeframework_systemd_notify', 'sdnotify', '', d)}"
+PACKAGECONFIG_append = " sdnotify"
 
 # Buildtype
 # Maybe we need to couple this to a Yocto feature
