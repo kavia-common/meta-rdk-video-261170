@@ -8,7 +8,7 @@ TOOLCHAIN = "gcc"
 
 SRC_URI = "${STARBOARD_SRC_URI};protocol=${CMF_GIT_PROTOCOL};nobranch=1"
 
-SRCREV = "${@bb.utils.contains('DISTRO_FEATURES', 'cobalt-23', '${STARBOARD_SRCREV}', '${STARBOARD_SRCREV_24}', d)}"
+SRCREV = "${@bb.utils.contains('DISTRO_FEATURES', 'cobalt-25', '${STARBOARD_SRCREV_25}', '${STARBOARD_SRCREV_24}', d)}"
 
 PV .= "+git${SRCPV}"
 

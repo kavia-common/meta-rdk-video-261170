@@ -6,9 +6,6 @@ LIC_FILES_CHKSUM = " \
     file://LICENSE;md5=0fca02217a5d49a14dfe2d11837bb34d \
 "
 
-inherit features_check
-CONFLICT_DISTRO_FEATURES = "cobalt-23"
-
 TOOLCHAINS_DIR = "starboard-toolchains"
 CLANG_BUILD_REVISION = "16-init-17653-g39da55e8-2"
 CLANG_BUILD_SUBDIR = "${TOOLCHAINS_DIR}/x86_64-linux-gnu-clang-chromium-${CLANG_BUILD_REVISION}"

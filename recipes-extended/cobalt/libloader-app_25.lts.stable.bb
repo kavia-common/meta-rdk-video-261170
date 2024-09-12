@@ -4,23 +4,30 @@ HOMEPAGE = "https://cobalt.dev"
 LICENSE = "BSD-3-Clause & Apache-2.0-with-LLVM-exception"
 LIC_FILES_CHKSUM = " \
     file://LICENSE;md5=0fca02217a5d49a14dfe2d11837bb34d \
-    file://../starboard/LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57 \
+    file://../starboard/LICENSE;md5=a1045f140d2e71b4e089875cd5d07e42 \
 "
+
+inherit features_check
+REQUIRED_DISTRO_FEATURES = "cobalt-25"
 
 require starboard_revision.inc
 
 TOOLCHAIN = "gcc"
+PATCHTOOL = "git"
 
-SRC_URI  = "git://github.com/youtube/cobalt.git;protocol=https;name=cobalt;branch=23.lts.stable"
-SRC_URI += "${STARBOARD_SRC_URI};protocol=${CMF_GIT_PROTOCOL};destsuffix=starboard;name=starboard;branch=master"
-SRC_URI += "file://23/0001-Include-RDK-platforms.patch"
-SRC_URI += "file://23/0002-Fix-crashpad-build.patch"
-SRC_URI += "file://23/0003-breakpad-add-mapping-info.patch"
-SRC_URI += "file://23/0004-Build-fix-for-ARM64.patch"
+SRC_URI  = "git://github.com/youtube/cobalt.git;protocol=https;name=cobalt;branch=25.lts.1+"
+SRC_URI += "${STARBOARD_SRC_URI};protocol=${CMF_GIT_PROTOCOL};destsuffix=starboard;name=starboard;branch=25.lts.dev"
+SRC_URI += "file://25/0001-Include-RDK-platforms.patch"
+SRC_URI += "file://25/0002-Fix-crashpad-build.patch"
+SRC_URI += "file://25/0003-breakpad-add-mapping-info.patch"
+SRC_URI += "file://25/0004-Build-fix-for-ARM64.patch"
+SRC_URI += "file://25/0005-Use-Yocto-host-toolchain.patch"
+SRC_URI += "file://25/0006-Use-certifi-to-tell-urllib-where-to-find-CA-file-397.patch"
+SRC_URI += "file://25/0007-Fix-deadlock-caused-by-timeout-overflow-3998.patch"
 
-PR = "5"
-SRCREV_cobalt = "23.lts.${PR}"
-SRCREV_starboard = "${STARBOARD_SRCREV}"
+PR = "10"
+SRCREV_cobalt = "v25.10.1034817"
+SRCREV_starboard = "${STARBOARD_SRCREV_25}"
 SRCREV_FORMAT = "cobalt_starboard"
 PV .= "+git${SRCPV}"
 
@@ -50,32 +57,40 @@ def get_cobalt_platform(d):
 COBALT_PLATFORM ?= "${@get_cobalt_platform(d)}"
 COBALT_BUILD_TYPE ?= "${@bb.utils.contains('DISTRO_FEATURES', 'cobalt-qa', 'qa', 'gold', d)}"
 
-PACKAGECONFIG ?= "cbcs cryptography ${COBALT_BUILD_TYPE}"
+PACKAGECONFIG ?= "${COBALT_BUILD_TYPE}"
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'opencdm', 'opencdm', '', d)}"
 PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'thunder_security_disable', '', 'securityagent', d)}"
+PACKAGECONFIG_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'enable_asan', 'asan', '', d)}"
 
 PACKAGECONFIG[opencdm]       = "rdk_enable_ocdm=true,rdk_enable_ocdm=false,,"
-PACKAGECONFIG[cbcs]          = "rdk_enable_cbcs=true,rdk_enable_cbcs=false,,"
 PACKAGECONFIG[securityagent] = "rdk_enable_securityagent=true,rdk_enable_securityagent=false,,"
-PACKAGECONFIG[cryptography]  = "rdk_enable_cryptography=true,rdk_enable_cryptography=false,,"
 PACKAGECONFIG[qa]            = ",,nodejs-native,"
+PACKAGECONFIG[asan]          = "use_asan=true,,gcc-sanitizers"
 PACKAGECONFIG[gold]          = ""
 PACKAGECONFIG[nplb]          = ""
 
 GN_ARGS_EXTRA ?= ""
+GN_ARGS_EXTRA_append = " sb_enable_cpp20_audit=false"
 GN_ARGS_EXTRA_append = " sb_is_evergreen_compatible=true"
 GN_ARGS_EXTRA_append_arm = " rdk_arm_call_convention=\"${@bb.utils.contains('TUNE_FEATURES', 'callconvention-hard', 'hardfp', 'softfp', d)}\""
 GN_ARGS_EXTRA_append = " ${PACKAGECONFIG_CONFARGS}"
 
-inherit python3native pkgconfig breakpad-wrapper
+inherit python3native pkgconfig breakpad-wrapper ccache
 
-BREAKPAD_BIN = "lib*.so*"
+BREAKPAD_BIN = "lib*.so* nplb* crashpad_handler"
 
 export PYTHONPATH="${S}"
 
+python() {
+    """
+    Cobalt uses its own wrapper for ccache. Disable bitbake setup.
+    """
+    d.delVar("CCACHE")
+}
+
 do_unpack_extra() {
     bbnote "copy starboard"
-    cp -ar "${WORKDIR}/starboard/src/third_party/starboard" "${S}/third_party/"
+    ( cd "${S}/third_party/" && ln -sf ../../starboard/src/third_party/starboard . )
 }
 addtask unpack_extra after do_patch before do_configure
 
@@ -87,12 +102,12 @@ do_configure() {
 do_compile[progress] = "percent"
 do_compile() {
     export NINJA_STATUS='%p '
-    ninja -C out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE} loader_app crashpad_handler
+    ninja -C out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE} loader_app native_target/crashpad_handler
 }
 
 do_install() {
     install -d ${D}${bindir}
-    install -m 0755 out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE}/crashpad_handler ${D}${bindir}
+    install -m 0755 out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE}/native_target/crashpad_handler ${D}${bindir}
 
     install -d ${D}${libdir}
     install -m 0755 out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE}/libloader_app.so ${D}${libdir}
