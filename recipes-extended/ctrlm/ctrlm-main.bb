@@ -12,7 +12,7 @@ PROVIDES = "ctrlm"
 RPROVIDES_${PN} = "ctrlm"
 
 
-inherit autotools pkgconfig ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "python3native", "pythonnative", d)} syslog-ng-config-gen logrotate
+inherit cmake pkgconfig ${@bb.utils.contains("DISTRO_FEATURES", "kirkstone", "python3native", "pythonnative", d)} syslog-ng-config-gen
 SYSLOG-NG_FILTER = "ctrlm"
 SYSLOG-NG_SERVICE_ctrlm = "ctrlm-hal-rf4ce.service ctrlm-main.service"
 SYSLOG-NG_DESTINATION_ctrlm = "ctrlm_log.txt"
@@ -20,15 +20,6 @@ SYSLOG-NG_LOGRATE_ctrlm = "medium"
 
 PV = "${RDK_RELEASE}+git${SRCPV}"
 SRC_URI        = "${CMF_GIT_ROOT}/rdk/components/generic/control;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=default"
-LOGROTATE_NAME="ctrlm_log"
-LOGROTATE_LOGNAME_ctrlm_log="ctrlm_log.txt"
-#HDD_DISABLE
-LOGROTATE_SIZE_MEM_ctrlm_log="1572864"
-LOGROTATE_ROTATION_MEM_ctrlm_log="3"
-#HDD_ENABLE
-LOGROTATE_SIZE_ctrlm_log="20971520"
-LOGROTATE_ROTATION_ctrlm_log="25"
-
 SRC_URI_append = " file://ctrlm-main.service"
 SRC_URI_append = " file://1_rf4ce.conf"
 SRC_URI_append = " file://ctrlm-hal-rf4ce.service"
@@ -41,7 +32,7 @@ SRCREV_FORMAT = "default"
 S = "${WORKDIR}/git"
 
 FILES_${PN} += "${systemd_unitdir}/system/ctrlm-main.service "
-FILES_${PN} += "${@bb.utils.contains('EXTRA_OECONF', '--enable-rf4ce', '${systemd_unitdir}/system/ctrlm-main.service.d/1_rf4ce.conf', '', d)}"
+FILES_${PN} += "${@bb.utils.contains('EXTRA_OECMAKE', '-DRF4CE_ENABLED=ON', '${systemd_unitdir}/system/ctrlm-main.service.d/1_rf4ce.conf', '', d)}"
 
 SYSTEMD_PACKAGES += " ctrlm-main"
 SYSTEMD_SERVICE_ctrlm-main  = "ctrlm-main.service"
@@ -86,12 +77,12 @@ CXXFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAF
 #CXXFLAGS_append = " -DMEM_DEBUG"
 #CXXFLAGS_append = " -DANSI_CODES_DISABLED"
 
-LDFLAGS=" -lrt -lpthread -lstdc++ -lsqlite3 -lcurl -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lz -lpthread -ljansson -ldbus-1 -luuid -lIARMBus -lds -lnopoll -lssl -lcrypto -lsystemd -ldshalcli -lrfcapi -lrdkversion -lsecure_wrapper -lxr-voice-sdk"
+LDFLAGS=" -lrt -lpthread -lstdc++ -lsqlite3 -lcurl -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lz -lpthread -larchive -ljansson -ldbus-1 -luuid -lIARMBus -lds -lnopoll -lssl -lcrypto -lsystemd -ldshalcli -lrfcapi -lrdkversion -lsecure_wrapper -lxr-voice-sdk"
 
 # Default to STB Platform
 PLATFORM ??= "STB"
-EXTRA_OECONF_append = "${@bb.utils.contains('PLATFORM', 'STB', ' --enable-platform=stb', '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('PLATFORM', 'TV', ' --enable-platform=tv', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('PLATFORM', 'STB', ' -DPLATFORM_STB=ON', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('PLATFORM', 'TV', ' -DPLATFORM_TV=ON', '', d)}"
 
 # Default to HDMI / CEC discovery for IRDB
 # Options: NONE / HDMI / CEC / ALL
@@ -108,13 +99,13 @@ LDFLAGS_append      = "${@bb.utils.contains('THUNDER', 'true', ' -lWPEFrameworkC
 DISTRO_FEATURES_CHECK = "wpe_r4_4 wpe_r4"
 LDFLAGS_append      = "${@bb.utils.contains('THUNDER', 'true', bb.utils.contains_any('DISTRO_FEATURES', '${DISTRO_FEATURES_CHECK}', " -lWPEFrameworkCOM -lWPEFrameworkWebSocket ", " -lWPEFrameworkProtocols -lWPEFrameworkTracing", d), " ", d)}"
 
-DEPENDS_append      = "${@bb.utils.contains('THUNDER', 'true', ' wpeframework', '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('THUNDER', 'true', ' --enable-thunder', '', d)}"
+DEPENDS_append       = "${@bb.utils.contains('THUNDER', 'true', ' wpeframework', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('THUNDER', 'true', ' -DTHUNDER=ON', '', d)}"
 
-THUNDER_SECURITY  ??= "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_security_disable', 'false', 'true', d)}"
-DEPENDS_append      = "${@bb.utils.contains('THUNDER_SECURITY', 'true', ' wpeframework-clientlibraries', '', d)}"
-LDFLAGS_append      = "${@bb.utils.contains('THUNDER_SECURITY', 'true', ' -lWPEFrameworkSecurityUtil', '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('THUNDER_SECURITY', 'true', ' --enable-thunder-security', '', d)}"
+THUNDER_SECURITY   ??= "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_security_disable', 'false', 'true', d)}"
+DEPENDS_append       = "${@bb.utils.contains('THUNDER_SECURITY', 'true', ' wpeframework-clientlibraries', '', d)}"
+LDFLAGS_append       = "${@bb.utils.contains('THUNDER_SECURITY', 'true', ' -lWPEFrameworkSecurityUtil', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('THUNDER_SECURITY', 'true', ' -DTHUNDER_SECURITY=ON', '', d)}"
 
 # Memory Lock Implementation
 MEMORY_LOCK       ??= "false"
@@ -126,9 +117,9 @@ LDFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' `pkg-confi
 
 # Telemetry Support
 TELEMETRY_SUPPORT  ??= "false"
-DEPENDS_append      = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' telemetry', '', d)}"
-LDFLAGS_append      = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' -ltelemetry_msgsender', '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' --enable-telemetry-support', '', d)}"
+DEPENDS_append       = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' telemetry', '', d)}"
+LDFLAGS_append       = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' -ltelemetry_msgsender', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' -DTELEMETRY_SUPPORT=ON', '', d)}"
 
 ##################################################
 # BLE support BEGIN
@@ -139,7 +130,7 @@ RDEPENDS_${PN}_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' 
 DEPENDS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' bluetooth-mgr', '', d)}"
 LDFLAGS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' -lBTMgr', '', d)}"
 
-EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' --enable-ble', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' -DBLE_ENABLED=ON', '', d)}"
 SRC_URI_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' file://2_bluetooth.conf', '', d)}"
 FILES_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', '${systemd_unitdir}/system/ctrlm-main.service.d/2_bluetooth.conf', '', d)}"
 
@@ -152,13 +143,12 @@ CXXFLAGS_append = "${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', ' -DAUDI
 # libevdev is needed for BLE platforms and IR key monitor thread
 DEPENDS_append = " libevdev"
 LDFLAGS_append = " -levdev"
-CXXFLAGS_append  = ' -DIR_INPUT_DEVICE_NAME="\\"${IR_INPUT_DEVICE_NAME}\\""'
-
+CXXFLAGS_append  = " -DIR_INPUT_DEVICE_NAME=${IR_INPUT_DEVICE_NAME}"
 CTRLM_GENERIC = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_generic', 'true', 'false', d)}"
 
 # Advanced Secure Binding Support
 ASB ??= "false"
-EXTRA_OECONF_append = "${@bb.utils.contains('ASB', 'true', ' --enable-asb', '', d)}"
+EXTRA_OEMAKE_append = "${@bb.utils.contains('ASB', 'true', ' -DASB=ON', '', d)}"
 
 # Authorization Support
 AUTH             ??= "false"
@@ -168,25 +158,25 @@ AUTH_ACCOUNT_ID  ??= "false"
 AUTH_PARTNER_ID  ??= "false"
 AUTH_EXPERIENCE  ??= "false"
 AUTH_SAT_TOKEN   ??= "false"
-EXTRA_OECONF_append = "${@bb.utils.contains('AUTH',             'true', ' --enable-auth', '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('AUTH_RECEIVER_ID', 'true', ' --enable-auth-receiver-id', '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('AUTH_DEVICE_ID',   'true', ' --enable-auth-device-id', '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('AUTH_ACCOUNT_ID',  'true', ' --enable-auth-account-id', '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('AUTH_PARTNER_ID',  'true', ' --enable-auth-partner-id', '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('AUTH_EXPERIENCE',  'true', ' --enable-auth-experience', '', d)}"
-EXTRA_OECONF_append = "${@bb.utils.contains('AUTH_SAT_TOKEN',   'true', ' --enable-auth-sat-token', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH',             'true', ' -DAUTH_ENABLED=ON', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_RECEIVER_ID', 'true', ' -DAUTH_RECEIVER_ID=ON', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_DEVICE_ID',   'true', ' -DAUTH_DEVICE_ID=ON', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_ACCOUNT_ID',  'true', ' -DAUTH_ACCOUNT_ID=ON', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_PARTNER_ID',  'true', ' -DAUTH_PARTNER_ID=ON', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_EXPERIENCE',  'true', ' -DAUTH_EXPERIENCE=ON', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_SAT_TOKEN',   'true', ' -DAUTH_SAT_TOKEN=ON', '', d)}"
 
 IRDB ??= "false"
-EXTRA_OECONF_append = "${@bb.utils.contains('IRDB', 'true', ' --enable-irdb', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('IRDB', 'true', ' -DIRDB=ON', '', d)}"
 
 RF4CE_PACKET_ANALYSIS ??= "false"
-EXTRA_OECONF_append = "${@bb.utils.contains('RF4CE_PACKET_ANALYSIS', 'true', ' --enable-rf4ce-packet-analysis', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('RF4CE_PACKET_ANALYSIS', 'true', ' -DRF4CE_PACKET_ANALYSIS=ON', '', d)}"
 
 VOICE_NEXTGEN_MAC ??= "false"
-EXTRA_OECONF_append = "${@bb.utils.contains('VOICE_NEXTGEN_MAC', 'true', ' --enable-voice-nextgen-mac', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('VOICE_NEXTGEN_MAC', 'true', ' -DVOICE_NEXTGEN_MAC=ON', '', d)}"
 
 VOICE_KEYWORD_BEEP ??= "false"
-EXTRA_OECONF_append = "${@bb.utils.contains('VOICE_KEYWORD_BEEP', 'true', ' --enable-voice-keyword-beep', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('VOICE_KEYWORD_BEEP', 'true', ' -DVOICE_KEYWORD_BEEP=ON', '', d)}"
 
 SUPPORT_VOICE_DEST_HTTP   ?= "false"
 SUPPORT_VOICE_DEST_ALSA   ?= "false"
@@ -203,21 +193,22 @@ CTRLM_CONFIG_OEM_SUB = "${S}/../ctrlm_config_oem.sub.json"
 CTRLM_CONFIG_CPC_ADD = "${S}/../ctrlm_config_cpc.add.json"
 CTRLM_CONFIG_CPC_SUB = "${S}/../ctrlm_config_cpc.sub.json"
 
-EXTRA_OECONF_append = " CTRLM_CONFIG_JSON_VSDK=${CTRLM_CONFIG_VSDK} CTRLM_CONFIG_JSON_CPC=${CTRLM_CONFIG_CPC} CTRLM_CONFIG_JSON_OEM_SUB=${CTRLM_CONFIG_OEM_SUB} CTRLM_CONFIG_JSON_OEM_ADD=${CTRLM_CONFIG_OEM_ADD} CTRLM_CONFIG_JSON_CPC_SUB=${CTRLM_CONFIG_CPC_SUB} CTRLM_CONFIG_JSON_CPC_ADD=${CTRLM_CONFIG_CPC_ADD}"
-EXTRA_OECONF_append = "${@ ' --enable-xrsr_http' if (d.getVar('SUPPORT_VOICE_DEST_HTTP', expand=False) == "true") else ''}"
-EXTRA_OECONF_append = "${@ ' --enable-xrsr_sdt' if (d.getVar('SUPPORT_VOICE_DEST_ALSA', expand=False) == "true") else ''}"
+EXTRA_OECMAKE_append  = " -DCTRLM_UTILS_JSON_COMBINE=${CTRLM_UTILS_JSON_COMBINE} -DCTRLM_UTILS_JSON_TO_HEADER=${CTRLM_UTILS_JSON_TO_HEADER} -DCTRLM_CONFIG_JSON_VSDK=${CTRLM_CONFIG_VSDK} -DCTRLM_CONFIG_JSON_CPC=${CTRLM_CONFIG_CPC} -DCTRLM_CONFIG_JSON_OEM_SUB=${CTRLM_CONFIG_OEM_SUB} -DCTRLM_CONFIG_JSON_OEM_ADD=${CTRLM_CONFIG_OEM_ADD} -DCTRLM_CONFIG_JSON_CPC_SUB=${CTRLM_CONFIG_CPC_SUB} -DCTRLM_CONFIG_JSON_CPC_ADD=${CTRLM_CONFIG_CPC_ADD}"
+EXTRA_OECMAKE_append = "${@ ' -DXRSR_HTTP=ON' if (d.getVar('SUPPORT_VOICE_DEST_HTTP', expand=False) == "true") else ''}"
+EXTRA_OECMAKE_append = "${@ ' -DXRSR_SDT=ON' if (d.getVar('SUPPORT_VOICE_DEST_ALSA', expand=False) == "true") else ''}"
 
 DEPENDS_append   = "${@ ' virtual-mic' if (d.getVar('SUPPORT_VOICE_DEST_ALSA',   expand=False) == "true") else ''}"
 
-EXTRA_OECONF_append = " GIT_BRANCH=${CMF_GIT_BRANCH}"
+EXTRA_OECMAKE_append = " -DCMAKE_SYSROOT=${RECIPE_SYSROOT}"
+EXTRA_OECMAKE_append = " -DGIT_BRANCH=${CMF_GIT_BRANCH}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_mic_tap', ' -DMIC_TAP=ON', '', d)}"
 
-EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_mic_tap', ' --enable-mic_tap', '', d)}"
-
+CXXFLAGS_append = " ${EXTRA_OECMAKE}"
 do_install_append() {
     install -d ${D}${systemd_unitdir}/system
     install -m 0644 ${RECIPEDIR}/ctrlm-main.service ${D}${systemd_unitdir}/system/
 
-    if ${@bb.utils.contains('EXTRA_OECONF', '--enable-rf4ce', 'true', 'false', d)}; then
+    if ${@bb.utils.contains('EXTRA_OECMAKE', '-DRF4CE_ENABLED=ON', 'true', 'false', d)}; then
        install -d ${D}${systemd_unitdir}/system/ctrlm-main.service.d/
        install -m 0644 ${RECIPEDIR}/1_rf4ce.conf ${D}${systemd_unitdir}/system/ctrlm-main.service.d/
     fi
@@ -237,3 +228,4 @@ addtask clean_oem_config after do_unpack before do_configure
 do_clean_oem_config() {
     rm -f ${CTRLM_CONFIG_CPC_ADD} ${CTRLM_CONFIG_CPC_SUB} ${CTRLM_CONFIG_OEM_ADD} ${CTRLM_CONFIG_OEM_SUB}
 }
+
