@@ -18,9 +18,6 @@ PACKAGECONFIG[modules] = "--enable-modules=yes,,virtual/westeros-soc"
 
 S = "${WORKDIR}/git"
 
-FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
-SRC_URI_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'upstream_wayland_egl', 'file://0001-brcm-remove-ENABLE_LEXPSYNCPROTOCOL-from-public-head.patch', '', d)}"
-
 DEPENDS = "wayland libxkbcommon westeros-simplebuffer westeros-simpleshell virtual/westeros-soc wayland-native"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'gstreamer1.0', 'may-not-be-built-without-gstreamer1', d)}"
 
