@@ -1,6 +1,6 @@
-SUMMARY = "Network Manager Thunder Plugin"
+SUMMARY = "NetworkManager Thunder Plugin"
 LICENSE = "Apache-2.0"
-LIC_FILES_CHKSUM = "file://../LICENSE;md5=16cf2209d4e903e4d5dcd75089d7dfe2"
+LIC_FILES_CHKSUM = "file://LICENSE;md5=86d3f3a95c324c9479bd8986968f4327"
 
 # connectivity configuration
 NETWORKMANAGER_CONN_ENDPOINT_1 ?= "http://clients3.google.com/generate_204"
@@ -13,17 +13,17 @@ NETWORKMANAGER_STUN_PORT ?= "19302"
 # Default Loglevel configuration
 NETWORKMANAGER_LOGLEVEL ?= "3"
 
-PR = "r1"
-PV = "0.2.11"
-S = "${WORKDIR}/git/NetworkManager"
+PR = "r0"
+PV = "0.3.2"
+S = "${WORKDIR}/git"
 
-SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=https;branch=main"
+SRC_URI = "git://github.com/rdkcentral/networkmanager.git;protocol=https;branch=develop"
 
-# Sep 05, 2024
-SRCREV = "56f258aca1bad9b66cf2a1995f1b1d95e467c0d8"
+# Oct 2, 2024
+SRCREV = "64e85971313d09bae4c246e2283f25d990cf73a2"
 
-DEPENDS = "openssl zlib boost curl glib-2.0 wpeframework wpeframework-tools-native wpeframework-interfaces iarmbus iarmmgrs"
-RDEPENDS_${PN} += "wpeframework curl iarmbus iarmmgrs"
+DEPENDS = " openssl rdk-logger zlib boost curl glib-2.0 wpeframework wpeframework-interfaces wpeframework-tools-native ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', ' iarmbus iarmmgrs ', d)} "
+RDEPENDS_${PN} += " wpeframework rdk-logger curl ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', ' iarmbus iarmmgrs ', d)} "
 
 inherit cmake pkgconfig python3native
 
@@ -35,11 +35,24 @@ EXTRA_OECMAKE += " \
                 -DPLUGIN_NETWORKMANAGER_STUN_PORT="${NETWORKMANAGER_STUN_PORT}" \
                 -DPLUGIN_NETWORKMANAGER_LOGLEVEL="${NETWORKMANAGER_LOGLEVEL}" \
                 -DPLUGIN_NETWORKMANAGER_CONN_MONITOR_INTERVAL="${NETWORKMANAGER_CONN_MONITOR_INTERVAL}" \
+                ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', '-DENABLE_GNOME_NETWORKMANAGER=ON', '', d)}  \
                 "
 
 FILES_${PN} = "${libdir}/* ${sysconfdir}/*"
-
 #Restrict debian package renaming
 DEBIAN_NOAUTONAME_${PN} = "1"
 DEBIAN_NOAUTONAME_${PN}-dev = "1"
 DEBIAN_NOAUTONAME_${PN}-dbg = "1"
+
+do_install() {
+   install -d ${D}${includedir}/WPEFramework/interfaces
+   install -d ${D}${libdir}/wpeframework/plugins
+   install -d ${D}/etc/WPEFramework/plugins
+   install -m 0644 ${S}/INetworkManager.h ${D}${includedir}/WPEFramework/interfaces
+   install -m 0644 ${B}/libWPEFramework*.so ${D}${libdir}/wpeframework/plugins
+   install -m 0644 ${B}/config/NetworkManager.json ${D}/etc/WPEFramework/plugins
+   install -m 0644 ${B}/config/LegacyPlugin*.json ${D}/etc/WPEFramework/plugins
+}
+
+FILES_${PN} += "${libdir}/* ${sysconfdir}/*"
+FILES_${PN}-dev += "${includedir}/WPEFramework/interfaces/INetworkManager.h"
