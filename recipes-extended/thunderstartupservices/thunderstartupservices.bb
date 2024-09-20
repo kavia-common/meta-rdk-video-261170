@@ -21,6 +21,7 @@ SERVICES_COMMON = "\
     wpeframework-cloudstore.service \
     wpeframework-deviceprovisioning.service \
     wpeframework-displayinfo.service \
+    wpeframework-systemmode.service \
     wpeframework-displaysettings.service \
     wpeframework-eastereggs.service \
     wpeframework-frontpanel.service \

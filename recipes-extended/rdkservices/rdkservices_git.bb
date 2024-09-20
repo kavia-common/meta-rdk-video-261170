@@ -33,8 +33,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0007-R4.4.1_DeviceIdentifcation_activation.patch','',d)} \
           "
 
-# Nov 8, 2024
-SRCREV = "98d39bc6e24d0051b145ddc73d01121df2907fff"
+# Nov 10, 2024
+SRCREV = "4cdfbfec832196ad42dc61e7b74cb127ac7e6928"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
@@ -76,7 +76,7 @@ PACKAGECONFIG ?= " \
     activitymonitor avinput continuewatching datacapture devicediagnostics \
     displaysettings framerate hdcpprofile hdmicec hdmiinput loggingpreferences \
     screencapture securityagent stateobserver \
-    systemservices timer userpreferences warehouse monitor locationsync texttospeech persistent_store sharedstorage airplayservice messenger \
+    systemservices timer userpreferences warehouse monitor locationsync texttospeech persistent_store sharedstorage airplayservice messenger systemmode \
     ${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', 'bluetoothcontrol', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'opencdm',              'opencdmi', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'playready_nexus_svp',  'opencdmi_prnx_svp', '', d)} \
@@ -190,6 +190,8 @@ PACKAGECONFIG[performancemetrics]   = "-DPLUGIN_PERFORMANCEMETRICS=ON \
 PACKAGECONFIG[miracast]             = "-DPLUGIN_MIRACAST=ON,-DPLUGIN_MIRACAST=OFF,"
 PACKAGECONFIG[usersettings]         = "-DPLUGIN_USERSETTINGS=ON,-DPLUGIN_USERSETTINGS=OFF,"
 PACKAGECONFIG[analytics]            = "-DPLUGIN_ANALYTICS=ON -DPLUGIN_ANALYTICS_SIFT_BACKEND=ON,-DPLUGIN_ANALYTICS=OFF,curl,curl"
+PACKAGECONFIG[rialtoservermanager]  = "-DPLUGIN_RIALTOSERVERMANAGER=ON,-DPLUGIN_RIALTOSERVERMANAGER=OFF,rialto,"
+PACKAGECONFIG[systemmode]           = "-DPLUGIN_SYSTEMMODE=ON,-DPLUGIN_SYSTEMMODE=OFF,"
 # ----------------------------------------------------------------------------
 
 MONITOR_PLUGIN_ARGS                ?= " \

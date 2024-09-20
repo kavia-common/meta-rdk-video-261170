@@ -51,6 +51,7 @@ Subject: [PATCH] RDK-39525 - Updated deps for Thunder plugins.
  systemd/system/wpeframework-systemaudioplayer.service  | 10 ++++++++++
  systemd/system/wpeframework-telemetry.service          | 10 ++++++++++
  systemd/system/wpeframework-texttospeech.service       | 10 ++++++++++
+ systemd/system/wpeframework-systemmode.service         | 10 ++++++++++
  systemd/system/wpeframework-tracecontrol.service       | 10 ++++++++++
  systemd/system/wpeframework-voicecontrol.service       | 10 ++++++++++
  systemd/system/wpeframework-watermark.service          | 10 ++++++++++
@@ -104,6 +105,7 @@ Subject: [PATCH] RDK-39525 - Updated deps for Thunder plugins.
  create mode 100644 systemd/system/wpeframework-systemaudioplayer.service
  create mode 100644 systemd/system/wpeframework-telemetry.service
  create mode 100644 systemd/system/wpeframework-texttospeech.service
+ create mode 100644 systemd/system/wpeframework-systemmode.service
  create mode 100644 systemd/system/wpeframework-tracecontrol.service
  create mode 100644 systemd/system/wpeframework-voicecontrol.service
  create mode 100644 systemd/system/wpeframework-watermark.service
@@ -940,6 +942,22 @@ index 0000000..da54dfa
 +Type=oneshot
 +RemainAfterExit=yes
 +ExecStart=/usr/bin/PluginActivator org.rdk.Xcast
++[Install]
++WantedBy=sky.service
+diff --git a/systemd/system/wpeframework-systemmode.service b/systemd/system/wpeframework-systemmode.service
+new file mode 100644
+index 0000000..80681fb
+--- /dev/null
++++ b/systemd/system/wpeframework-systemmode.service
+@@ -0,0 +1,10 @@
++[Unit]
++Description=WPEFramework SystemMode Initialiser
++Requires=wpeframework.service
++After=wpeframework.service
++[Service]
++Type=oneshot
++RemainAfterExit=yes
++ExecStart=/usr/bin/PluginActivator org.rdk.SystemMode
 +[Install]
 +WantedBy=sky.service
 -- 
