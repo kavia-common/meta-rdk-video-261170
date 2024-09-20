@@ -191,14 +191,16 @@ export CTRLM_UTILS_JSON_COMBINE    = "${RECIPE_SYSROOT}/usr/include/vsdk_json_co
 
 export STAGING_BINDIR_NATIVE
 
-CTRLM_CONFIG_VSDK    = "${PKG_CONFIG_SYSROOT_DIR}/usr/include/xrsr_config.json"
-CTRLM_CONFIG_CPC     = "${PKG_CONFIG_SYSROOT_DIR}/usr/include/ctrlm_cpc_config.json"
-CTRLM_CONFIG_OEM_ADD = "${S}/../ctrlm_config_oem.add.json"
-CTRLM_CONFIG_OEM_SUB = "${S}/../ctrlm_config_oem.sub.json"
-CTRLM_CONFIG_CPC_ADD = "${S}/../ctrlm_config_cpc.add.json"
-CTRLM_CONFIG_CPC_SUB = "${S}/../ctrlm_config_cpc.sub.json"
+CTRLM_CONFIG_VSDK     = "${PKG_CONFIG_SYSROOT_DIR}/usr/include/xrsr_config.json"
+CTRLM_CONFIG_CPC      = "${PKG_CONFIG_SYSROOT_DIR}/usr/include/ctrlm_cpc_config.json"
+CTRLM_CONFIG_OEM_ADD  = "${S}/../ctrlm_config_oem.add.json"
+CTRLM_CONFIG_OEM_SUB  = "${S}/../ctrlm_config_oem.sub.json"
+CTRLM_CONFIG_CPC_ADD  = "${S}/../ctrlm_config_cpc.add.json"
+CTRLM_CONFIG_CPC_SUB  = "${S}/../ctrlm_config_cpc.sub.json"
+CTRLM_CONFIG_MAIN_ADD = "${S}/../ctrlm_config_main.add.json"
+CTRLM_CONFIG_MAIN_SUB = "${S}/../ctrlm_config_main.sub.json"
 
-EXTRA_OECMAKE_append  = " -DCTRLM_UTILS_JSON_COMBINE=${CTRLM_UTILS_JSON_COMBINE} -DCTRLM_UTILS_JSON_TO_HEADER=${CTRLM_UTILS_JSON_TO_HEADER} -DCTRLM_CONFIG_JSON_VSDK=${CTRLM_CONFIG_VSDK} -DCTRLM_CONFIG_JSON_CPC=${CTRLM_CONFIG_CPC} -DCTRLM_CONFIG_JSON_OEM_SUB=${CTRLM_CONFIG_OEM_SUB} -DCTRLM_CONFIG_JSON_OEM_ADD=${CTRLM_CONFIG_OEM_ADD} -DCTRLM_CONFIG_JSON_CPC_SUB=${CTRLM_CONFIG_CPC_SUB} -DCTRLM_CONFIG_JSON_CPC_ADD=${CTRLM_CONFIG_CPC_ADD}"
+EXTRA_OECMAKE_append  = " -DCTRLM_UTILS_JSON_COMBINE=${CTRLM_UTILS_JSON_COMBINE} -DCTRLM_UTILS_JSON_TO_HEADER=${CTRLM_UTILS_JSON_TO_HEADER} -DCTRLM_CONFIG_JSON_VSDK=${CTRLM_CONFIG_VSDK} -DCTRLM_CONFIG_JSON_CPC=${CTRLM_CONFIG_CPC} -DCTRLM_CONFIG_JSON_OEM_SUB=${CTRLM_CONFIG_OEM_SUB} -DCTRLM_CONFIG_JSON_OEM_ADD=${CTRLM_CONFIG_OEM_ADD} -DCTRLM_CONFIG_JSON_CPC_SUB=${CTRLM_CONFIG_CPC_SUB} -DCTRLM_CONFIG_JSON_CPC_ADD=${CTRLM_CONFIG_CPC_ADD} -DCTRLM_CONFIG_JSON_MAIN_ADD=${CTRLM_CONFIG_MAIN_ADD} -DCTRLM_CONFIG_JSON_MAIN_SUB=${CTRLM_CONFIG_MAIN_SUB}"
 EXTRA_OECMAKE_append = "${@ ' -DXRSR_HTTP=ON' if (d.getVar('SUPPORT_VOICE_DEST_HTTP', expand=False) == "true") else ''}"
 EXTRA_OECMAKE_append = "${@ ' -DXRSR_SDT=ON' if (d.getVar('SUPPORT_VOICE_DEST_ALSA', expand=False) == "true") else ''}"
 
@@ -207,6 +209,20 @@ DEPENDS_append   = "${@ ' virtual-mic' if (d.getVar('SUPPORT_VOICE_DEST_ALSA',  
 EXTRA_OECMAKE_append = " -DCMAKE_SYSROOT=${RECIPE_SYSROOT}"
 EXTRA_OECMAKE_append = " -DGIT_BRANCH=${CMF_GIT_BRANCH}"
 EXTRA_OECMAKE_append = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_mic_tap', ' -DMIC_TAP=ON', '', d)}"
+
+RF4CE_ENABLED = "${@bb.utils.contains('MACHINE_FEATURES', 'rf4ce' ,'true', 'false', d)}"
+BLE_ENABLED   = "${@bb.utils.contains('MACHINE_FEATURES', 'ble-rcu' ,'true', 'false', d)}"
+
+addtask ctrlm_config after do_configure before do_compile
+do_ctrlm_config() {
+    if [ "${RF4CE_ENABLED}" = false -a "${BLE_ENABLED}" = true ]; then
+        echo '{"network_rf4ce":{}}' > ${CTRLM_CONFIG_MAIN_SUB}
+    fi
+
+    if [ "${BLE_ENABLED}" = false -a "${RF4CE_ENABLED}" = true ]; then
+        echo '{"network_ble":{}}' > ${CTRLM_CONFIG_MAIN_SUB}
+    fi
+}
 
 CXXFLAGS_append = " ${EXTRA_OECMAKE}"
 do_install_append() {
