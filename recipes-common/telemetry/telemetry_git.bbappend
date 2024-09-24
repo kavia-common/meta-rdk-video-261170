@@ -13,11 +13,17 @@ LOGROTATE_ROTATION_telemetry2="3"
 LOGROTATE_SIZE_MEM_telemetry2="512000"
 LOGROTATE_ROTATION_MEM_telemetry2="3"
 
-DEPENDS += " webconfig-framework mountutils libsyswrapper"
+DEPENDS += " webconfig-framework mountutils libsyswrapper rdkconfig"
 
 CFLAGS += " -DENABLE_RDKV_SUPPORT -DENABLE_PS_PROCESS_SEARCH -DFEATURE_SUPPORT_WEBCONFIG -DPRIVACYMODES_CONTROL"
 CFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'whoami_enabled', '-DWHOAMI_ENABLED', '', d)}"
 CFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'use_serialized_mfg',  ' -DUSE_SERIALIZED_MANUFACTURER_NAME' , '', d)}"
+
+DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
+
+CFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec',  ' `pkg-config --cflags libsafec`', '-fPIC', d)}"
+CFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAFEC_DUMMY_API', d)}"
+LDFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' `pkg-config --libs libsafec`', '', d)}"
 
 do_install_append () {
 
