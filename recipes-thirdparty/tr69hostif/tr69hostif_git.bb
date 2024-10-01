@@ -137,6 +137,7 @@ do_install_append() {
         install -m 0644 ${S}/src/hostif/parodusClient/parodus.path ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/src/hostif/parodusClient/parodus_v4.path ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/src/hostif/parodusClient/parodus_v6.path ${D}${systemd_unitdir}/system
+        install -m 0644 ${S}/src/hostif/parodusClient/parodus_bsp.path ${D}${systemd_unitdir}/system
         install -m 0644 ${S}/src/hostif/parodusClient/conf/notify_webpa_cfg.json ${D}${sysconfdir}
         install -m 0644 ${S}/src/hostif/parodusClient/conf/webpa_cfg.json ${D}${sysconfdir}
         install -m 0755 ${S}/src/hostif/parodusClient/startParodus.sh ${D}${base_libdir}/rdk
@@ -175,10 +176,12 @@ SYSTEMD_SERVICE_${PN} += "parodus.service"
 SYSTEMD_SERVICE_${PN} += "parodus.path" 
 SYSTEMD_SERVICE_${PN} += "parodus_v4.path"
 SYSTEMD_SERVICE_${PN} += "parodus_v6.path"
+SYSTEMD_SERVICE_${PN} += "parodus_bsp.path"
 FILES_${PN} += "${systemd_unitdir}/system/parodus.service" 
 FILES_${PN} += "${systemd_unitdir}/system/parodus.path" 
 FILES_${PN} += "${systemd_unitdir}/system/parodus_v4.path"
 FILES_${PN} += "${systemd_unitdir}/system/parodus_v6.path"
+FILES_${PN} += "${systemd_unitdir}/system/parodus_bsp.path"
 FILES_${PN} += "${base_libdir}/*"
 FILES_${PN} += "${sysconfdir}/*"
 
