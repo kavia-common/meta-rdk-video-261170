@@ -41,7 +41,7 @@ DEPENDS_append_client = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone
 DEPENDS_append_hybrid = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone', '', ' xupnp virtual/dtcpmgr ', d)}"
 
 DEPENDS_append = " jansson "
-DEPENDS_append = " libxml2  jsoncpp jsonrpc "
+DEPENDS_append = " libxml2  jsoncpp jsonrpc libtinyxml2"
 RDEPENDS_${PN}_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone' , ' tdk-libraries bash ' , ' jsoncpp jsonrpc bash devicesettings ', d)}"
 
 EXTRA_OECONF_append = "${@bb.utils.contains('DISTRO_FEATURES', 'tdk_standalone' , ' --enable-tdkgraphics ', ' --disable-tdkgraphics ', d)}"
