@@ -17,6 +17,7 @@ DEPENDS += " webconfig-framework mountutils libsyswrapper"
 
 CFLAGS += " -DENABLE_RDKV_SUPPORT -DENABLE_PS_PROCESS_SEARCH -DFEATURE_SUPPORT_WEBCONFIG -DPRIVACYMODES_CONTROL"
 CFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'whoami_enabled', '-DWHOAMI_ENABLED', '', d)}"
+CFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'use_serialized_mfg',  ' -DUSE_SERIALIZED_MANUFACTURER_NAME' , '', d)}"
 
 do_install_append () {
 
