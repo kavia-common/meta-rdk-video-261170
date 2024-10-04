@@ -1,0 +1,27 @@
+##########################################
+From: Thamim Razith Abbas Ali
+Date:  Fri 10 Oct 2024 17:12:47 +0000
+Subject: [PATCH] PR-1751-Load-Library-ThunderR4.patch
+ [PATCH] DELIA-66468: Boot fails on Thunder leading to 'Failed to start the home app
+
+Source: Thunder repo (Metro)
+Upstream-Status: BackPorting from R4.4
+Signed-off-by: Thamim Razith Abbas Ali <tabbas651@cable.comcast.com>
+#########################################
+diff --git a/Source/plugins/Shell.cpp b/Source/plugins/Shell.cpp
+index 2e2981b7b..dc1337f12 100644
+--- a/Source/plugins/Shell.cpp
++++ b/Source/plugins/Shell.cpp
+@@ -78,9 +78,9 @@ namespace PluginHost
+                 std::vector<string>::const_iterator index = all_paths.begin();
+                 while ((result == nullptr) && (index != all_paths.end())) {
+                     Core::File file(index->c_str());
+-                    if (file.Exists())
+-                    {
+-                        Core::Library resource(index->c_str());
++                    if (file.Exists()) {
++
++                        Core::Library resource = Core::ServiceAdministrator::Instance().LoadLibrary(index->c_str());
+                         if (resource.IsLoaded())
+                             result = Core::ServiceAdministrator::Instance().Instantiate(
+                                 resource,
