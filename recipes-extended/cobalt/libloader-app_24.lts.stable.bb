@@ -18,6 +18,7 @@ SRC_URI += "file://24/0002-Fix-crashpad-build.patch"
 SRC_URI += "file://24/0003-breakpad-add-mapping-info.patch"
 SRC_URI += "file://24/0004-Build-fix-for-ARM64.patch"
 SRC_URI += "file://24/0005-Use-Yocto-host-toolchain.patch"
+SRC_URI += "file://24/0001-SERXIONE-3808-Prevent-cobalt-unloading.patch"
 
 PR = "40"
 SRCREV_cobalt = "24.lts.${PR}"
