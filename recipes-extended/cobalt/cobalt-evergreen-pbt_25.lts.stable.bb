@@ -13,28 +13,28 @@ FILESEXTRAPATHS_prepend := "${THISDIR}/evergreen:"
 DEPENDS += "unzip-native breakpad-native"
 OVERRIDES_append = ":${TARGET_FPU}:${@bb.utils.filter('DISTRO_FEATURES', 'cobalt-qa', d)}"
 
-CRX_FILE:arm:hard = "cobalt_evergreen_5.1.2_arm-hardfp_sbversion-16_release_compressed_20240629001855.crx"
-DBG_FILE:arm:hard = "libcobalt_5.1.2_unstripped_arm-hardfp_sbversion-16_release_329277ae5edee434.tar.gz"
-CRX_FILE_SHA256SUM:arm:hard = "337f93998100f24844fd399ae8c00f8946386dcb6a93db753b0dfd21525611fa"
-DBG_FILE_SHA256SUM:arm:hard = "b2a34841b298748177a8a15f098869ccd6d3fa7a99b0d23f3dd7abe6d7f2bacd"
+CRX_FILE:arm:hard = "cobalt_evergreen_5.20.2_arm-hardfp_sbversion-16_release_compressed_20241114054938.crx"
+DBG_FILE:arm:hard = "libcobalt_5.20.2_unstripped_arm-hardfp_sbversion-16_release_9c18aea849c0a74c.tar.gz"
+CRX_FILE_SHA256SUM:arm:hard = "8dd6b59e0a6518d3c16195ca25c9307606c0ab6e2d673e01a381847abf54f94b"
+DBG_FILE_SHA256SUM:arm:hard = "5c0724d427f09bc3f8d7ec1b5aaef7cac8c2bce7199f674fd52b56b1f3cb10c5"
 
-CRX_FILE:arm:hard:cobalt-qa = "cobalt_evergreen_5.1.2_arm-hardfp_sbversion-16_qa_compressed_20240629001855.crx"
-DBG_FILE:arm:hard:cobalt-qa = "libcobalt_5.1.2_unstripped_arm-hardfp_sbversion-16_qa_6c887f298242e170.tar.gz"
-CRX_FILE_SHA256SUM:arm:hard:cobalt-qa = "10c6b8b0c52d5f99048dd37ebe8f1de3468947740f8706cc264ff40c10f59e61"
-DBG_FILE_SHA256SUM:arm:hard:cobalt-qa = "10c09d89f9d7ced0a6277a5233f5a4d1c297bca3bd08b5637a9f648812bf26a6"
+CRX_FILE:arm:hard:cobalt-qa = "cobalt_evergreen_5.20.2_arm-hardfp_sbversion-16_qa_compressed_20241114054938.crx"
+DBG_FILE:arm:hard:cobalt-qa = "libcobalt_5.20.2_unstripped_arm-hardfp_sbversion-16_qa_f9e9c93a32f9f855.tar.gz"
+CRX_FILE_SHA256SUM:arm:hard:cobalt-qa = "abcd6b5fdcb80cc2c2d5ae7a124a64de526ededfa9a5fb6c820b69e706979de0"
+DBG_FILE_SHA256SUM:arm:hard:cobalt-qa = "5a2c587342bff95d8cb040fc39099142119a16f0671d3f922fc557ddfa6b6032"
 
-CRX_FILE:aarch64 = "cobalt_evergreen_5.1.2_arm64_sbversion-16_release_compressed_20240629001855.crx"
-DBG_FILE:aarch64 = "libcobalt_5.1.2_unstripped_arm64_sbversion-16_release_39c4fe8a5eb0f940.tar.gz"
-CRX_FILE_SHA256SUM:aarch64 = "e8da1357f6b0ea830ce6e487751f8bfb1bdeff6bcd5f43bb373c192f5634ea33"
-DBG_FILE_SHA256SUM:aarch64 = "d0763cbaaec48d415e4c6be07911518c0b78b6d375bafd80e19abe016597691d"
+CRX_FILE:aarch64 = "cobalt_evergreen_5.20.2_arm64_sbversion-16_release_compressed_20241114054938.crx"
+DBG_FILE:aarch64 = "libcobalt_5.20.2_unstripped_arm64_sbversion-16_release_5e3b548a71263e2b.tar.gz"
+CRX_FILE_SHA256SUM:aarch64 = "28987158fb7a7f527c44c238d30fcbcd6114fbe84bf89cdefaccd0e03257fc2b"
+DBG_FILE_SHA256SUM:aarch64 = "db5b2949b57b5404d90ed586c5de15a8bd9d729385222bd3f45b4e1c8d13e281"
 
-CRX_FILE:aarch64:cobalt-qa = "cobalt_evergreen_5.1.2_arm64_sbversion-16_qa_compressed_20240629001855.crx"
-DBG_FILE:aarch64:cobalt-qa = "libcobalt_5.1.2_unstripped_arm64_sbversion-16_qa_3a7aa4a71ab7b308.tar.gz"
-CRX_FILE_SHA256SUM:aarch64:cobalt-qa = "9ac69653a4be124c95f3f2dc98b7659f25df4ec0fcc61083643b12981082c6d4"
-DBG_FILE_SHA256SUM:aarch64:cobalt-qa = "49e5ba69f5feb78b4ed7cdfb380b176127ed7140a1f0d7de474c517c22f4e111"
+CRX_FILE:aarch64:cobalt-qa = "cobalt_evergreen_5.20.2_arm64_sbversion-16_qa_compressed_20241114054938.crx"
+DBG_FILE:aarch64:cobalt-qa = "libcobalt_5.20.2_unstripped_arm64_sbversion-16_qa_e1a6d8f62011175c.tar.gz"
+CRX_FILE_SHA256SUM:aarch64:cobalt-qa = "83427d7ce019a717468253d7725a8db42bc68d3450774de223adb18559908d13"
+DBG_FILE_SHA256SUM:aarch64:cobalt-qa = "99d48062d42d94e15ee98d4d2589bb565718953b8e5bd77974e8cc063dc73e4f"
 
-PV = "5.1.2"
-YT_BASE_URI = "https://github.com/youtube/cobalt/releases/download/25.lts.1"
+PV = "5.20.2"
+YT_BASE_URI = "https://github.com/youtube/cobalt/releases/download/25.lts.20"
 
 SRC_URI  = "${YT_BASE_URI}/${CRX_FILE};name=cobalt"
 SRC_URI += "${YT_BASE_URI}/${DBG_FILE};name=cobalt_debug;subdir=debug_syms"
@@ -45,10 +45,18 @@ SRC_URI[cobalt_debug.sha256sum] = "${DBG_FILE_SHA256SUM}"
 PACKAGECONFIG ?= "use_system_certs"
 PACKAGECONFIG[use_system_certs] = ""
 
-inherit breakpad-wrapper
-BREAKPAD_BIN = "libcobalt.so"
-
 COBALT_APP_DIR = "/content/data/app/cobalt"
+
+inherit breakpad-wrapper
+breakpad_package_preprocess () {
+    machine_dir="${@d.getVar('MACHINE', True)}"
+
+    binary="$(readlink -m "${D}${datadir}${COBALT_APP_DIR}/lib/.debug/libcobalt.so")"
+    bbnote "Dumping symbols from $binary -> ${TMPDIR}/deploy/breakpad_symbols/$machine_dir/libcobalt.lz4.sym"
+
+    mkdir -p ${TMPDIR}/deploy/breakpad_symbols/$machine_dir
+    dump_syms -n libcobalt.lz4 "${binary}" > "${TMPDIR}/deploy/breakpad_symbols/$machine_dir/libcobalt.lz4.sym" || echo "dump_syms finished with errorlevel $?"
+}
 
 do_patch[noexec] = "1"
 do_configure[noexec] = "1"
@@ -82,19 +90,18 @@ do_install() {
       ln -s /etc/ssl/certs ${D}${datadir}${COBALT_APP_DIR}/content/ssl/certs
     fi
 
-    # intentionally install unstripped libcobalt.so, so symbol generation step will make use of debug libcobalt.so
-    install -d "${D}${datadir}${COBALT_APP_DIR}/lib/"
-    install -m 0755 ${WORKDIR}/debug_syms/libcobalt.so ${D}${datadir}${COBALT_APP_DIR}/lib/
+    install -d "${D}${datadir}${COBALT_APP_DIR}/lib/.debug"
+    install -m 0755 ${WORKDIR}/debug_syms/libcobalt.so ${D}${datadir}${COBALT_APP_DIR}/lib/.debug
 }
 
 FILES_${PN}  = "${datadir}${COBALT_APP_DIR}/content/*"
 FILES_${PN} += "${datadir}${COBALT_APP_DIR}/manifest.json"
 FILES_${PN} += "${datadir}${COBALT_APP_DIR}/lib/libcobalt.lz4"
-FILES_${PN}-dbg += "${datadir}${COBALT_APP_DIR}/lib/libcobalt.so"
+FILES_${PN}-dbg += "${datadir}${COBALT_APP_DIR}/lib/.debug/libcobalt.so"
 FILES_SOLIBSDEV = ""
 
 INSANE_SKIP_${PN} += "dev-so "
-INSANE_SKIP_${PN}-dbg += "dev-so "
+INSANE_SKIP_${PN}-dbg += "dev-so libdir "
 
 PROVIDES = "virtual/cobalt-evergreen"
 RPROVIDES_${PN} = "virtual/cobalt-evergreen"
