@@ -1,14 +1,17 @@
-
-Date: Tue Jan 17 22:13:38 UTC 2023
+From 5d8e5ab873392a0db9f978c42b60c3f6020c38f6 Mon Sep 17 00:00:00 2001
 From: Sunil Ramulu <sunil_ramulu@comcast.com>
+Date: Tue, 17 Jan 2023 22:13:38 +0000
 Subject: [PATCH] Update libcobalt library info to breakpad.
-Signed-off-by: Sunil Ramulu <sunil_ramulu@comcast.com>
 
-diff --git a/third_party/crashpad/client/crashpad_client_linux.cc b/third_party/crashpad/client/crashpad_client_linux.cc
-index 1b579bf9e5..c350bb4f48 100644
---- a/third_party/crashpad/client/crashpad_client_linux.cc
-+++ b/third_party/crashpad/client/crashpad_client_linux.cc
-@@ -38,6 +38,7 @@
+---
+ .../crashpad/crashpad/client/crashpad_client_linux.cc      | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/third_party/crashpad/crashpad/client/crashpad_client_linux.cc b/third_party/crashpad/crashpad/client/crashpad_client_linux.cc
+index bc8a8c80442..f3036e0af3b 100644
+--- a/third_party/crashpad/crashpad/client/crashpad_client_linux.cc
++++ b/third_party/crashpad/crashpad/client/crashpad_client_linux.cc
+@@ -40,6 +40,7 @@
  #include "util/misc/from_pointer_cast.h"
  #include "util/posix/double_fork_and_exec.h"
  #include "util/posix/signals.h"
@@ -16,7 +19,7 @@ index 1b579bf9e5..c350bb4f48 100644
  // TODO(b/201538792): resolve conflict between mini_chromium and base functions.
  #ifdef LogMessage
  #define LOG_MESSAGE_DEFINED
-@@ -188,6 +189,12 @@ class SignalHandler {
+@@ -190,6 +191,12 @@ class SignalHandler {
    }
    bool SendEvergreenInfo(EvergreenInfo evergreen_info) {
      evergreen_info_ = evergreen_info;
@@ -29,3 +32,6 @@ index 1b579bf9e5..c350bb4f48 100644
      return SendEvergreenInfoImpl();
    }
  
+-- 
+2.25.1
+
