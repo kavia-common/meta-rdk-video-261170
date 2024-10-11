@@ -1,0 +1,60 @@
+From 8b5f7fa60ea7c9002d92ddd8e056e5809606c50a Mon Sep 17 00:00:00 2001
+From: Adrian Muzyka <adrian.muzyka@consult.red>
+Date: Mon, 23 Sep 2024 12:20:18 +0000
+Subject: [PATCH] RDK-51273 Add IAnalytics interface R2
+
+---
+ interfaces/IAnalytics.h | 27 +++++++++++++++++++++++++++
+ interfaces/Ids.h        |  2 ++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 interfaces/IAnalytics.h
+
+diff --git a/interfaces/IAnalytics.h b/interfaces/IAnalytics.h
+new file mode 100644
+index 0000000..19f5a3a
+--- /dev/null
++++ b/interfaces/IAnalytics.h
+@@ -0,0 +1,27 @@
++#pragma once
++
++#include "Module.h"
++
++// @stubgen:include <com/IRPCIterator.h>
++
++namespace WPEFramework {
++namespace Exchange {
++
++    struct EXTERNAL IAnalytics : virtual public Core::IUnknown {
++        enum { ID = ID_ANALYTICS };
++
++        virtual ~IAnalytics() override = default;
++
++        virtual uint32_t SendEvent(const string& eventName /* @in */,
++                                   const string& eventVersion /* @in */,
++                                   const string& eventSource /* @in */,
++                                   const string& eventSourceVersion /* @in */,
++                                   RPC::IStringIterator* const& cetList /* @in */,
++                                   const uint64_t& epochTimestamp /* @in */,
++                                   const uint64_t& uptimeTimestamp /* @in */,
++                                   const string& eventPayload /* @in */ ) = 0;
++        virtual uint32_t SetSessionId(const string& id /* @in */) = 0;
++        virtual uint32_t SetTimeReady() = 0;
++    };
++}
++}
+diff --git a/interfaces/Ids.h b/interfaces/Ids.h
+index 6ae5788..4ee24a6 100644
+--- a/interfaces/Ids.h
++++ b/interfaces/Ids.h
+@@ -300,6 +300,8 @@ namespace Exchange {
+         ID_BROWSER_SCRIPTING,
+         ID_BROWSER_COOKIEJAR,
+         ID_BROWSER_COOKIEJAR_NOTIFICATION,
++
++        ID_ANALYTICS,
+     };
+ }
+ }
+-- 
+2.43.0
+

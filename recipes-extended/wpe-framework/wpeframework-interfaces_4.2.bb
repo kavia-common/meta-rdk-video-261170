@@ -36,6 +36,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r4.2/0001-RDKV-48604-User-Settings-Thunder-Plugin.patch \
            file://0001-RDKTV-31830-add-json-tags.patch \
            file://0001-DELIA-66115-ScopeType-enum-case-371.patch \
+           file://r4.2/0001-RDK-51273-Add-IAnalytics-interface.patch \
            "
 
 SRC_URI_append_kirkstone = " file://r4.2/kirkstone_version_r4.patch"
