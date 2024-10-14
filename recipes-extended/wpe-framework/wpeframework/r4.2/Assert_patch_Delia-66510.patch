@@ -1,0 +1,38 @@
+##########################################
+From: Thamim Razith Abbas Ali
+Date:  Tue, 03 Jul 2024 05:39:47 +0000
+Subject: [PATCH] Enable_Trace_And_ASSERT_VERBOSE_in_wpeframework_R4.patch
+DELIA-65282: Update the tracing and syslog prints to be appropriate
+
+Source: COMCAST
+Upstream-Status: Pending
+Signed-off-by: Thamim Razith Abbas Ali <tabbas651@cable.comcast.com>
+#########################################
+diff --git a/Source/core/Trace.h b/Source/core/Trace.h
+index c235efc0..69ea8bbe 100644
+--- a/Source/core/Trace.h
++++ b/Source/core/Trace.h
+@@ -178,7 +177,7 @@ namespace WPEFramework {
+
+ #define VERIFY(expr) ASSERT(expr)
+ #else
+-#define ASSERT(x)
++#define ASSERT(x) (void)(x)
+
+ #define VERIFY(expr)                                                                                                   \
+     do { 
+diff --git a/Source/com/Administrator.cpp b/Source/com/Administrator.cpp
+index 6fa2cde5..7c1d7e92 100644
+--- a/Source/com/Administrator.cpp
++++ b/Source/com/Administrator.cpp
+@@ -300,8 +300,10 @@ namespace RPC {
+                     }
+                 } while ((loop->Decrement()) && (result == Core::ERROR_NONE));
+
++#ifdef __DEBUG__
+                 ASSERT (loop->Flushed() == true);
+
++#endif
+                 loop++;
+             }
+             _channelReferenceMap.erase(remotes);

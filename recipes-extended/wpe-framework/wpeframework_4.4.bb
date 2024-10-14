@@ -31,7 +31,7 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/0003-OCDM-increase-RPC-comm-timeout.patch \
             file://r4.2/1011-WebSocket-CornerCase-BugFix-PR1632.patch \
             file://r4.2/wpeframework_added_optimization_flag_improvement.patch \
-            file://r4.2/Enable_Trace_And_ASSERT_VERBOSE_in_wpeframework_R4.patch \
+            file://r4.2/Assert_patch_Delia-66510.patch \
             file://r4.4/LLAMA-2254_fix_netlink_buffer_size_error.patch \
             file://r4.4/R4.3.2_Wait_for_Open_in_Communication_Channel.patch \
             file://r4.4/1001-Disable-MessageDispatcher-Enable-stderr.patch \
@@ -45,7 +45,6 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.4/RDKTV-16992-Added_timeout-and-synchronisation-when-stopping-containers.patch \
             file://r4.4/Fix_DeadLock_In_PluginServer_Closed.patch \
             file://r4.4/WorkerPool_Increase.patch \
-            file://r4.2/Enable_Trace_To_print_backtrace.patch \
             file://r4.4/0001-WPEFramework-Regex-Removal-r4.4.1.patch \
             file://r4.4/0002_Add_INSTALLATION_as_Subsystem.patch \
             file://r4.4/JSON_Parsing_Escape_Sequence.patch \

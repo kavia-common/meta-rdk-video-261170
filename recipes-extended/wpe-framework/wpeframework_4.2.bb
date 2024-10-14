@@ -35,7 +35,7 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/1011-WebSocket-CornerCase-BugFix-PR1632.patch \
             file://r4.2/activationevent.patch \
             file://r4.2/wpeframework_added_optimization_flag_improvement.patch \
-            file://r4.2/Enable_Trace_And_ASSERT_VERBOSE_in_wpeframework_R4.patch \
+            file://r4.2/Assert_patch_Delia-66510.patch \
             file://r4.2/LLAMA-2254_fix_netlink_buffer_size_error.patch \
             file://r4.2/R4.3.2_Wait_for_Open_in_Communication_Channel.patch \
             file://r4.2/RDKTV-24021.patch \
@@ -55,7 +55,6 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/RDKTV-16992-Added_timeout-and-synchronisation-when-stopping-containers.patch \
             file://r4.2/0001-Wpeframework-build-failure.patch \
             file://r4.2/Fix_DeadLock_In_PluginServer_Closed.patch \
-            file://r4.2/Enable_Trace_To_print_backtrace.patch \
             file://r4.2/crash_debug_callstack_R4_2.patch \
             file://r4.2/0001-Refernce-counted-Library-COMRPC-objects.patch \
             file://r4.2/0002-wpeframework-R4.1-process-container-compilation-fix.patch \
