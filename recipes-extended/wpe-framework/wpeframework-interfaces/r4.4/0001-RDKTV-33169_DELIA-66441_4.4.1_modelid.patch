@@ -1,0 +1,52 @@
+diff --git a/jsonrpc/DeviceInfo.json b/jsonrpc/DeviceInfo.json
+index c0519fc..2051338 100644
+--- a/jsonrpc/DeviceInfo.json
+--- a/jsonrpc/DeviceInfo.json
++++ b/jsonrpc/DeviceInfo.json
+@@ -343,6 +343,7 @@
+     "make": {
+       "type": "string",
+       "enum": [
++        "westinghouse",
+         "platco",
+         "llama",
+         "hisense",
+@@ -355,7 +356,9 @@
+         "pace",
+         "samsung",
+         "technicolor",
+-        "Amlogic_Inc"
++        "Amlogic_Inc",
++        "TPV",
++        "WNC"
+       ],
+       "description": "Device manufacturer",
+       "example": "pace"
+@@ -389,7 +392,17 @@
+         "PX051AEI",
+         "PXD01ANI",
+         "SX022AN",
+-        "TX061AEI"
++        "TX061AEI",
++        "XUSHTC11MWR",
++        "XUSPTC11MWR",
++        "XUSHTB11MWR",
++        "WNXI11AEI",
++        "COESST11AEI",
++        "SKTL11MEIFT",
++        "SKTL21MEI",
++        "SKLB11MEI",
++        "PITU11MWR",
++        "HSTP12MWR"
+       ],
+       "description": "Device model number or SKU",
+       "example": "PX051AEI"
+@@ -397,6 +410,7 @@
+     "yocto": {
+       "type": "string",
+       "enum": [
++        "kirkstone",
+         "dunfell",
+         "morty",
+         "daisy"
+
