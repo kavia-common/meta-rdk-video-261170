@@ -4,13 +4,13 @@ Index: git/interfaces/Ids.h
 +++ git/interfaces/Ids.h
 @@ -369,7 +369,9 @@ namespace Exchange {
          ID_AIRPLAY_NOTIFICATION                      = ID_AIRPLAY +1,
-
+ 
          ID_AIRPLAYDAEMON                             = ID_AIRPLAY +2,
 -        ID_AIRPLAYDAEMON_NOTIFICATION                = ID_AIRPLAY +3
 +        ID_AIRPLAYDAEMON_NOTIFICATION                = ID_AIRPLAY +3,
 +        ID_HOMEKITTV                                 = ID_AIRPLAY +4,
 +        ID_HOMEKITTV_NOTIFICATION                    = ID_AIRPLAY +5
-
+ 
      };
  }
 Index: git/interfaces/IHomeKitTV.h
@@ -55,8 +55,8 @@ Index: git/interfaces/IHomeKitTV.h
 +            virtual void FactoryReset() = 0;
 +            virtual uint32_t requestAppLaunch(const string& origin, const string& reason, string& result /* @out */) = 0;
 +	    virtual uint32_t setCurrentInputSource(const string& inputsource /* @in */, string& response /* @out */) = 0;
-+	        virtual bool getEnabledStatus() = 0;
-+	        virtual bool getConnectionStatus() = 0;
++            virtual void getEnabledStatus(bool& result /* @out */) = 0;
++	        virtual void getConnectionStatus(bool& result /* @out */) = 0;
 +	    virtual uint32_t setAppContainerIPAddress(const string& ipaddress) = 0;
 +        };
 +    }
@@ -98,65 +98,15 @@ Index: git/jsonrpc/HomeKitTV.json
 +                "started",
 +                "stopped"
 +            ]
-+        }
++        },
++	"success": {
++		"summary": "Legacy parameter (always true)",
++		"type": "boolean",
++		"default": true,
++		"example": true
++	}		
 +    },
 +    "properties": {
-+        "getEnabledStatus": {
-+            "summary": "Airplay On/Off",
-+            "readonly": true,
-+            "params": {
-+                "type": "object",
-+                "properties": {
-+                    "enabled": {
-+                        "type": "boolean",
-+                        "example": true
-+                    },
-+                    "success": {
-+                        "type": "boolean",
-+                        "example": true,
-+                        "description": "Indicates whether the request succeeded."
-+                    }
-+                },
-+                "required": [
-+                    "success",
-+                    "enabled"
-+                ]
-+            },
-+            "errors": [
-+                {
-+                    "description": "General error",
-+                    "$ref": "#/common/errors/general"
-+                }
-+            ]
-+        },
-+        "getConnectionStatus": {
-+            "summary": "Request whether the AirPlay capable Apple companion device is paired (true) or unpaired (false) with this HomeKit Television Accessory device.",
-+            "readonly": true,
-+            "params": {
-+                "type": "object",
-+                "properties": {
-+                    "paired": {
-+                        "type": "boolean",
-+                        "example": true
-+                    },
-+                    "success": {
-+                        "type": "boolean",
-+                        "example": true,
-+                        "description": "Indicates whether the request succeeded."
-+                    }
-+                },
-+                "required": [
-+                    "success",
-+                    "paired"
-+                ]
-+            },
-+            "errors": [
-+                {
-+                    "description": "General error",
-+                    "$ref": "#/common/errors/general"
-+                }
-+            ]
-+        },
 +	"setAppContainerIPAddress": {
 +		"summary": "Set the Airplay Application containers IP address to Daemon side",
 +		"params": {
@@ -219,6 +169,56 @@ Index: git/jsonrpc/HomeKitTV.json
 +                }
 +            ]
 +        },
++	"getEnabledStatus": {
++		"summary": "Return the status of Airplay On/Off",
++		"result": {
++			"type": "object",
++			"properties":{
++				"enabled": {
++					"type": "boolean",
++					"example": true
++				},
++				"success": {
++					"$ref": "#/definitions/success"
++				}
++			},
++			"required": [
++				"enabled",
++				"success"
++			]
++		},
++		"errors": [
++			{
++				"description": "General error",
++				"$ref": "#/common/errors/general"
++			}
++		]
++	},
++	"getConnectionStatus": {
++		"summary": "Request whether the AirPlay capable Apple companion device is paired (true) or unpaired (false) with this HomeKit Television Accessory device.",
++		"result": {
++			"type": "object",
++			"properties":{
++				"paired": {
++					"type": "boolean",
++					"example": true
++				},
++				"success": {
++					"$ref": "#/definitions/success"
++				}
++			},
++			"required": [
++				"paired",
++				"success"
++			]
++		},
++		"errors": [
++			{
++				"description": "General error",
++				"$ref": "#/common/errors/general"
++			}
++		]
++	},		
 +	"requestAppLaunch": {
 +		"summary": "Requests Airplay Daemon to launch specific page of Airplay App",
 +		"params": {
