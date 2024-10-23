@@ -198,6 +198,8 @@ do_install_append () {
         cp ${RECIPE_SYSROOT}/usr/lib/libhiredis*so* ${D}/additional_libs
         #gst check libraries
         cp ${RECIPE_SYSROOT}/usr/lib/libgstcheck*so* ${D}/additional_libs
+	#tinyxml2 library
+	cp ${RECIPE_SYSROOT}/usr/lib/libtinyxml2*so* ${D}/additional_libs
         #waymetric app
         if ${@bb.utils.contains('DISTRO_FEATURES', 'enable_firebolt_compliance_tdk', 'true', 'false', d)}; then
             cp ${RECIPE_SYSROOT}/usr/lib/waymetric ${D}/additional_bins
