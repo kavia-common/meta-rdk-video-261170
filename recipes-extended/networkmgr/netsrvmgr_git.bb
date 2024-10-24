@@ -133,6 +133,7 @@ do_install_append() {
             install -m 0755 ${S}/pni_controller.sh ${D}${base_libdir}/rdk/
             install -m 0755 ${S}/wifi_addr_reset.sh ${D}${base_libdir}/rdk/
             install -m 0755 ${S}/triggerDhcpLease.sh ${D}${base_libdir}/rdk/
+            install -m 0755 ${S}/get_wifi_channel_utilization.sh ${D}${base_libdir}/rdk/
         fi
 
 }
@@ -156,6 +157,7 @@ FILES_${PN} += "${sysconfdir}/netsrvmgr_Telemetry_LoggingParams.json"
 FILES_${PN} += "${systemd_unitdir}/system/netsrvmgr.service"
 FILES_${PN} += "${base_libdir}/rdk/wifi_addr_reset.sh"
 FILES_${PN} += "${base_libdir}/rdk/triggerDhcpLease.sh"
+FILES_${PN} += "${base_libdir}/rdk/get_wifi_channel_utilization.sh"
 
 SYSTEMD_SERVICE_${PN}-single-interface-service += "udhcpc_interface@.service"
 SYSTEMD_AUTO_ENABLE_${PN}-single-interface-service = "disable"
