@@ -55,7 +55,6 @@ SRC_URI += "file://r4.2/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.2/RDKTV-16992-Added_timeout-and-synchronisation-when-stopping-containers.patch \
             file://r4.2/0001-Wpeframework-build-failure.patch \
             file://r4.2/Fix_DeadLock_In_PluginServer_Closed.patch \
-            file://r4.2/crash_debug_callstack_R4_2.patch \
             file://r4.2/0001-Refernce-counted-Library-COMRPC-objects.patch \
             file://r4.2/0002-wpeframework-R4.1-process-container-compilation-fix.patch \
             file://r4.2/0001-Update-SocketServer.h-1619.patch \
