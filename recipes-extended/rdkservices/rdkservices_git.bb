@@ -34,8 +34,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            file://0001-DELIA-66306-Fix-idle-connection.patch \
           "
 
-# Dec 05, 2024
-SRCREV = "5717c7ca52a8ac7ecbcbab8702ca492eff31de26"
+# Dec 09, 2024
+SRCREV = "8ce8da8dd56192e311369d8285fdcd4708325a66"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
@@ -77,7 +77,7 @@ PACKAGECONFIG ?= " \
     activitymonitor avinput continuewatching datacapture devicediagnostics \
     displaysettings framerate hdcpprofile hdmicec hdmiinput loggingpreferences \
     screencapture securityagent stateobserver \
-    systemservices timer userpreferences warehouse monitor locationsync texttospeech persistent_store sharedstorage airplayservice messenger systemmode \
+    systemservices timer userpreferences warehouse monitor locationsync texttospeech persistent_store sharedstorage airplayservice messenger systemmode migrationpreparer \
     ${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', 'bluetoothcontrol', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'opencdm',              'opencdmi', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'playready_nexus_svp',  'opencdmi_prnx_svp', '', d)} \
@@ -193,6 +193,7 @@ PACKAGECONFIG[usersettings]         = "-DPLUGIN_USERSETTINGS=ON,-DPLUGIN_USERSET
 PACKAGECONFIG[analytics]            = "-DPLUGIN_ANALYTICS=ON -DPLUGIN_ANALYTICS_SIFT_BACKEND=ON,-DPLUGIN_ANALYTICS=OFF,curl,curl"
 PACKAGECONFIG[rialtoservermanager]  = "-DPLUGIN_RIALTOSERVERMANAGER=ON,-DPLUGIN_RIALTOSERVERMANAGER=OFF,rialto,"
 PACKAGECONFIG[systemmode]           = "-DPLUGIN_SYSTEMMODE=ON,-DPLUGIN_SYSTEMMODE=OFF,"
+PACKAGECONFIG[migrationpreparer]    = "-DPLUGIN_MIGRATIONPREPARER=ON,-DPLUGIN_MIGRATIONPREPARER=OFF,"
 # ----------------------------------------------------------------------------
 
 MONITOR_PLUGIN_ARGS                ?= " \
