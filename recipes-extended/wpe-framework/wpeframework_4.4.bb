@@ -55,6 +55,7 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.4/0001-Update-SocketServer.h-1619.patch \
             file://r4.4/Use_Legact_Alt_Based_On_ThunderTools_R4.4.3.patch \
             file://r4.4/1003-Remove-Recursive-Function-From-SmartLinkType.patch \
+            file://r4.4/PR-1785-Reduce_scope_of_adminlock.patch \
            "
 
 inherit systemd update-rc.d python3native add-version
