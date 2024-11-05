@@ -79,11 +79,6 @@ CXXFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAF
 
 LDFLAGS=" -lrt -lpthread -lstdc++ -lsqlite3 -lcurl -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lz -lpthread -larchive -ljansson -ldbus-1 -luuid -lIARMBus -lds -lnopoll -lssl -lcrypto -lsystemd -ldshalcli -lrfcapi -lrdkversion -lsecure_wrapper -lxr-voice-sdk"
 
-# Default to STB Platform
-PLATFORM ??= "STB"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('PLATFORM', 'STB', ' -DPLATFORM_STB=ON', '', d)}"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('PLATFORM', 'TV', ' -DPLATFORM_TV=ON', '', d)}"
-
 # Default to HDMI / CEC discovery for IRDB
 # Options: NONE / HDMI / CEC / ALL
 IRDB_DISCOVERY_DEFAULT = "ALL"
