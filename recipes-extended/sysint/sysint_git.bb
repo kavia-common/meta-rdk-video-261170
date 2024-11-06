@@ -126,16 +126,30 @@ do_install() {
 	install -d ${D}${systemd_unitdir}/system ${D}${sysconfdir}
 
         if [ "${ENABLE_MAINTENANCE}" = "false" ]; then
-	       install -m 0644 ${S}/../systemd_units/dcm-log.service ${D}${systemd_unitdir}/system
+            install -m 0644 ${S}/../systemd_units/dcm-log.service ${D}${systemd_unitdir}/system
 
-               if ${@bb.utils.contains('DISTRO_FEATURES', 'syslog-ng', 'true', 'false', d)}; then
-                   install -D -m 0644 ${S}/../systemd_units/after_syslog-ng.conf ${D}${systemd_unitdir}/system/dcm-log.service.d/dcm-log.conf
-               else
-                   install -D -m 0644 ${S}/../systemd_units/after_dumplog.conf ${D}${systemd_unitdir}/system/dcm-log.service.d/dcm-log.conf
-               fi
+            if ${@bb.utils.contains('DISTRO_FEATURES', 'syslog-ng', 'true', 'false', d)}; then
+                install -D -m 0644 ${S}/../systemd_units/after_syslog-ng.conf ${D}${systemd_unitdir}/system/dcm-log.service.d/dcm-log.conf
+            else
+                install -D -m 0644 ${S}/../systemd_units/after_dumplog.conf ${D}${systemd_unitdir}/system/dcm-log.service.d/dcm-log.conf
+            fi
 
-               install -m 0644 ${S}/../systemd_units/rfc-config.service ${D}${systemd_unitdir}/system
-	       install -m 0644 ${S}/../systemd_units/swupdate.service ${D}${systemd_unitdir}/system
+            install -m 0644 ${S}/../systemd_units/rfc-config.service ${D}${systemd_unitdir}/system
+            install -m 0644 ${S}/../systemd_units/swupdate.service ${D}${systemd_unitdir}/system
+
+            rm -rf ${D}${base_libdir}/rdk/StartDCM_maintaince.sh
+            rm -rf ${D}${base_libdir}/rdk/DCMscript_maintaince.sh
+        else
+            rm -rf ${D}${base_libdir}/rdk/StartDCM.sh
+            rm -rf ${D}${base_libdir}/rdk/DCMscript.sh
+
+            mv ${D}${base_libdir}/rdk/StartDCM_maintaince.sh ${D}${base_libdir}/rdk/StartDCM.sh
+            mv ${D}${base_libdir}/rdk/DCMscript_maintaince.sh ${D}${base_libdir}/rdk/DCMscript.sh
+
+            install -m 0644 ${S}/../systemd_units/dcm.service ${D}${systemd_unitdir}/system
+            if ${@bb.utils.contains('DISTRO_FEATURES', 'whoami_enabled', 'true', 'false', d)}; then
+                install -m 0644 ${S}/../systemd_units/dcm.path ${D}${systemd_unitdir}/system
+            fi
         fi
 	install -m 0644 ${S}/../systemd_units/log-rdk-start.service ${D}${systemd_unitdir}/system
 	install -m 0644 ${S}/../systemd_units/previous-log-backup.service ${D}${systemd_unitdir}/system
@@ -448,12 +462,10 @@ do_install_append_rdktv() {
 }
 
 SYSTEMD_SERVICE_${PN} = "hosts.service"
-SYSTEMD_SERVICE_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_maintenance_manager', '', 'dcm-log.service',d)}"
-SYSTEMD_SERVICE_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_maintenance_manager', '', 'rfc-config.service',d)}"
+SYSTEMD_SERVICE_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_maintenance_manager', bb.utils.contains('DISTRO_FEATURES', 'whoami_enabled', 'dcm.path', 'dcm.service', d), 'dcm-log.service rfc-config.service swupdate.service', d)}"
 SYSTEMD_SERVICE_${PN} += "log-rdk-start.service"
 SYSTEMD_SERVICE_${PN} += "build-time-setter.service"
 SYSTEMD_SERVICE_${PN} += "previous-log-backup.service"
-SYSTEMD_SERVICE_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_maintenance_manager', '', 'swupdate.service',d)}"
 SYSTEMD_SERVICE_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'syslog-ng', '', 'dump-log.timer',d)}"
 SYSTEMD_SERVICE_${PN} += "vitalprocess-info.timer"
 SYSTEMD_SERVICE_${PN} += "scheduled-reboot.service"
