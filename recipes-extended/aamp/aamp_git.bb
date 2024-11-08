@@ -19,6 +19,8 @@ NO_RECOMMENDATIONS = "1"
 AAMP_RELEASE_TAG_NAME ?= "6.12.1.0"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk' , '-DENABLE_PTS_RESTAMP=1', '', d)}"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk skyxione-alpaca-it sky-llama-it' , '-DENABLE_USE_SINGLE_PIPELINE=1', '', d)}"
+# LLAMA-15922: Temporary fix for subtitles on Foxtel
+CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-alpaca-foxtel sky-llama-foxtel' , '-DDISABLE_MEDIA_PROCESSOR=1', '', d)}"
 
 SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/aamp;protocol=${CMF_GIT_PROTOCOL};branch=${AAMP_RELEASE_TAG_NAME};nobranch=1;name=aamp"
 
