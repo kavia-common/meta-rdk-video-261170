@@ -6,6 +6,7 @@ EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', '', ' -D
 EXTRA_OECMAKE += "${@bb.utils.contains('DISTRO_FEATURES', 'systemd', ' -DCMAKE_SYSTEMD_JOURNAL=1', '', d)}"
 EXTRA_OECMAKE += " -DCMAKE_BUILD_TYPE=Debug"
 EXTRA_OECMAKE += " -DCMAKE_AAMP_RFC_REQUIRED=1"
+EXTRA_OECMAKE += " -DCMAKE_INBUILT_AAMP_DEPENDENCIES=1"
 
 EXTRA_OECMAKE_remove_rpi = "${@bb.utils.contains('DISTRO_FEATURES', 'webkit', '-DCMAKE_QT5WEBKIT_JSBINDINGS=1', '', d)}"
 
