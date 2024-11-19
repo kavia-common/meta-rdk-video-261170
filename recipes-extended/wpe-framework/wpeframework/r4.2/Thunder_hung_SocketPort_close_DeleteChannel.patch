@@ -1,0 +1,23 @@
+##########################################
+From: Thamim Razith 
+Date: Tue, 19 Nov 2024 01:41:28 +0000
+Subject: [PATCH] Thunder_hung_SocketPort_close_Delete_channel.patch
+Source: Metro
+Upstream-Status: Backport
+Signed-off-by: Thamim Razith <tabbas651@cable.comcast.com>
+##########################################
+diff --git a/Source/websocket/WebSocketLink.h b/Source/websocket/WebSocketLink.h
+index 581e822c..359d23b7 100644
+--- a/Source/websocket/WebSocketLink.h
++++ b/Source/websocket/WebSocketLink.h
+@@ -390,7 +390,9 @@ PUSH_WARNING(DISABLE_WARNING_THIS_IN_MEMBER_INITIALIZER_LIST)
+             {
+             }
+ POP_WARNING()
+-            ~HandlerType() override = default;
++            ~HandlerType() override {
++                ACTUALLINK::Close(Core::infinite);
++            }
+
+         public:
+             bool IsOpen() const
