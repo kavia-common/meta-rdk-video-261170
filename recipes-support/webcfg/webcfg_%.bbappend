@@ -20,7 +20,6 @@ do_install_append_hybrid() {
     then
       install -d ${D}/etc
       install -d ${D}${systemd_unitdir}/system
-      install -m 0644 ${WORKDIR}/partners_defaults_webcfg_video.json ${D}/etc
       install -m 0644 ${WORKDIR}/webconfig.service ${D}${systemd_unitdir}/system
       (${PYTHON} ${WORKDIR}/metadata_parser.py ${WORKDIR}/webconfig_video_metadata.json ${D}/etc/webconfig.properties ${MACHINE})
     fi
@@ -31,14 +30,12 @@ do_install_append_client() {
     then
       install -d ${D}/etc
       install -d ${D}${systemd_unitdir}/system
-      install -m 0644 ${WORKDIR}/partners_defaults_webcfg_video.json ${D}/etc
       install -m 0644 ${WORKDIR}/webconfig.service ${D}${systemd_unitdir}/system
       (${PYTHON} ${WORKDIR}/metadata_parser.py ${WORKDIR}/webconfig_video_metadata.json ${D}/etc/webconfig.properties ${MACHINE})
     fi
 }
 
 FILES_${PN} += "/etc/webconfig.properties"
-FILES_${PN} += "/etc/partners_defaults_webcfg_video.json"
 FILES_${PN} += "${systemd_unitdir}/system/webconfig.service"
 SYSTEMD_SERVICE_${PN} = "webconfig.service"
 SYSTEMD_AUTO_ENABLE_${PN} = "enable"
