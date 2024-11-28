@@ -15,7 +15,7 @@ LOGROTATE_ROTATION_MEM_telemetry2="3"
 
 DEPENDS += " webconfig-framework mountutils libsyswrapper rdkconfig"
 
-CFLAGS += " -DENABLE_RDKV_SUPPORT -DENABLE_PS_PROCESS_SEARCH -DFEATURE_SUPPORT_WEBCONFIG -DPRIVACYMODES_CONTROL"
+CFLAGS += " -DENABLE_RDKV_SUPPORT -DENABLE_PS_PROCESS_SEARCH -DFEATURE_SUPPORT_WEBCONFIG "
 CFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'whoami_enabled', '-DWHOAMI_ENABLED', '', d)}"
 CFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'use_serialized_mfg',  ' -DUSE_SERIALIZED_MANUFACTURER_NAME' , '', d)}"
 
@@ -36,3 +36,12 @@ SYSTEMD_SERVICE_${PN} += "telemetry2_0.path"
 SYSTEMD_SERVICE_${PN} += "telemetry2_0.service"
 EXTRA_OECONF += " --enable-mountutils"
 EXTRA_OECONF_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'gtestapp', ' --enable-gtestapp', '', d)}"
+
+FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
+SRC_URI += " file://rdkservices_privacyutils.c "
+do_configure_append() {
+    mv -f ${WORKDIR}/rdkservices_privacyutils.c ${S}/source/privacycontrol/rdkservices_privacyutils.c
+}
+
+#set the privaceymode config to enable privacy settings
+EXTRA_OECONF_append = " --enable-privacycontrol"
