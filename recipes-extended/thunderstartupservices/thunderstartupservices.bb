@@ -43,6 +43,7 @@ SERVICES_COMMON = "\
     wpeframework-wifi.service \
     wpeframework-xcast.service \
     wpeframework-networkmanager.service \
+    wpeframework-usersettings.service \
     "
 
 do_install() {
