@@ -1,20 +1,20 @@
-From 5ad215032110e0c6fb64fb2fc04fcfffc116d3dd Mon Sep 17 00:00:00 2001
+From bc38dd3a96c9982d287a5d463614d800e50ee609 Mon Sep 17 00:00:00 2001
 From: Adrian Muzyka <adrian.muzyka@consult.red>
-Date: Tue, 24 Sep 2024 17:02:16 +0000
-Subject: [PATCH] RDK-51273 Add IAnalytics interface
+Date: Wed, 30 Oct 2024 10:22:07 +0000
+Subject: [PATCH] RDK-51273: Add IAnalytics interface
 
 ---
- interfaces/IAnalytics.h | 27 +++++++++++++++++++++++++++
+ interfaces/IAnalytics.h | 39 +++++++++++++++++++++++++++++++++++++++
  interfaces/Ids.h        |  4 +++-
- 2 files changed, 30 insertions(+), 1 deletion(-)
+ 2 files changed, 42 insertions(+), 1 deletion(-)
  create mode 100644 interfaces/IAnalytics.h
 
 diff --git a/interfaces/IAnalytics.h b/interfaces/IAnalytics.h
 new file mode 100644
-index 0000000..f4f489f
+index 0000000..c33d8e0
 --- /dev/null
 +++ b/interfaces/IAnalytics.h
-@@ -0,0 +1,27 @@
+@@ -0,0 +1,39 @@
 +#pragma once
 +
 +#include "Module.h"
@@ -23,27 +23,39 @@ index 0000000..f4f489f
 +
 +namespace WPEFramework {
 +namespace Exchange {
-+
++    // @json 1.0.0
 +    struct EXTERNAL IAnalytics : virtual public Core::IUnknown {
 +        enum { ID = ID_ANALYTICS };
 +
 +        virtual ~IAnalytics() override = default;
 +
-+        virtual uint32_t SendEvent(const string& eventName /* @in */,
-+                                   const string& eventVersion /* @in */,
-+                                   const string& eventSource /* @in */,
-+                                   const string& eventSourceVersion /* @in */,
-+                                   RPC::IStringIterator* const& cetList /* @in */,
-+                                   const uint64_t& epochTimestamp /* @in */,
-+                                   const uint64_t& uptimeTimestamp /* @in */,
-+                                   const string& eventPayload /* @in */ ) = 0;
-+        virtual uint32_t SetSessionId(const string& id /* @in */) = 0;
-+        virtual uint32_t SetTimeReady() = 0;
++        using IStringIterator = RPC::IIteratorType<string, RPC::ID_STRINGITERATOR>;
++
++        
++        // @alt sendEvent
++        // @brief Send an event to the analytics server
++        // @param eventName: Name of the event
++        // @param eventVersion: Version of the event
++        // @param eventSource: Source of the event
++        // @param eventSourceVersion: Version of the event source
++        // @param cetList: List of CETs
++        // @param epochTimestamp: Epoch timestamp of the event
++        // @param uptimeTimestamp: Uptime timestamp of the event
++        // @param eventPayload: Payload of the event
++
++        virtual Core::hresult SendEvent(const string& eventName /* @in @text eventName*/,
++                                   const string& eventVersion /* @in @text eventVersion*/,
++                                   const string& eventSource /* @in @text eventSource*/,
++                                   const string& eventSourceVersion /* @in @text eventSourceVersion*/,
++                                   IStringIterator* const& cetList /* @in @text cetList*/,
++                                   const uint64_t epochTimestamp /* @in @text epochTimestamp*/,
++                                   const uint64_t uptimeTimestamp /* @in @text uptimeTimestamp*/,
++                                   const string& eventPayload /* @in @text eventPayload*/ ) = 0;
 +    };
 +}
 +}
 diff --git a/interfaces/Ids.h b/interfaces/Ids.h
-index 401ffd4..0d639e3 100644
+index 401ffd4..1802f9f 100644
 --- a/interfaces/Ids.h
 +++ b/interfaces/Ids.h
 @@ -374,7 +374,9 @@ namespace Exchange {
@@ -52,7 +64,7 @@ index 401ffd4..0d639e3 100644
          ID_USER_SETTINGS                             = RPC::IDS::ID_EXTERNAL_INTERFACE_OFFSET + 0x4F0,
 -        ID_USER_SETTINGS_NOTIFICATION                = ID_USER_SETTINGS + 1
 +        ID_USER_SETTINGS_NOTIFICATION                = ID_USER_SETTINGS + 1,
-+
++        
 +        ID_ANALYTICS                                 = RPC::IDS::ID_EXTERNAL_INTERFACE_OFFSET + 0x500
      };
  }
