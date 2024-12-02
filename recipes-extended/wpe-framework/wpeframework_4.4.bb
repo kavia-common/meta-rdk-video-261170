@@ -47,6 +47,7 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.4/0001-WPEFramework-Regex-Removal-r4.4.1.patch \
             file://r4.4/0002_Add_INSTALLATION_as_Subsystem.patch \
             file://r4.4/JSON_Parsing_Escape_Sequence.patch \
+            file://r4.4/crash_debug_callstack_R4_4.patch \
             file://r4.4/0001-Refernce-counted-Library-COMRPC-objects.patch \
             file://r4.4/wpeframework_persistentpathchanges.patch \
             file://r4.4/R4.4.1_Process_container_compilation_fix_PR-1376-1386-1441-1650.patch \

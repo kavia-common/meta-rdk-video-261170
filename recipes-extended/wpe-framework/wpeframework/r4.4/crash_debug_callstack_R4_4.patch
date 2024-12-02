@@ -1,5 +1,5 @@
 diff --git a/Source/WPEFramework/PluginHost.cpp b/Source/WPEFramework/PluginHost.cpp
-index 213da58d..fcf151a5 100644
+index 213da58d..66dcd7b5 100644
 --- a/Source/WPEFramework/PluginHost.cpp
 +++ b/Source/WPEFramework/PluginHost.cpp
 @@ -18,6 +18,8 @@
@@ -11,7 +11,15 @@ index 213da58d..fcf151a5 100644
  #include <fstream>
  
  #ifndef __WINDOWS__
-@@ -264,8 +266,9 @@ POP_WARNING()
+@@ -251,6 +253,7 @@ POP_WARNING()
+                 fflush(stderr);
+             }
+             _atExitActive = false;
++            exit(0);
+         }
+ 
+     private:
+@@ -264,8 +267,9 @@ POP_WARNING()
      Core::CriticalSection ExitHandler::_adminLock;
      
      #ifndef __WINDOWS__
@@ -23,7 +31,7 @@ index 213da58d..fcf151a5 100644
      #endif
  
      static string GetDeviceId(PluginHost::Server* dispatcher)
-@@ -300,6 +303,7 @@ POP_WARNING()
+@@ -300,6 +304,7 @@ POP_WARNING()
  
      void ExitDaemonHandler(int signo)
      {
@@ -31,7 +39,7 @@ index 213da58d..fcf151a5 100644
          if (_background) {
              syslog(LOG_NOTICE, "Signal received %d. in process [%d]", signo, getpid());
          } else {
-@@ -327,11 +331,12 @@ POP_WARNING()
+@@ -327,21 +332,64 @@ POP_WARNING()
  
  
              ExitHandler::DumpMetadata();
@@ -46,7 +54,10 @@ index 213da58d..fcf151a5 100644
                  fflush(stderr);
              }
  
-@@ -341,7 +346,49 @@ POP_WARNING()
+-            ExitHandler::StartShutdown();
++            raise(signo);
+         }
+         else if (signo == SIGUSR1) {
              ExitHandler::DumpMetadata();
          }
      }
@@ -55,7 +66,7 @@ index 213da58d..fcf151a5 100644
 +    {
 +        _adminLock.Lock();
 +        struct sigaction sa, current_sa;
- 
++
 +        memset(&current_sa, 0, sizeof(struct sigaction));
 +        sigaction(SIGSEGV, nullptr, &current_sa);
 +        if (ExitDaemonHandler  != current_sa.sa_handler)
@@ -66,14 +77,14 @@ index 213da58d..fcf151a5 100644
 +             sa.sa_handler = ExitDaemonHandler;
 +             sa.sa_flags = 0;
 +             if (_background) {
-+                 syslog(LOG_NOTICE, "Registering ExitDaemonHandler for SIGSEGV");
++                 syslog(LOG_NOTICE, "Registering ExitDaemonHandler = %p for SIGSEGV & Previous Handler = %p", (void*)ExitDaemonHandler, (void*)current_sa.sa_handler);
 +             } else {
-+                 fprintf(stdout, "Registering ExitDaemonHandler for SIGSEGV \n");
++                 fprintf(stdout, "Registering ExitDaemonHandler = %p for SIGSEGV & Previous Handler = %p \n", (void*)ExitDaemonHandler, (void*)current_sa.sa_handler);
 +                 fflush(stdout);
 +             }
 +             sigaction(SIGSEGV, &sa, nullptr);
 +        }
-+
+ 
 +        memset(&current_sa, 0, sizeof(struct sigaction));
 +        sigaction(SIGABRT, nullptr, &current_sa);
 +        if (ExitDaemonHandler  != current_sa.sa_handler)
@@ -84,9 +95,9 @@ index 213da58d..fcf151a5 100644
 +             sa.sa_handler = ExitDaemonHandler;
 +             sa.sa_flags = 0;
 +             if (_background) {
-+                 syslog(LOG_NOTICE, "Registering ExitDaemonHandler for SIGABRT");
++                 syslog(LOG_NOTICE, "Registering ExitDaemonHandler = %p for SIGABRT & Previous Handler = %p", (void*)ExitDaemonHandler, (void*)current_sa.sa_handler);
 +             } else {
-+                 fprintf(stdout, "Registering ExitDaemonHandler for SIGABRT \n");
++                 fprintf(stdout, "Registering ExitDaemonHandler = %p for SIGABRT & Previous Handler = %p \n", (void*)ExitDaemonHandler, (void*)current_sa.sa_handler);
 +                 fflush(stdout);
 +             }
 +             sigaction(SIGABRT, &sa, nullptr);
@@ -96,7 +107,7 @@ index 213da58d..fcf151a5 100644
  #endif
  
      void LoadPlugins(const string& name, PluginHost::Config& config)
-@@ -444,6 +491,7 @@ POP_WARNING()
+@@ -444,6 +492,7 @@ POP_WARNING()
  #endif
  
          ConsoleOptions options(argc, argv);
@@ -105,7 +116,7 @@ index 213da58d..fcf151a5 100644
          if (options.RequestUsage()) {
  #ifndef __WINDOWS__
 diff --git a/Source/WPEFramework/PluginServer.h b/Source/WPEFramework/PluginServer.h
-index 317be4fd..092257a6 100644
+index 317be4fd..b261d8ba 100644
 --- a/Source/WPEFramework/PluginServer.h
 +++ b/Source/WPEFramework/PluginServer.h
 @@ -4464,6 +4464,12 @@ POP_WARNING()
