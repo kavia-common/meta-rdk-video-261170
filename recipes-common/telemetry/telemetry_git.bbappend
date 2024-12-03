@@ -40,7 +40,7 @@ EXTRA_OECONF_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'gtestapp', ' --
 FILESEXTRAPATHS_prepend := "${THISDIR}/files:"
 SRC_URI += " file://rdkservices_privacyutils.c "
 do_configure_append() {
-    mv -f ${WORKDIR}/rdkservices_privacyutils.c ${S}/source/privacycontrol/rdkservices_privacyutils.c
+    cp -af ${WORKDIR}/rdkservices_privacyutils.c ${S}/source/privacycontrol/rdkservices_privacyutils.c
 }
 
 #set the privaceymode config to enable privacy settings
