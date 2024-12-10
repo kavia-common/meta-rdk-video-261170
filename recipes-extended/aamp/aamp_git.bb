@@ -8,13 +8,15 @@ SRCREV_aamp = "${AUTOREV}"
 SRCREV_FORMAT = "aamp"
 
 inherit pkgconfig
-DEPENDS += "curl libdash libxml2 cjson iarmmgrs aampabr aampmetrics wpeframework"
+DEPENDS += "curl libdash libxml2 cjson iarmmgrs wpeframework"
 DEPENDS += "${@bb.utils.contains('DISTRO_FEATURES', 'gstreamer1', 'gstreamer1.0  gstreamer1.0-plugins-base', 'gstreamer gst-plugins-base', d)}"
-RDEPENDS_${PN} += "gst-plugins-rdk-aamp devicesettings"
+DEPENDS +=  "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-ext', '', d)}"
+RDEPENDS_${PN} +=  "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-ext', '', d)}"
+RDEPENDS_${PN} += "devicesettings"
 
 NO_RECOMMENDATIONS = "1"
 
-AAMP_RELEASE_TAG_NAME ?= "6.10.1.0"
+AAMP_RELEASE_TAG_NAME ?= "6.11.1.0"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk' , '-DENABLE_PTS_RESTAMP=1', '', d)}"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk skyxione-alpaca-it sky-llama-it' , '-DENABLE_USE_SINGLE_PIPELINE=1', '', d)}"
 
