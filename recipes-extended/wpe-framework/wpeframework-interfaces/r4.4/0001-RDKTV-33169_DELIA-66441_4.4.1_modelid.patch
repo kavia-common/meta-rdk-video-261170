@@ -1,17 +1,17 @@
 diff --git a/jsonrpc/DeviceInfo.json b/jsonrpc/DeviceInfo.json
-index c0519fc..2051338 100644
---- a/jsonrpc/DeviceInfo.json
+index c0519fc..de12162 100644
 --- a/jsonrpc/DeviceInfo.json
 +++ b/jsonrpc/DeviceInfo.json
-@@ -343,6 +343,7 @@
+@@ -343,6 +343,8 @@
      "make": {
        "type": "string",
        "enum": [
++        "sharp",
 +        "westinghouse",
          "platco",
          "llama",
          "hisense",
-@@ -355,7 +356,9 @@
+@@ -355,7 +357,9 @@
          "pace",
          "samsung",
          "technicolor",
@@ -22,7 +22,7 @@ index c0519fc..2051338 100644
        ],
        "description": "Device manufacturer",
        "example": "pace"
-@@ -389,7 +392,17 @@
+@@ -389,7 +393,18 @@
          "PX051AEI",
          "PXD01ANI",
          "SX022AN",
@@ -37,11 +37,12 @@ index c0519fc..2051338 100644
 +        "SKTL21MEI",
 +        "SKLB11MEI",
 +        "PITU11MWR",
++        "SHUHTS11MEI",
 +        "HSTP12MWR"
        ],
        "description": "Device model number or SKU",
        "example": "PX051AEI"
-@@ -397,6 +410,7 @@
+@@ -397,6 +412,7 @@
      "yocto": {
        "type": "string",
        "enum": [
@@ -49,4 +50,3 @@ index c0519fc..2051338 100644
          "dunfell",
          "morty",
          "daisy"
-
