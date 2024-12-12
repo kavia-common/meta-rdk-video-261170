@@ -92,8 +92,6 @@ do_configure[network] = "1"
 
 do_configure() {
     fetch_aamp aamp AAMP_RELEASE_TAG_NAME
-    fetch_aamp aampabr AAMP_ABR_RELEASE_TAG_NAME
-    fetch_aamp aampmetrics AAMP_METRICS_RELEASE_TAG_NAME
 }
 
 do_compile_prepend() {
@@ -171,8 +169,9 @@ do_install() {
     install -m 0644 ${RDKSOURCEDIR}/aamp_source/drm/helper/*.h ${D}${includedir}/
     install -m 0644 ${RDKSOURCEDIR}/aamp_source/downloader/*.h ${D}${includedir}/
     install -m 0644 ${RDKSOURCEDIR}/aamp_source/closedcaptions/*.h ${D}${includedir}/
-    install -m 0644 ${RDKSOURCEDIR}/aampabr_source/*.h ${D}${includedir}/
-    install -m 0644 ${RDKSOURCEDIR}/aampmetrics_source/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aamp_source/tsb/api/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aamp_source/support/aampmetrics/*.h ${D}${includedir}/
+    install -m 0644 ${RDKSOURCEDIR}/aamp_source/support/aampabr/*.h ${D}${includedir}/
     install -m 0644 ${RDKSOURCEDIR}/devicesettings_source/ds/include/*.hpp ${D}${includedir}/
     install -m 0644 ${RDKSOURCEDIR}/devicesettings_source/ds/*.hpp ${D}${includedir}/
     if [ "${PACKAGE_TYPE}" = "video-restricted" ]; then
