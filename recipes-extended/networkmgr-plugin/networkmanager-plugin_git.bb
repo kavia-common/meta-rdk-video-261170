@@ -14,13 +14,13 @@ NETWORKMANAGER_STUN_PORT ?= "19302"
 NETWORKMANAGER_LOGLEVEL ?= "3"
 
 PR = "r0"
-PV = "0.5.4"
+PV = "0.6.0"
 S = "${WORKDIR}/git"
 
 SRC_URI = "git://github.com/rdkcentral/networkmanager.git;protocol=https;branch=main"
 
-# Nov 29, 2024
-SRCREV = "3c2a1406b22d7cfc8be5397652117c3ba28b120c"
+# Dec 18, 2024
+SRCREV = "457977eb6ce946c36a82aa277917d136a24067b2"
 
 DEPENDS = " openssl rdk-logger zlib boost curl glib-2.0 wpeframework wpeframework-interfaces wpeframework-tools-native ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', ' iarmbus iarmmgrs ', d)} "
 RDEPENDS_${PN} += " wpeframework rdk-logger curl ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', ' iarmbus iarmmgrs ', d)} "
