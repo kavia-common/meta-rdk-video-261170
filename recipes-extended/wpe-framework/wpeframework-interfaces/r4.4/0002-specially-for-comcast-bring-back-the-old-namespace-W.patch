@@ -1,0 +1,29 @@
+From e09b28020f1d21e91b9b2d51ba68c540cdda9df9 Mon Sep 17 00:00:00 2001
+From: Nikita Poltorapavlo <Nikita_Poltorapavlo2@cable.comcast.com>
+Date: Wed, 18 Dec 2024 14:37:35 +0000
+Subject: [PATCH] specially for comcast bring back the old namespace
+ WPEFramework  instead of Thunder
+
+---
+ interfaces/IContentProtection.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/interfaces/IContentProtection.h b/interfaces/IContentProtection.h
+index 78195e2..3e61c73 100644
+--- a/interfaces/IContentProtection.h
++++ b/interfaces/IContentProtection.h
+@@ -21,7 +21,7 @@
+ 
+ #include "Module.h"
+ 
+-namespace Thunder {
++namespace WPEFramework {
+ namespace Exchange {
+ 
+     // @json 1.0.0
+@@ -103,4 +103,4 @@ namespace Exchange {
+     };
+ 
+ } // namespace Exchange
+-} // namespace Thunder
++} // namespace WPEFramework

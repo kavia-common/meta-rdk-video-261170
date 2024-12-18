@@ -34,8 +34,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            file://0001-DELIA-66306-Fix-idle-connection.patch \
           "
 
-# Dec 09, 2024
-SRCREV = "8ce8da8dd56192e311369d8285fdcd4708325a66"
+# Dec 18, 2024
+SRCREV = "e295f24802ccb26e34cfa65f913f3950dba63425"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
@@ -70,7 +70,7 @@ WPEFRAMEWORK_LOCATIONSYNC_URI ?= "http://jsonip.metrological.com/?target=wpe"
 
 # ----------------------------------------------------------------------------
 
-PACKAGECONFIG ?= " \
+PACKAGECONFIG ?= " contentprotection \
     breakpadsupport \
     telemetrysupport \
     ${WPE_SNAPSHOT} \
@@ -194,6 +194,7 @@ PACKAGECONFIG[analytics]            = "-DPLUGIN_ANALYTICS=ON -DPLUGIN_ANALYTICS_
 PACKAGECONFIG[rialtoservermanager]  = "-DPLUGIN_RIALTOSERVERMANAGER=ON,-DPLUGIN_RIALTOSERVERMANAGER=OFF,rialto,"
 PACKAGECONFIG[systemmode]           = "-DPLUGIN_SYSTEMMODE=ON,-DPLUGIN_SYSTEMMODE=OFF,"
 PACKAGECONFIG[migrationpreparer]    = "-DPLUGIN_MIGRATIONPREPARER=ON,-DPLUGIN_MIGRATIONPREPARER=OFF,"
+PACKAGECONFIG[contentprotection]    = "-DPLUGIN_CONTENTPROTECTION=ON,-DPLUGIN_CONTENTPROTECTION=OFF,"
 # ----------------------------------------------------------------------------
 
 MONITOR_PLUGIN_ARGS                ?= " \
