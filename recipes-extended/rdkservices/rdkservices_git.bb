@@ -34,8 +34,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            file://0001-DELIA-66306-Fix-idle-connection.patch \
           "
 
-# Dec 18, 2024
-SRCREV = "a79f4a6f739c3f6fd1caa519020c24968e497be1"
+# Dec 19, 2024
+SRCREV = "603cf746c6dd588b1e48cdd539d249d32bde0bd1"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
