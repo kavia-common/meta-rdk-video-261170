@@ -37,6 +37,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r4.4/0001-RDKTV-33169_DELIA-66441_4.4.1_modelid.patch \
            file://r4.4/0001-Rdk-52316-390.patch \
            file://r4.4/0002-specially-for-comcast-bring-back-the-old-namespace-W.patch \
+           file://r4.4/0001-RDK-53913_Make-XCast-thunder-plugin-as-OutOfProcess.patch \
            "
 #
 # Oct 17, 2023
