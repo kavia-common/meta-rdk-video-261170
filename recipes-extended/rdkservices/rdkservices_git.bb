@@ -29,14 +29,13 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            file://0003-UseJsonDirect.patch \
            ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4','file://0001-Activation-Deactivation-api-performancemetrics.patch','',d)} \
            ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0003-R4.4.1-LocationSync-compilation-error.patch','',d)} \
-           ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0003-R4.4.1-SystemAudioPlayer-compilation-error.patch','',d)} \
            ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0007-R4.4.1_DeviceIdentifcation_activation.patch','',d)} \
            file://0001-DELIA-66306-Fix-idle-connection.patch \
            ${@bb.utils.contains('DISTRO_FEATURES', 'rdkshell_remove_graphics_subsystem','file://0001-rdkshell-remove-graphics-subsystem.patch','',d)} \
           "
 
-# Jan 28, 2025
-SRCREV = "b1a8ad908af10f0877a92254c5d87055db9dd280"
+# Feb 6, 2025
+SRCREV = "23acd5f5afe76d5e59e817bed876c9a4eb4543cb"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
