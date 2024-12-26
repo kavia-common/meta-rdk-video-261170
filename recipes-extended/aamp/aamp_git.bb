@@ -16,7 +16,7 @@ RDEPENDS_${PN} += "devicesettings"
 
 NO_RECOMMENDATIONS = "1"
 
-AAMP_RELEASE_TAG_NAME ?= "6.11.1.0"
+AAMP_RELEASE_TAG_NAME ?= "6.12.1.0"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk' , '-DENABLE_PTS_RESTAMP=1', '', d)}"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk skyxione-alpaca-it sky-llama-it' , '-DENABLE_USE_SINGLE_PIPELINE=1', '', d)}"
 
@@ -45,6 +45,7 @@ PACKAGES = "${PN} ${PN}-dev ${PN}-dbg ${PN}-staticdev"
 
 FILES_${PN} += "${libdir}/lib*.so"
 FILES_${PN} += "${libdir}/aamp-cli"
+FILES_${PN} += "${libdir}/gstTestHarness"
 FILES_${PN} += "${libdir}/aamp/lib*.so"
 FILES_${PN} +="${libdir}/gstreamer-1.0/lib*.so"
 FILES_${PN}-dbg +="${libdir}/gstreamer-1.0/.debug/*"
@@ -52,9 +53,11 @@ FILES_${PN}-staticdev += "${libdir}/lib*.a"
 
 INSANE_SKIP_${PN} = "dev-so"
 
-CXXFLAGS += " -DAAMP_BUILD_INFO=${AAMP_RELEASE_TAG_NAME}" 
+CXXFLAGS += " -DAAMP_BUILD_INFO=${AAMP_RELEASE_TAG_NAME}"
 
 do_install_append() {
     echo "Installing aamp-cli..."
     install -m755 ${B}/aamp-cli ${D}${libdir}
+    echo "Installing gstTestHarness..."
+    install -m755 ${B}/gstTestHarness ${D}${libdir}
 }
