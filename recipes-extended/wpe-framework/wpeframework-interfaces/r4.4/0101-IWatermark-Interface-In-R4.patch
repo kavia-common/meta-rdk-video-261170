@@ -55,7 +55,7 @@ Index: git/interfaces/IWatermark.h
 +        virtual uint32_t Deinitialize() = 0;
 +        virtual uint32_t Register(INotification* notification) = 0;
 +        virtual uint32_t Unregister(INotification* notification) = 0;
-+        virtual bool ShowWatermark(const bool show) = 0;
++        virtual bool ShowWatermark(const bool show, uint32_t alpha) = 0;
 +        virtual bool CreateWatermark(uint32_t id, uint32_t zorder) = 0;
 +        virtual bool UpdateWatermark(uint32_t id, uint32_t key, uint32_t size) = 0;
 +        virtual bool PersistLoadWatermark(uint32_t id) = 0;
@@ -71,7 +71,7 @@ Index: git/jsonrpc/Watermark.json
 ===================================================================
 --- /dev/null
 +++ git/jsonrpc/Watermark.json
-@@ -0,0 +1,350 @@
+@@ -0,0 +1,371 @@
 +{
 +  "$schema": "interface.schema.json",
 +  "jsonrpc": "2.0",
@@ -99,6 +99,13 @@ Index: git/jsonrpc/Watermark.json
 +    "size": {
 +      "type": "number",
 +      "size": 32
++    },
++    "alpha": {
++      "type": "number",
++      "size": 32
++    },
++    "show": {
++      "type": "boolean"
 +    },
 +    "palettedwatermarkdata": {
 +        "type":"object",
@@ -151,6 +158,20 @@ Index: git/jsonrpc/Watermark.json
 +      "required": [
 +        "id",
 +        "zorder"
++      ]
++    },
++    "showrequest":{
++        "type": "object",
++        "properties": {
++            "show": {
++              "$ref": "#/definitions/show"
++            },
++            "alpha": {
++              "$ref": "#/definitions/alpha"
++            }
++      },
++      "required": [
++        "show"
 +      ]
 +    },
 +    "deleterequest":{
@@ -422,3 +443,4 @@ Index: git/jsonrpc/Watermark.json
 +  }
 +  }
 +}
+
