@@ -113,7 +113,6 @@ EXTRA_OECMAKE_append = "${@bb.utils.contains('BLE_SERVICES', 'true', ' -DBLE_SER
 
 # libevdev is needed for BLE platforms and IR key monitor thread
 DEPENDS_append = " libevdev"
-EXTRA_OECMAKE_append = " -DIR_INPUT_DEVICE_NAME=${IR_INPUT_DEVICE_NAME}"
 
 # Advanced Secure Binding Support
 ASB ??= "false"
