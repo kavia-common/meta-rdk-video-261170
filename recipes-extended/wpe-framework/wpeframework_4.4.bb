@@ -20,6 +20,7 @@ SRC_URI += "file://wpeframework-init \
            file://wpeframework.service.in \
            file://WPEFramework.env \
            file://network_manager_migration.conf \
+           file://thunderHangRecovery.service \
            file://r4.4/Library_version_matched_with_release_tag.patch \
            file://r4.4/Remove_versioning_for_executables.patch \
            file://r4.4/wpeframework_version_r4.4.1.patch \
@@ -60,6 +61,7 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.4/Enable_Thunder_Logging_R4.4.1.patch \
             file://r4.4/Thunder_hung_SocketPort_close_DeleteChannel.patch \
             file://r4.4/0001-PR-1797.patch \
+            file://thunderHangRecovery.patch \
            "
 
 inherit systemd update-rc.d python3native add-version
@@ -172,6 +174,10 @@ do_install_append() {
     install -m 0644 ${WORKDIR}/WPEFramework.env ${D}${sysconfdir}/wpeframework
     install -d ${D}${systemd_unitdir}/system/wpeframework.service.d
     install -m 0644 ${WORKDIR}/network_manager_migration.conf ${D}${systemd_unitdir}/system/wpeframework.service.d
+    install -m 0644 ${WORKDIR}/thunderHangRecovery.service ${D}${systemd_unitdir}/system
+    install -d ${D}${bindir}
+    install -m 0755 ${WORKDIR}/build/thunderHangRecovery ${D}${bindir}
+
 }
 
 do_install_append() {
@@ -181,6 +187,7 @@ do_install_append() {
 }
 
 SYSTEMD_SERVICE_${PN} = "wpeframework.service"
+SYSTEMD_SERVICE_${PN} += "thunderHangRecovery.service"
 
 # ----------------------------------------------------------------------------
 
@@ -192,6 +199,7 @@ FILES_SOLIBSDEV = ""
 FILES_${PN} += "${libdir}/*.so ${datadir}/WPEFramework/* ${PKG_CONFIG_DIR}/*.pc"
 FILES_${PN} += "${includedir}/cdmi.h"
 FILES_${PN} += "${systemd_unitdir}/system/wpeframework.service.d/network_manager_migration.conf"
+FILES_${PN} += "${systemd_unitdir}/system/thunderHangRecovery.service"
 FILES_${PN}-dev += "${libdir}/cmake/*"
 FILES_${PN}-dbg += "${libdir}/wpeframework/proxystubs/.debug/"
 
