@@ -9,7 +9,7 @@ EnvironmentFile=-/etc/wpeframework/WPEFramework.env
 Environment="LD_LIBRARY_PATH=/usr/lib:/media/apps/netflix/usr/lib:/tmp/netflix/usr/lib:/media/apps/libcobalt/usr/lib:/tmp/libcobalt/usr/lib"
 Environment="XDG_RUNTIME_DIR=/tmp"
 Environment="XDG_DATA_HOME=/opt/QT/home"
-Environment="[[ -e /usr/lib/libwayland-egl.so.0 ]] && LD_PRELOAD=/usr/lib/libwayland-client.so.0:/usr/lib/libwayland-egl.so.0"
+Environment="LD_PRELOAD=/usr/lib/libwayland-client.so.0:/usr/lib/libwayland-egl.so.0"
 Environment="RDKSHELL_EASTER_EGG_FILE=/etc/rdkshell_eastereggs.conf"
 ExecStart=-/usr/bin/WPEFramework -b
 ExecStop=/bin/kill $MAINPID
