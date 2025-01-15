@@ -52,10 +52,12 @@ do_install() {
 
     # Authorization Support
     install -m 644 ${S}/src/auth/ctrlm_auth.h ${D}${includedir}/ctrlm_private
+    install -m 644 ${S}/src/auth/ctrlm_hal_certificate.h ${D}${includedir}/ctrlm_private
     install -m 644 ${S}/src/factory/ctrlm_fta_platform.h ${D}${includedir}/ctrlm_private
 
     # Advanced Secure Binding
     install -m 644 ${S}/src/asb/ctrlm_asb.h ${D}${includedir}/ctrlm_private
+
     # IRDB Support
     install -m 644 ${S}/src/irdb/ctrlm_irdb_factory.h ${D}${includedir}/ctrlm_private
     install -m 644 ${S}/src/irdb/ctrlm_irdb.h ${D}${includedir}
