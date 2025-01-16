@@ -1,0 +1,12 @@
+diff -Naur a/RDKShell/RDKShell.cpp b/RDKShell/RDKShell.cpp
+--- a/RDKShell/RDKShell.cpp	2025-01-16 18:37:59.631071364 +0000
++++ b/RDKShell/RDKShell.cpp	2025-01-16 18:39:11.266741202 +0000
+@@ -404,7 +404,7 @@
+                 // Terminations
+                 {},
+                 // Controls
+-                {subsystem::GRAPHICS}
++                {}
+             );
+         }
+ 
