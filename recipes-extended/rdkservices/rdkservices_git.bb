@@ -35,8 +35,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            file://RDKTV-34551-DeviceInfo-Brandname.patch \
           "
 
-# Jan 08, 2025
-SRCREV = "3a7b76abbe6b431f4ce95e425a4fe4e0f8333bfa"
+# Jan 23, 2025
+SRCREV = "fea68df7c7cdc8cb8f7395b37a5ec5f40e5d8c9e"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
