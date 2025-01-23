@@ -32,11 +32,10 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0003-R4.4.1-SystemAudioPlayer-compilation-error.patch','',d)} \
            ${@bb.utils.contains('DISTRO_FEATURES', 'wpe_r4_4','file://0007-R4.4.1_DeviceIdentifcation_activation.patch','',d)} \
            file://0001-DELIA-66306-Fix-idle-connection.patch \
-           file://RDKTV-34551-DeviceInfo-Brandname.patch \
           "
 
 # Jan 23, 2025
-SRCREV = "fea68df7c7cdc8cb8f7395b37a5ec5f40e5d8c9e"
+SRCREV = "7887a9ca430e7f761b32a29e7e2722812470dd85"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
