@@ -6,7 +6,7 @@ SECTION = "base"
 DEPENDS = "sqlite3 curl rdkversion jansson glib-2.0 systemd iarmbus iarmmgrs breakpad util-linux devicesettings nopoll rfc libarchive safec-common-wrapper gperf-native xr-voice-sdk libsyswrapper"
 
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
-RDEPENDS_${PN}_append = " devicesettings"
+RDEPENDS_${PN}_append = " devicesettings iarmbus"
 
 PROVIDES = "ctrlm"
 RPROVIDES_${PN} = "ctrlm"
@@ -24,6 +24,11 @@ SRC_URI_append = " file://ctrlm-main.service"
 SRC_URI_append = " file://1_rf4ce.conf"
 SRC_URI_append = " file://ctrlm-hal-rf4ce.service"
 
+VERSION_TEST_TONES = "20220616"
+SRC_URI_append = "${@bb.utils.contains('BUILD_FACTORY_TEST', 'true', ' ${RDK_ARTIFACTS_BASE_URL}/generic/components/yocto/ctrlm_factory/test_tones/test_tones_${VERSION_TEST_TONES}/2.1/test_tones_${VERSION_TEST_TONES}-2.1.tar.bz2;name=test_tones', '', d)}"
+SRC_URI[test_tones.md5sum]    = "${@bb.utils.contains('BUILD_FACTORY_TEST', 'true', 'd9e7829785f011214ec948f417873825', '', d)}"
+SRC_URI[test_tones.sha256sum] = "${@bb.utils.contains('BUILD_FACTORY_TEST', 'true', 'ef10d7174a8bc79aff71b30980cd1304a2a33cf10afc38049c13cb11d1a309cc', '', d)}"
+
 RECIPEDIR := "${THISDIR}/files"
 
 SRCREV_default = "${AUTOREV}"
@@ -31,71 +36,41 @@ SRCREV_FORMAT = "default"
 
 S = "${WORKDIR}/git"
 
+FILES_${PN} += "${@bb.utils.contains('BUILD_FACTORY_TEST', 'true', '${datadir}/tone_1khz.wav', '', d)}"
 FILES_${PN} += "${systemd_unitdir}/system/ctrlm-main.service "
-FILES_${PN} += "${@bb.utils.contains('EXTRA_OECMAKE', '-DRF4CE_ENABLED=ON', '${systemd_unitdir}/system/ctrlm-main.service.d/1_rf4ce.conf', '', d)}"
+FILES_${PN} += "${@bb.utils.contains('MACHINE_FEATURES', 'rf4ce', '${systemd_unitdir}/system/ctrlm-main.service.d/1_rf4ce.conf', '', d)}"
 
 SYSTEMD_PACKAGES += " ctrlm-main"
 SYSTEMD_SERVICE_ctrlm-main  = "ctrlm-main.service"
 SYSTEMD_SERVICE_ctrlm-main += "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_generic', 'ctrlm-hal-rf4ce.service', '', d)}"
 
 ENABLE_GPERFTOOLS_HEAPCHECK_WP_DISTRO = "1"
-
+EXTRA_OECMAKE_append = "${@bb.utils.contains('DISTRO_FEATURES_RDK', 'comcast-gperftools-heapcheck-wp', ' -DFDC_ENABLED=ON', '', d)}"
 GPERFTOOLS_HEAPCHECK_CLASS := "${@bb.utils.contains('BBLAYERS', '${RDKROOT}/meta-rdk-comcast', 'comcast-gperftools-heapcheck-wp', '', d)}"
 
 inherit systemd coverity ${GPERFTOOLS_HEAPCHECK_CLASS}
 
 BREAKPAD_BIN = "controlMgr"
 
-INCLUDE_DIRS = " \
-    -I=${includedir} \
-    -I=${includedir}/glib-2.0 \
-    -I=${libdir}/glib-2.0/include \
-    -I=${includedir}/gio-unix-2.0 \
-    -I=${includedir}/rdk/iarmbus \
-    -I=${includedir}/rdk/iarmmgrs-hal \
-    -I=${includedir}/wdmp-c \
-    -I=${includedir}/rdk/ds \
-    -I=${includedir}/rdk/ds-rpc \
-    -I=${includedir}/rdk/ds-hal \
-    "
+EXTRA_OECMAKE_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' -DUSE_SAFEC=ON', '', d)}"
 
-CFLAGS_append = " -std=c11 -fPIC -D_REENTRANT -rdynamic -Wall -Werror ${INCLUDE_DIRS}"
-
-CXXFLAGS_append = " -std=c++11 -fPIC -D_REENTRANT -rdynamic -Wall -Werror ${INCLUDE_DIRS}"
-
-CXXFLAGS_append = "${@bb.utils.contains('DISTRO_FEATURES_RDK', 'comcast-gperftools-heapcheck-wp', ' -DFDC_ENABLED', '', d)}"
-
-CXXFLAGS_append = " -DSYSTEMD_NOTIFY"
-CXXFLAGS_append = " -DXR15_704"
-
-CXXFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec',  ' `pkg-config --cflags libsafec`', '-fPIC', d)}"
-CXXFLAGS_append_client = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec',  ' `pkg-config --cflags libsafec`', '-fPIC', d)}"
-
-CXXFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', '', ' -DSAFEC_DUMMY_API', d)}"
-
-#CXXFLAGS_append = " -DCTRLM_ASSERT_ON_WRONG_THREAD"
-#CXXFLAGS_append = " -DMEM_DEBUG"
-#CXXFLAGS_append = " -DANSI_CODES_DISABLED"
-
-LDFLAGS=" -lrt -lpthread -lstdc++ -lsqlite3 -lcurl -lgio-2.0 -lgobject-2.0 -lglib-2.0 -lz -lpthread -larchive -ljansson -ldbus-1 -luuid -lIARMBus -lds -lnopoll -lssl -lcrypto -lsystemd -ldshalcli -lrfcapi -lrdkversion -lsecure_wrapper -lxr-voice-sdk"
+#EXTRA_OECMAKE_append = " -DMEM_DEBUG=ON"
+#EXTRA_OECMAKE_append = " -DANSI_CODES_DISABLED=ON"
 
 # Default to HDMI / CEC discovery for IRDB
 # Options: NONE / HDMI / CEC / ALL
 IRDB_DISCOVERY_DEFAULT = "ALL"
 IRDB_DISCOVERY ??= "${IRDB_DISCOVERY_DEFAULT}"
-CXXFLAGS_append  = " ${@bb.utils.contains('IRDB_DISCOVERY', 'ALL', ' -DIRDB_HDMI_DISCOVERY -DIRDB_CEC_DISCOVERY', '', d)}"
-CXXFLAGS_append  = " ${@bb.utils.contains('IRDB_DISCOVERY', 'HDMI', ' -DIRDB_HDMI_DISCOVERY', '', d)}"
-CXXFLAGS_append  = " ${@bb.utils.contains('IRDB_DISCOVERY', 'CEC', ' -DIRDB_CEC_DISCOVERY', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('IRDB_DISCOVERY', 'ALL', ' -DIRDB_HDMI_DISCOVERY=ON -DIRDB_CEC_DISCOVERY=ON', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('IRDB_DISCOVERY', 'HDMI', ' -DIRDB_HDMI_DISCOVERY=ON', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('IRDB_DISCOVERY', 'CEC', ' -DIRDB_CEC_DISCOVERY=ON', '', d)}"
 
 # Thunder Dependency
-THUNDER           ??= "false"
-CXXFLAGS_append     = "${@bb.utils.contains('THUNDER', 'true', ' -I=${includedir}/WPEFramework/ -I=${includedir}/WPEFramework/core/', '', d)}"
-LDFLAGS_append      = "${@bb.utils.contains('THUNDER', 'true', ' -lWPEFrameworkCore -lWPEFrameworkPlugins', '', d)}"
+THUNDER             ??= "false"
+DEPENDS_append        = "${@bb.utils.contains('THUNDER', 'true', ' wpeframework', '', d)}"
 DISTRO_FEATURES_CHECK = "wpe_r4_4 wpe_r4"
-LDFLAGS_append      = "${@bb.utils.contains('THUNDER', 'true', bb.utils.contains_any('DISTRO_FEATURES', '${DISTRO_FEATURES_CHECK}', " -lWPEFrameworkCOM -lWPEFrameworkWebSocket ", " -lWPEFrameworkProtocols -lWPEFrameworkTracing", d), " ", d)}"
-
-DEPENDS_append       = "${@bb.utils.contains('THUNDER', 'true', ' wpeframework', '', d)}"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('THUNDER', 'true', ' -DTHUNDER=ON', '', d)}"
+EXTRA_OECMAKE_append  = "${@bb.utils.contains('THUNDER', 'true', bb.utils.contains_any('DISTRO_FEATURES', '${DISTRO_FEATURES_CHECK}', " -DWPE_FRAMEWORK_COM_SOCKET=ON", " -DWPE_FRAMEWORK_PROTO_TRACING=ON", d), " ", d)}"
+EXTRA_OECMAKE_append  = "${@bb.utils.contains('THUNDER', 'true', ' -DTHUNDER=ON', '', d)}"
 
 THUNDER_SECURITY   ??= "${@bb.utils.contains('DISTRO_FEATURES', 'thunder_security_disable', 'false', 'true', d)}"
 DEPENDS_append       = "${@bb.utils.contains('THUNDER_SECURITY', 'true', ' wpeframework-clientlibraries', '', d)}"
@@ -103,17 +78,13 @@ LDFLAGS_append       = "${@bb.utils.contains('THUNDER_SECURITY', 'true', ' -lWPE
 EXTRA_OECMAKE_append = "${@bb.utils.contains('THUNDER_SECURITY', 'true', ' -DTHUNDER_SECURITY=ON', '', d)}"
 
 # Memory Lock Implementation
-MEMORY_LOCK       ??= "false"
-CXXFLAGS_append     = "${@bb.utils.contains('MEMORY_LOCK', 'true', ' -DMEMORY_LOCK', '', d)}"
-LDFLAGS_append      = "${@bb.utils.contains('MEMORY_LOCK', 'true', ' -lclnl', '', d)}"
-DEPENDS_append      = "${@bb.utils.contains('MEMORY_LOCK', 'true', ' clnl', '', d)}"
-
-LDFLAGS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' `pkg-config --libs libsafec`', '', d)}"
+MEMORY_LOCK        ??= "false"
+DEPENDS_append       = "${@bb.utils.contains('MEMORY_LOCK', 'true', ' clnl', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('MEMORY_LOCK', 'true', ' -DMEMORY_LOCK=ON', '', d)}"
 
 # Telemetry Support
 TELEMETRY_SUPPORT  ??= "false"
 DEPENDS_append       = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' telemetry', '', d)}"
-LDFLAGS_append       = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' -ltelemetry_msgsender', '', d)}"
 EXTRA_OECMAKE_append = "${@bb.utils.contains('TELEMETRY_SUPPORT', 'true', ' -DTELEMETRY_SUPPORT=ON', '', d)}"
 
 ##################################################
@@ -142,29 +113,15 @@ EXTRA_OECMAKE_append = "${@bb.utils.contains('BLE_SERVICES', 'true', ' -DBLE_SER
 
 # libevdev is needed for BLE platforms and IR key monitor thread
 DEPENDS_append = " libevdev"
-LDFLAGS_append = " -levdev"
-CXXFLAGS_append  = " -DIR_INPUT_DEVICE_NAME=${IR_INPUT_DEVICE_NAME}"
-CTRLM_GENERIC = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_generic', 'true', 'false', d)}"
+EXTRA_OECMAKE_append = " -DIR_INPUT_DEVICE_NAME=${IR_INPUT_DEVICE_NAME}"
 
 # Advanced Secure Binding Support
 ASB ??= "false"
 EXTRA_OEMAKE_append = "${@bb.utils.contains('ASB', 'true', ' -DASB=ON', '', d)}"
 
 # Authorization Support
-AUTH             ??= "false"
-AUTH_RECEIVER_ID ??= "false"
-AUTH_DEVICE_ID   ??= "false"
-AUTH_ACCOUNT_ID  ??= "false"
-AUTH_PARTNER_ID  ??= "false"
-AUTH_EXPERIENCE  ??= "false"
-AUTH_SAT_TOKEN   ??= "false"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH',             'true', ' -DAUTH_ENABLED=ON', '', d)}"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_RECEIVER_ID', 'true', ' -DAUTH_RECEIVER_ID=ON', '', d)}"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_DEVICE_ID',   'true', ' -DAUTH_DEVICE_ID=ON', '', d)}"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_ACCOUNT_ID',  'true', ' -DAUTH_ACCOUNT_ID=ON', '', d)}"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_PARTNER_ID',  'true', ' -DAUTH_PARTNER_ID=ON', '', d)}"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_EXPERIENCE',  'true', ' -DAUTH_EXPERIENCE=ON', '', d)}"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_SAT_TOKEN',   'true', ' -DAUTH_SAT_TOKEN=ON', '', d)}"
+AUTH                ?= "true"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH', 'true', ' -DAUTH_ENABLED=ON', '', d)}"
 
 IRDB ??= "false"
 EXTRA_OECMAKE_append = "${@bb.utils.contains('IRDB', 'true', ' -DIRDB=ON', '', d)}"
@@ -180,6 +137,15 @@ EXTRA_OECMAKE_append = "${@bb.utils.contains('VOICE_KEYWORD_BEEP', 'true', ' -DV
 
 SUPPORT_VOICE_DEST_HTTP   ?= "false"
 SUPPORT_VOICE_DEST_ALSA   ?= "false"
+
+EXTRA_OECMAKE_append = "${@ ' -DXRSR_SDT=ON' if (d.getVar('SUPPORT_VOICE_DEST_ALSA', expand=False) == "true") else ''}"
+EXTRA_OECMAKE_append = "${@ ' -DXRSR_HTTP=ON' if (d.getVar('SUPPORT_VOICE_DEST_HTTP', expand=False) == "true") else ''}"
+
+BUILD_FACTORY_TEST ??= "true"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('BUILD_FACTORY_TEST', 'true', ' -DBUILD_FACTORY_TEST=ON', '', d)}"
+
+AUDIO_CONTROL         ?= "false"
+EXTRA_OECMAKE_append   = "${@bb.utils.contains('AUDIO_CONTROL', 'true', ' -DFACTORY_AUDIO_CONTROL=ON', '', d)}"
 
 export CTRLM_UTILS_JSON_TO_HEADER  = "${RECIPE_SYSROOT}/usr/include/vsdk_json_to_header.py"
 export CTRLM_UTILS_JSON_COMBINE    = "${RECIPE_SYSROOT}/usr/include/vsdk_json_combine.py"
@@ -219,7 +185,15 @@ do_ctrlm_config() {
     fi
 }
 
-CXXFLAGS_append = " ${EXTRA_OECMAKE}"
+FACTORY_AUDIO_PLAYBACK ?= "false"
+EXTRA_OECMAKE_append   = "${@bb.utils.contains('AUDIO_PLAYBACK', 'true', ' -DFACTORY_AUDIO_PLAYBACK=ON', '', d)}"
+
+CUSTOM_AUDIO_ANALYSIS_LIB ?= ""
+EXTRA_OECMAKE_append       = "${@ ' -DCUSTOM_AUDIO_ANALYSIS_LIB=${CUSTOM_AUDIO_ANALYSIS_LIB}' if (d.getVar('CUSTOM_AUDIO_ANALYSIS_LIB', expand=False) != "") else ''}"
+
+CUSTOM_AUTH_LIB      ?= ""
+EXTRA_OECMAKE_append  = "${@ ' -DCUSTOM_AUTH_LIB=${CUSTOM_AUTH_LIB}' if (d.getVar('CUSTOM_AUTH_LIB', expand=False) != "") else ''}"
+
 do_install_append() {
     install -d ${D}${systemd_unitdir}/system
     install -m 0644 ${RECIPEDIR}/ctrlm-main.service ${D}${systemd_unitdir}/system/
