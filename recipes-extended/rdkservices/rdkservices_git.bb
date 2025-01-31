@@ -11,7 +11,6 @@ inherit cmake pkgconfig python3native
 SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main \
            file://0002-RDK-28534-Comcast-Security-Agent-changes.patch \
            file://index.html \
-           file://osmc-devinput-remote.json \
            file://thunder_acl.json \
            file://rdkshell_post_startup.conf \
            file://0003-set-OCDM-sharepath-to-tmp-OCDM.patch \
