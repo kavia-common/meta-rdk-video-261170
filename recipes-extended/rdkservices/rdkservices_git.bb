@@ -36,7 +36,7 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
           "
 
 # Jan 28, 2025
-SRCREV = "ad3c811f936beef95c7314e95b9373fa445f3d61"
+SRCREV = "b1a8ad908af10f0877a92254c5d87055db9dd280"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
