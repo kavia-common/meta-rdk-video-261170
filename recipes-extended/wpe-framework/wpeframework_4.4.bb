@@ -63,6 +63,7 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.4/Thunder_hung_SocketPort_close_DeleteChannel.patch \
             file://r4.4/0001-PR-1797.patch \
             file://thunderHangRecovery.patch \
+            file://r4.4/001-PR1832-RDKTV-35315.patch \
            "
 
 inherit systemd update-rc.d python3native add-version
