@@ -13,14 +13,14 @@ TOOLCHAINS_DIR = "starboard-toolchains"
 CLANG_BUILD_REVISION = "17-init-8029-g27f27d15-3"
 CLANG_BUILD_SUBDIR = "${TOOLCHAINS_DIR}/x86_64-linux-gnu-clang-chromium-${CLANG_BUILD_REVISION}"
 
-SRC_URI  = "git://github.com/youtube/cobalt.git;protocol=https;name=cobalt;branch=25.lts.1+"
+SRC_URI  = "git://github.com/youtube/cobalt.git;protocol=https;name=cobalt;branch=25.lts.stable"
 SRC_URI += "https://commondatastorage.googleapis.com/chromium-browser-clang/Linux_x64/clang-llvmorg-${CLANG_BUILD_REVISION}.tgz;subdir=${CLANG_BUILD_SUBDIR};name=clang"
 SRC_URI += "file://25/0006-Use-certifi-to-tell-urllib-where-to-find-CA-file-397.patch"
 
 SRC_URI[clang.sha256sum] = "1ac590c011158940037ce9442d4bf12943dc14a7ddaab6094e75a8750b47b861"
 
-PR = "10"
-SRCREV_cobalt = "v25.10.1034817"
+PR = "20"
+SRCREV_cobalt = "25.lts.${PR}"
 do_fetch[vardeps] += " SRCREV_FORMAT SRCREV_cobalt"
 
 DEPENDS  = "ninja-native bison-native openssl-native gn-native ccache-native"
@@ -52,6 +52,7 @@ libdir = "${datadir}${COBALT_APP_DIR}/lib"
 export _STARBOARD_TOOLCHAINS_DIR_KEY = "${WORKDIR}/${TOOLCHAINS_DIR}"
 export NINJA_STATUS='%p '
 export PYTHONPATH="${S}"
+export CCACHE_COMPILERCHECK = "%compiler% -v"
 
 do_unpack_extra() {
     bbnote "Update toolchain build revision"

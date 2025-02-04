@@ -15,7 +15,7 @@ require starboard_revision.inc
 TOOLCHAIN = "gcc"
 PATCHTOOL = "git"
 
-SRC_URI  = "git://github.com/youtube/cobalt.git;protocol=https;name=cobalt;branch=25.lts.1+"
+SRC_URI  = "git://github.com/youtube/cobalt.git;protocol=https;name=cobalt;branch=25.lts.stable"
 SRC_URI += "${STARBOARD_SRC_URI};protocol=${CMF_GIT_PROTOCOL};destsuffix=starboard;name=starboard;branch=25.lts.dev"
 SRC_URI += "file://25/0001-Include-RDK-platforms.patch"
 SRC_URI += "file://25/0002-Fix-crashpad-build.patch"
@@ -23,10 +23,9 @@ SRC_URI += "file://25/0003-breakpad-add-mapping-info.patch"
 SRC_URI += "file://25/0004-Build-fix-for-ARM64.patch"
 SRC_URI += "file://25/0005-Use-Yocto-host-toolchain.patch"
 SRC_URI += "file://25/0006-Use-certifi-to-tell-urllib-where-to-find-CA-file-397.patch"
-SRC_URI += "file://25/0007-Fix-deadlock-caused-by-timeout-overflow-3998.patch"
 
-PR = "10"
-SRCREV_cobalt = "v25.10.1034817"
+PR = "20"
+SRCREV_cobalt = "25.lts.${PR}"
 SRCREV_starboard = "${STARBOARD_SRCREV_25}"
 SRCREV_FORMAT = "cobalt_starboard"
 PV .= "+git${SRCPV}"
@@ -67,7 +66,6 @@ PACKAGECONFIG[securityagent] = "rdk_enable_securityagent=true,rdk_enable_securit
 PACKAGECONFIG[qa]            = ",,nodejs-native,"
 PACKAGECONFIG[asan]          = "use_asan=true,,gcc-sanitizers"
 PACKAGECONFIG[gold]          = ""
-PACKAGECONFIG[nplb]          = ""
 
 GN_ARGS_EXTRA ?= ""
 GN_ARGS_EXTRA_append = " sb_enable_cpp20_audit=false"
@@ -77,7 +75,7 @@ GN_ARGS_EXTRA_append = " ${PACKAGECONFIG_CONFARGS}"
 
 inherit python3native pkgconfig breakpad-wrapper ccache
 
-BREAKPAD_BIN = "lib*.so* nplb* crashpad_handler"
+BREAKPAD_BIN = "lib*.so* loader_app_bin elf_loader_sandbox_bin crashpad_handler"
 
 export PYTHONPATH="${S}"
 
@@ -97,12 +95,17 @@ addtask unpack_extra after do_patch before do_configure
 do_configure() {
     ${PYTHON} cobalt/build/gn.py -c ${COBALT_BUILD_TYPE} -p ${COBALT_PLATFORM} --overwrite_args
     echo "${GN_ARGS_EXTRA}" | tr ' ' '\n' >> out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE}/args.gn
+
+    ${PYTHON} cobalt/build/gn.py -c devel  -p ${COBALT_PLATFORM} --overwrite_args
+    echo "${GN_ARGS_EXTRA}" | tr ' ' '\n' >> out/${COBALT_PLATFORM}_devel/args.gn
 }
 
 do_compile[progress] = "percent"
 do_compile() {
     export NINJA_STATUS='%p '
-    ninja -C out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE} loader_app native_target/crashpad_handler
+    ninja -C out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE} loader_app loader_app_bin native_target/crashpad_handler
+    ninja -C out/${COBALT_PLATFORM}_devel elf_loader_sandbox_bin
+    ninja -C out/${COBALT_PLATFORM}_devel nplb_evergreen_compat_tests
 }
 
 do_install() {
@@ -111,45 +114,28 @@ do_install() {
 
     install -d ${D}${libdir}
     install -m 0755 out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE}/libloader_app.so ${D}${libdir}
+    install -m 0755 out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE}/loader_app_bin ${D}${bindir}
+    ( cd ${D}${bindir} && ln -s loader_app_bin loader_app )
 
     install -d ${D}${datadir}/content
     cp -arv --no-preserve=ownership out/${COBALT_PLATFORM}_${COBALT_BUILD_TYPE}/content ${D}${datadir}/
+
+    install -m 0755 out/${COBALT_PLATFORM}_devel/elf_loader_sandbox_bin ${D}${bindir}
+    install -m 0755 out/${COBALT_PLATFORM}_devel/libelf_loader_sandbox.so ${D}${libdir}
+    ( cd ${D}${bindir} && ln -s elf_loader_sandbox_bin elf_loader_sandbox )
+
+    install -m 0755 out/${COBALT_PLATFORM}_devel/nplb_evergreen_compat_tests ${D}${bindir}
 }
 
-# NPLB
-do_configure_append() {
-    if ${@bb.utils.contains('PACKAGECONFIG', 'nplb', 'true', 'false', d)}; then
-        ${PYTHON} cobalt/build/gn.py -c devel  -p ${COBALT_PLATFORM} --overwrite_args
-        echo "${GN_ARGS_EXTRA}" | tr ' ' '\n' >> out/${COBALT_PLATFORM}_devel/args.gn
-    fi
-}
-do_compile_append() {
-    if ${@bb.utils.contains('PACKAGECONFIG', 'nplb', 'true', 'false', d)}; then
-        export PYTHONHTTPSVERIFY=0
-        ninja -C out/${COBALT_PLATFORM}_devel nplb nplb_evergreen_compat_tests
-    fi
-}
-do_install_append() {
-    if ${@bb.utils.contains('PACKAGECONFIG', 'nplb', 'true', 'false', d)}; then
-        install -m 0755 out/${COBALT_PLATFORM}_devel/nplb ${D}${bindir}
-        install -m 0755 out/${COBALT_PLATFORM}_devel/nplb_evergreen_compat_tests ${D}${bindir}
-        install -d ${D}${datadir}/content/data/test
-        cp -arv --no-preserve=ownership out/${COBALT_PLATFORM}_devel/content/data/test ${D}${datadir}/content/data/
-    fi
-}
-
-FILES_${PN}  = "${bindir}/*"
-FILES_${PN} += "${libdir}/libloader_app.so"
+FILES_${PN}  = "${bindir}/crashpad_handler ${bindir}/loader_app ${bindir}/loader_app_bin"
+FILES_${PN} += "${libdir}/libloader_app.so ${libdir}/libelf_loader_sandbox.so"
 FILES_${PN} += "${datadir}/content/*"
+
+PACKAGES =+ "${PN}-tools"
+FILES_${PN}-tools  = "${bindir}/elf_loader_sandbox_bin ${bindir}/elf_loader_sandbox"
+FILES_${PN}-tools += "${libdir}/libelf_loader_sandbox.so"
+FILES_${PN}-tools += "${bindir}/nplb_evergreen_compat_tests"
 
 FILES_SOLIBSDEV = ""
 INSANE_SKIP_${PN} += "dev-so"
 INSANE_SKIP_${PN}-dbg += "dev-so"
-
-PACKAGES =+ "${PN}-nplb"
-PROVIDES += "${PN}-nplb"
-FILES_${PN}-nplb  = "${bindir}/nplb*"
-
-PACKAGES =+ "${PN}-nplb-test-data"
-PROVIDES += "${PN}-nplb-test-data"
-FILES_${PN}-nplb-test-data = "${datadir}/content/data/test/*"
