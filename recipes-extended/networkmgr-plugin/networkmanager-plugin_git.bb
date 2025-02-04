@@ -38,6 +38,9 @@ EXTRA_OECMAKE += " \
                 ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', '-DENABLE_GNOME_NETWORKMANAGER=ON', '', d)}  \
                 -DPLUGIN_BUILD_REFERENCE="${SRCREV}" \
                 -DCMAKE_VERBOSE_MAKEFILE:BOOL=ON    \
+                -DPLUGIN_NETWORKMANAGER_STARTUPORDER="55" \
+                -DPLUGIN_LEGACY_NW_STARTUPORDER="56" \
+                -DPLUGIN_LEGACY_WIFI_STARTUPORDER="56" \
                 "
 
 FILES_${PN} = "${libdir}/* ${sysconfdir}/*"
