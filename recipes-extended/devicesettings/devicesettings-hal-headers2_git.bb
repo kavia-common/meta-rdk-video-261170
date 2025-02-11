@@ -9,7 +9,7 @@ PV = "3.0+git${SRCPV}"
 
 S = "${WORKDIR}/git/"
 
-SRC_URI = "git://github.com/rdkcentral/rdk-halif-device_settings.git;protocol=git;branch=main;tag=4.1.0"
+SRC_URI = "git://github.com/rdkcentral/rdk-halif-device_settings.git;protocol=git;branch=main;tag=4.1.2"
 #SRCREV="489ce891c1cf69bfc3d42b90c3e6c2712f1c906b"
 
 # this is a HAL package only, nothing to build
