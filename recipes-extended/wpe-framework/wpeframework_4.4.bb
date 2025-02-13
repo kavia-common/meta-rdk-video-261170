@@ -65,6 +65,7 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://thunderHangRecovery.patch \
             file://r4.4/001-PR1832-RDKTV-35315.patch \
             file://r4.4/Update-Trace-Level-Logging-Logic.patch \
+            file://r4.4/0001-SmarkLink-Crash-Fix.patch \
            "
 
 inherit systemd update-rc.d python3native add-version
