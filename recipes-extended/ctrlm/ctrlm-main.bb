@@ -123,7 +123,7 @@ AUTH                ?= "true"
 EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH', 'true', ' -DAUTH_ENABLED=ON', '', d)}"
 # Auth Activation Status Support
 AUTH_ACTIVATION_STATUS ?= "false"
-EXTRA_OECONF_append = "${@bb.utils.contains('AUTH_ACTIVATION_STATUS', 'true', ' -DAUTH_ACTIVACTION_STATUS', '', d)}"
+EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_ACTIVATION_STATUS', 'true', ' -DAUTH_ACTIVATION_STATUS=ON', '', d)}"
 
 
 IRDB ??= "false"
