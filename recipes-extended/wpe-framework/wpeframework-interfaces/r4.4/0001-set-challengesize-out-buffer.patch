@@ -1,0 +1,25 @@
+From 72aee121c77d90a79e4285d071e20bd2c7b77ab7 Mon Sep 17 00:00:00 2001
+From: kkanag314 <krishnapriya_kanagaraj@comcast.com>
+Date: Mon, 3 Mar 2025 06:35:24 +0000
+Subject: [PATCH] set challengesize out buffer
+
+---
+ interfaces/IOCDM.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/interfaces/IOCDM.h b/interfaces/IOCDM.h
+index f42d34a..25bbe20 100644
+--- a/interfaces/IOCDM.h
++++ b/interfaces/IOCDM.h
+@@ -159,7 +159,7 @@ struct ISessionExt : virtual public Core::IUnknown {
+         uint16_t drmHeaderLength)
+         = 0;
+ 
+-    virtual OCDM_RESULT GetChallengeDataExt(uint8_t* challenge /* @inout @length:challengeSize */,
++    virtual OCDM_RESULT GetChallengeDataExt(uint8_t* challenge /* @out @length:challengeSize */,
+         uint16_t& challengeSize /* @inout */,
+         uint32_t isLDL)
+         = 0;
+-- 
+2.25.1
+

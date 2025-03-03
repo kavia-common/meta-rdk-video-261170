@@ -10,6 +10,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderTools.git;protocol=git;branch=R4_4
 SRC_URI += "file://0003-R4.4-Change-MODULE-PATH.patch"
 SRC_URI += "file://0010-bad-escape-in-deprecation-line_4.4.patch"
 SRC_URI += "file://0012-FindDoxyString-find-more-than-one-tag_4.4.patch"
+SRC_URI += "file://0001-stub_gen_fix_es1_2253.patch"
 
 SRCREV = "R4.4.3"
 
