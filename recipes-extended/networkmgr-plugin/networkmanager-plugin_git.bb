@@ -14,15 +14,15 @@ NETWORKMANAGER_STUN_PORT ?= "19302"
 NETWORKMANAGER_LOGLEVEL ?= "3"
 
 PR = "r0"
-PV = "0.11.0"
+PV = "0.12.0"
 S = "${WORKDIR}/git"
 
 SRC_URI = "git://github.com/rdkcentral/networkmanager.git;protocol=https;branch=main"
 
-# Mar 10, 2025
-SRCREV = "b8e7adf44acccd3b047cd6d1be361b3d3d967fe3"
+# Apr 8, 2025
+SRCREV = "9882b856b697c8e215f825b6b8da558823f6112a"
 
-DEPENDS = " openssl rdk-logger zlib boost curl glib-2.0 wpeframework wpeframework-interfaces wpeframework-tools-native ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', ' iarmbus iarmmgrs ', d)} "
+DEPENDS = " openssl rdk-logger zlib boost curl glib-2.0 wpeframework wpeframework-interfaces wpeframework-tools-native libsoup-2.4 gupnp gssdp telemetry ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', ' iarmbus iarmmgrs ', d)} "
 RDEPENDS_${PN} += " wpeframework rdk-logger curl ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', ' iarmbus iarmmgrs ', d)} "
 
 inherit cmake pkgconfig python3native
@@ -41,23 +41,33 @@ EXTRA_OECMAKE += " \
                 -DPLUGIN_NETWORKMANAGER_STARTUPORDER="55" \
                 -DPLUGIN_LEGACY_NW_STARTUPORDER="56" \
                 -DPLUGIN_LEGACY_WIFI_STARTUPORDER="56" \
+                -DENABLE_ROUTER_DISCOVERY_TOOL=ON \
+                -DUSE_TELEMETRY=ON \
                 "
 
-FILES_${PN} = "${libdir}/* ${sysconfdir}/*"
+# Configure Logging for the Router Discovery Tool
+inherit syslog-ng-config-gen logrotate
+SYSLOG-NG_FILTER = "routerDiscovery"
+SYSLOG-NG_SERVICE_routerDiscovery = "routerDiscovery@wlan0.service routerDiscovery@eth0.service"
+SYSLOG-NG_DESTINATION_routerDiscovery = "routerInfo.log"
+SYSLOG-NG_LOGRATE_routerDiscovery = "low"
+
+LOGROTATE_NAME="routerDiscovery"
+LOGROTATE_LOGNAME_routerDiscovery="routerInfo.log"
+LOGROTATE_SIZE_routerDiscovery="512000"
+LOGROTATE_ROTATION_routerDiscovery="3"
+LOGROTATE_SIZE_MEM_routerDiscovery="512000"
+LOGROTATE_ROTATION_MEM_routerDiscovery="3"
+
 #Restrict debian package renaming
 DEBIAN_NOAUTONAME_${PN} = "1"
 DEBIAN_NOAUTONAME_${PN}-dev = "1"
 DEBIAN_NOAUTONAME_${PN}-dbg = "1"
 
-do_install() {
-   install -d ${D}${includedir}/WPEFramework/interfaces
-   install -d ${D}${libdir}/wpeframework/plugins
-   install -d ${D}/etc/WPEFramework/plugins
-   install -m 0644 ${S}/INetworkManager.h ${D}${includedir}/WPEFramework/interfaces
-   install -m 0644 ${B}/libWPEFramework*.so ${D}${libdir}/wpeframework/plugins
-   install -m 0644 ${B}/config/NetworkManager.json ${D}/etc/WPEFramework/plugins
-   install -m 0644 ${B}/config/LegacyPlugin*.json ${D}/etc/WPEFramework/plugins
-}
-
-FILES_${PN} += "${libdir}/* ${sysconfdir}/*"
-FILES_${PN}-dev += "${includedir}/WPEFramework/interfaces/INetworkManager.h"
+# Configure RootFS stuff
+FILES_${PN} += "${bindir}/* "
+FILES_${PN} += "${libdir}/* "
+FILES_${PN} += "${sysconfdir}/* "
+FILES_${PN} += "${systemd_unitdir}/system/* "
+FILES_${PN} += "${base_libdir}/rdk/*"
+FILES_${PN}-dev += "${includedir}/*"
