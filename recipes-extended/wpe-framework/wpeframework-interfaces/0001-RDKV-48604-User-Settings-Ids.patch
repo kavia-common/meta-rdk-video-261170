@@ -1,0 +1,19 @@
+commit 6d83df9a6be4369bd82b6ab44dab0bf0b522a490
+Author: Nagalakshmi Dosakayala <nadosakayala@synamedia.com>
+Date:   Fri Feb 28 16:22:50 2025 +0530
+
+    RDK-56276: Add user settings inspector interface to user settings plugin
+
+diff --git a/interfaces/Ids.h b/interfaces/Ids.h
+index ee65e13..b617e8e 100644
+--- a/interfaces/Ids.h
++++ b/interfaces/Ids.h
+@@ -374,6 +374,8 @@ namespace Exchange {
+ 
+         ID_USER_SETTINGS                             = RPC::IDS::ID_EXTERNAL_INTERFACE_OFFSET + 0x4F0,
+         ID_USER_SETTINGS_NOTIFICATION                = ID_USER_SETTINGS + 1,
++        ID_USER_SETTINGS_INSPECTOR                   = ID_USER_SETTINGS + 2,
++        ID_USER_SETTINGS_MIGRATION_STATE_ITERATOR    = ID_USER_SETTINGS + 3,
+         
+         ID_ANALYTICS                                 = RPC::IDS::ID_EXTERNAL_INTERFACE_OFFSET + 0x500,
+ 
