@@ -41,7 +41,6 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r4.4/DeviceInfo_brand.patch \
            file://r4.4/0001-DELIA-66976-SystemAudioPlayer-interface.patch \
            file://r4.4/0002-DELIA-66976-specially-for-comcast-bring-back-the-old.patch \
-           file://0001-RDKV-48604-User-Settings-Ids.patch \
            "
 #
 # Oct 17, 2023
