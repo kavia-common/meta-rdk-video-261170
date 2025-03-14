@@ -22,7 +22,7 @@ index c0519fc..de12162 100644
        ],
        "description": "Device manufacturer",
        "example": "pace"
-@@ -389,7 +393,18 @@
+@@ -389,7 +393,19 @@
          "PX051AEI",
          "PXD01ANI",
          "SX022AN",
@@ -38,11 +38,12 @@ index c0519fc..de12162 100644
 +        "SKLB11MEI",
 +        "PITU11MWR",
 +        "SHUHTS11MEI",
-+        "HSTP12MWR"
++        "HSTP12MWR",
++        "XUSMTC11MEI"
        ],
        "description": "Device model number or SKU",
        "example": "PX051AEI"
-@@ -397,6 +412,7 @@
+@@ -397,6 +413,7 @@
      "yocto": {
        "type": "string",
        "enum": [
