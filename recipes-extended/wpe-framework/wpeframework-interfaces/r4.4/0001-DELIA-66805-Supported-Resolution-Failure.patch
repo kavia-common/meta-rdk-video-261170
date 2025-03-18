@@ -1,0 +1,106 @@
+From 79c7601181cdd66a3daaedb5c2e0cd17d8394be1 Mon Sep 17 00:00:00 2001
+From: hgfell683 <107510770+hgfell683@users.noreply.github.com>
+Date: Wed, 29 Jan 2025 09:48:19 -0500
+Subject: [PATCH] DELIA-66805: Supported Resolution Failure
+
+Reason for change: Adding resolution such that the failure will not occur.
+Test Procedure:
+Risks: low
+Priority: P1
+
+Change-Id: Ic2a41e2b443662605eb4a5d6c0de3bdb095bba78
+Signed-off-by:Hayden Gfeller <Hayden_Gfeller@comcast.com>
+---
+ interfaces/IDeviceInfo.h | 29 +++++++++++++++--------------
+ interfaces/IPlayerInfo.h    |  1 +
+ jsonrpc/DeviceInfo.json     |  2 ++
+ 2 files changed, 18 insertions(+), 14 deletions(-)
+
+diff --git a/interfaces/IDeviceInfo.h b/interfaces/IDeviceInfo.h
+index 483baa2..27b5c52 100644
+--- a/interfaces/IDeviceInfo.h
++++ b/interfaces/IDeviceInfo.h
+@@ -97,20 +97,23 @@ namespace Exchange {
+             ScreenResolution_576p50Hz = 5,
+             ScreenResolution_720p = 6,
+             ScreenResolution_720p50Hz = 7,
+-            ScreenResolution_1080i = 8,
+-            ScreenResolution_1080i25Hz = 9,
+-            ScreenResolution_1080i50Hz = 10,
+-            ScreenResolution_1080p = 11,
+-            ScreenResolution_1080p24Hz = 12,
+-            ScreenResolution_1080p25Hz = 13,
+-            ScreenResolution_1080p30Hz = 14,
+-            ScreenResolution_1080p50Hz = 15,
+-            ScreenResolution_1080p60Hz = 16,
+-            ScreenResolution_2160p30Hz = 17,
+-            ScreenResolution_2160p50Hz = 18,
+-            ScreenResolution_2160p60Hz = 19,
+-            ScreenResolution_4320p30Hz = 20,
+-            ScreenResolution_4320p60Hz = 21
++            ScreenResolution_768p60Hz = 8,
++            ScreenResolution_1080i = 9,
++            ScreenResolution_1080i25Hz = 10,
++            ScreenResolution_1080i50Hz = 11,
++            ScreenResolution_1080p = 12,
++            ScreenResolution_1080p24Hz = 13,
++            ScreenResolution_1080p25Hz = 14,
++            ScreenResolution_1080p30Hz = 15,
++            ScreenResolution_1080p50Hz = 16,
++            ScreenResolution_1080p60Hz = 17,
++            ScreenResolution_2160p24Hz = 18,
++            ScreenResolution_2160p25Hz = 19,
++            ScreenResolution_2160p30Hz = 20,
++            ScreenResolution_2160p50Hz = 21,
++            ScreenResolution_2160p60Hz = 22,
++            ScreenResolution_4320p30Hz = 23,
++            ScreenResolution_4320p60Hz = 24
+         };
+ 
+         enum CopyProtection : uint8_t {
+diff --git a/jsonrpc/DeviceInfo.json b/jsonrpc/DeviceInfo.json
+index 55d0cf0..308aa1f 100644
+--- a/jsonrpc/DeviceInfo.json
++++ b/jsonrpc/DeviceInfo.json
+@@ -51,17 +51,20 @@
+         "576p50",
+         "720p",
+         "720p50",
++         "768p60",
+         "1080i",
+         "1080i25",
+         "1080i50",
+         "1080p",
+         "1080p24",
+         "1080p25",
+         "1080p30",
+         "1080p50",
+         "1080p60",
++         "2160p24",
++         "2160p25",
+         "2160p30",
+         "2160p50",
+         "2160p60",
+         "4320p30",
+         "4320p60"
+@@ -75,17 +76,20 @@
+         "RESOLUTION_576P50",
+         "RESOLUTION_720P",
+         "RESOLUTION_720P50",
++         "RESOLUTION_768P60",
+         "RESOLUTION_1080I",
+         "RESOLUTION_1080I25",
+         "RESOLUTION_1080I50",
+         "RESOLUTION_1080P",
+         "RESOLUTION_1080P24",
+         "RESOLUTION_1080P25",
+         "RESOLUTION_1080P30",
+         "RESOLUTION_1080P50",
+         "RESOLUTION_1080P60",
++         "RESOLUTION_2160P24",
++         "RESOLUTION_2160P25",
+         "RESOLUTION_2160P30",
+         "RESOLUTION_2160P50",
+         "RESOLUTION_2160P60",
+         "RESOLUTION_4320P30",
+         "RESOLUTION_4320P60"
