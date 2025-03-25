@@ -44,6 +44,7 @@ SERVICES_COMMON = "\
     wpeframework-xcast.service \
     wpeframework-networkmanager.service \
     wpeframework-usersettings.service \
+    wpeframework-privacy.service \
     "
 
 do_install() {
