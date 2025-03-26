@@ -64,6 +64,7 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.4/0001-PR-1797.patch \
             file://thunderHangRecovery.patch \
             file://r4.4/001-PR1832-RDKTV-35315.patch \
+            file://r4.4/Update-Trace-Level-Logging-Logic.patch \
            "
 
 inherit systemd update-rc.d python3native add-version
@@ -141,7 +142,7 @@ EXTRA_OECMAKE += " \
     -DTREE_REFERENCE=${SRCREV_thunder} \
     -DPORT=${WPEFRAMEWORK_PORT} \
     -DBINDING=${WPEFRAMEWORK_BINDING} \
-    -DENABLED_TRACING_LEVEL=0 \
+    -DENABLED_TRACING_LEVEL=2 \
     -DPERSISTENT_PATH=${WPEFRAMEWORK_PERSISTENT_PATH} \
     -DSYSTEM_PREFIX=${WPEFRAMEWORK_SYSTEM_PREFIX} \
     -DIDLE_TIME=${WPEFRAMEWORK_IDLE_TIME} \
