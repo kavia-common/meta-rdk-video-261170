@@ -1,0 +1,35 @@
+commit d0ce6ac403b9c91b58932b164eb61ddf8ebc047e
+Author: Dosakayala Nagalakshmi <nadosakayala@synamedia.com>
+Date:   Wed Mar 26 16:19:03 2025 +0530
+
+    R4.4 error code patch
+
+diff --git a/Source/WPEFramework/PluginServer.h b/Source/WPEFramework/PluginServer.h
+index ad901d50..5c223bfa 100644
+--- a/Source/WPEFramework/PluginServer.h
++++ b/Source/WPEFramework/PluginServer.h
+@@ -1543,6 +1543,10 @@ namespace PluginHost {
+                                 response->Error.SetError(Core::ERROR_ILLEGAL_STATE);
+                                 response->Error.Text = _T("The service is in an illegal state!!!.");
+                                 break;
++                            case Core::ERROR_INVALID_PARAMETER:
++                                response->Error.SetError(Core::ERROR_INVALID_SIGNATURE);
++                                response->Error.Text = _T("Invalid Parameter");
++                                break;
+                             case static_cast<uint32_t>(~0):
+                                 response.Release();
+                                 break;
+diff --git a/Source/core/Portability.h b/Source/core/Portability.h
+index 8ef0907c..338f3075 100644
+--- a/Source/core/Portability.h
++++ b/Source/core/Portability.h
+@@ -875,7 +875,8 @@ namespace Core {
+         ERROR_CODE(ERROR_INPROC, 47) \
+         ERROR_CODE(ERROR_FAILED_REGISTERED, 48) \
+         ERROR_CODE(ERROR_FAILED_UNREGISTERED, 49) \
+-        ERROR_CODE(ERROR_ABORTED, 50)
++        ERROR_CODE(ERROR_ABORTED, 50) \
++        ERROR_CODE(ERROR_INVALID_PARAMETER, 51)
+ 
+     #define ERROR_CODE(CODE, VALUE) CODE = VALUE,
+ 
