@@ -15,7 +15,7 @@ LOGROTATE_ROTATION_MEM_telemetry2="3"
 
 DEPENDS += " webconfig-framework mountutils libsyswrapper rdkconfig"
 
-CFLAGS += " -DENABLE_RDKV_SUPPORT -DENABLE_PS_PROCESS_SEARCH -DFEATURE_SUPPORT_WEBCONFIG "
+CFLAGS += " -DENABLE_RDKV_SUPPORT -DENABLE_PS_PROCESS_SEARCH -DFEATURE_SUPPORT_WEBCONFIG -DPERSIST_LOG_MON_REF "
 CFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'whoami_enabled', '-DWHOAMI_ENABLED', '', d)}"
 CFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'use_serialized_mfg',  ' -DUSE_SERIALIZED_MANUFACTURER_NAME' , '', d)}"
 
