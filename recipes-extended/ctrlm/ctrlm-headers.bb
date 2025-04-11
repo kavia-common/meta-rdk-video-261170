@@ -8,8 +8,12 @@ DEPENDS = ""
 
 include ctrlm.inc
 
-SRCREV_ctrlm-headers = "${AUTOREV}"
-SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/control;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=ctrlm-headers"
+SRC_URI = "${CMF_GITHUB_ROOT}/control;protocol=${CMF_GIT_PROTOCOL};branch=develop;name=ctrlm-headers"
+PV = "1.0.7"
+PR = "r0"
+SRCREV_pn-ctrlm-headers = "6b94af708fc14a536868cb8f3d5002cf82059649"
+SRCREV_FORMAT = "ctrlm-headers"
+
 
 S = "${WORKDIR}/git"
 
