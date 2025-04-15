@@ -1,7 +1,8 @@
 [Unit]
 Description=wpeframework
 Before=xre-receiver.service
-After=local-fs.target @EXTRA_AFTER@
+After=local-fs.target securemount.service @EXTRA_AFTER@
+RequiresMountsFor=/opt/secure
 
 [Service]
 PIDFile=/var/run/WPEFramework.pid
