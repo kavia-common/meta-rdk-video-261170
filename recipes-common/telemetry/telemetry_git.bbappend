@@ -13,7 +13,7 @@ LOGROTATE_ROTATION_telemetry2="3"
 LOGROTATE_SIZE_MEM_telemetry2="512000"
 LOGROTATE_ROTATION_MEM_telemetry2="3"
 
-DEPENDS += " webconfig-framework mountutils libsyswrapper rdkconfig"
+DEPENDS += " webconfig-framework mountutils libsyswrapper rdkcertconfig"
 
 CFLAGS += " -DENABLE_RDKV_SUPPORT -DENABLE_PS_PROCESS_SEARCH -DFEATURE_SUPPORT_WEBCONFIG -DPERSIST_LOG_MON_REF "
 CFLAGS += "${@bb.utils.contains('DISTRO_FEATURES', 'whoami_enabled', '-DWHOAMI_ENABLED', '', d)}"
