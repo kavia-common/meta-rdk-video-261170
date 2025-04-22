@@ -16,7 +16,7 @@ RDEPENDS_${PN} += "devicesettings"
 
 NO_RECOMMENDATIONS = "1"
 
-AAMP_RELEASE_TAG_NAME ?= "7.3.1.0"
+AAMP_RELEASE_TAG_NAME ?= "7.4.1.0"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk sky-llama-g2' , '-DENABLE_PTS_RESTAMP=1', '', d)}"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk skyxione-alpaca-it sky-llama-it sky-llama-g2' , '-DENABLE_USE_SINGLE_PIPELINE=1', '', d)}"
 
