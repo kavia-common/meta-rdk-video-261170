@@ -4,7 +4,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=85bcfede74b96d9a58c6ea5d4b607e58"
 require include/thunder.inc
 
 
-DEPENDS = "zlib wpeframework-tools-native rfc"
+DEPENDS = "zlib wpeframework-tools-native rfc thunderhangrecovery"
 DEPENDS_append_libc-musl = " libexecinfo"
 DEPENDS += "breakpad-wrapper"
 
@@ -21,7 +21,6 @@ SRC_URI += "file://wpeframework-init \
            file://WPEFramework.env \
            file://network_manager_migration.conf \
            file://handling_wpeprocess.conf \
-           file://thunderHangRecovery.service \
            file://r4.4/Library_version_matched_with_release_tag.patch \
            file://r4.4/Remove_versioning_for_executables.patch \
            file://r4.4/wpeframework_version_r4.4.1.patch \
@@ -63,7 +62,6 @@ SRC_URI += "file://r4.4/0001-RDK-28534-Security-Agent-Utility-and-Logging.patch 
             file://r4.4/Thunder_Error_codes.patch \
             file://r4.4/Thunder_hung_SocketPort_close_DeleteChannel.patch \
             file://r4.4/0001-PR-1797.patch \
-            file://thunderHangRecovery.patch \
             file://r4.4/001-PR1832-RDKTV-35315.patch \
             file://r4.4/Update-Trace-Level-Logging-Logic.patch \
             file://r4.4/0001-SmarkLink-Crash-Fix.patch \
@@ -180,9 +178,6 @@ do_install_append() {
     install -d ${D}${systemd_unitdir}/system/wpeframework.service.d
     install -m 0644 ${WORKDIR}/network_manager_migration.conf ${D}${systemd_unitdir}/system/wpeframework.service.d
     install -m 0644 ${WORKDIR}/handling_wpeprocess.conf ${D}${systemd_unitdir}/system/wpeframework.service.d
-    install -m 0644 ${WORKDIR}/thunderHangRecovery.service ${D}${systemd_unitdir}/system
-    install -d ${D}${bindir}
-    install -m 0755 ${WORKDIR}/build/thunderHangRecovery ${D}${bindir}
 
 }
 
@@ -193,7 +188,6 @@ do_install_append() {
 }
 
 SYSTEMD_SERVICE_${PN} = "wpeframework.service"
-SYSTEMD_SERVICE_${PN} += "thunderHangRecovery.service"
 
 # ----------------------------------------------------------------------------
 
@@ -206,7 +200,6 @@ FILES_${PN} += "${libdir}/*.so ${datadir}/WPEFramework/* ${PKG_CONFIG_DIR}/*.pc"
 FILES_${PN} += "${includedir}/cdmi.h"
 FILES_${PN} += "${systemd_unitdir}/system/wpeframework.service.d/network_manager_migration.conf"
 FILES_${PN} += "${systemd_unitdir}/system/wpeframework.service.d/handling_wpeprocess.conf"
-FILES_${PN} += "${systemd_unitdir}/system/thunderHangRecovery.service"
 FILES_${PN}-dev += "${libdir}/cmake/*"
 FILES_${PN}-dbg += "${libdir}/wpeframework/proxystubs/.debug/"
 
@@ -230,7 +223,7 @@ INSANE_SKIP_${PN}-dbg += "dev-so"
 # ----------------------------------------------------------------------------
 
 RDEPENDS_${PN}_rpi = "userland"
-RDEPENDS_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-ext', '', d)}"
+RDEPENDS_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'rdk_svp', 'gst-svp-ext', '', d)} thunderhangrecovery"
 
 # Should be able to remove this when generic rdk_svp flag is added to Xi6 and XG1v4 product-config .inc files
 RDEPENDS_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'sage_svp', 'gst-svp-ext', '', d)}"
