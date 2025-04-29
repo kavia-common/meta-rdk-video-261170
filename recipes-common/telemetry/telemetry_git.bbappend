@@ -33,7 +33,7 @@ do_install_append () {
 }
 
 SYSTEMD_SERVICE_${PN} += "telemetry2_0.path"
-SYSTEMD_SERVICE_${PN} += "telemetry2_0.service"
+#SYSTEMD_SERVICE_${PN} += "telemetry2_0.service" don't enable T2 unless defaulted.
 EXTRA_OECONF += " --enable-mountutils"
 EXTRA_OECONF_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'gtestapp', ' --enable-gtestapp', '', d)}"
 
