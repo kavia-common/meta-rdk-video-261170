@@ -6,7 +6,7 @@ PR = "r1"
 PV = "3.0+git${SRCPV}"
 
 S = "${WORKDIR}/git"
-inherit cmake pkgconfig python3native
+inherit cmake pkgconfig python3native syslog-ng-config-gen logrotate
 
 SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main \
            file://0002-RDK-28534-Comcast-Security-Agent-changes.patch \
@@ -33,8 +33,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            ${@bb.utils.contains('DISTRO_FEATURES', 'rdkshell_remove_graphics_subsystem','file://0001-rdkshell-remove-graphics-subsystem.patch','',d)} \
           "
 
-# Apr 28, 2025
-SRCREV = "6d01f8f1ecab9fea48862f7fdb159e9f612b0910"
+# May 05, 2025
+SRCREV = "f9ffe5ab0d63a14a7617d689bbeca518b1b9dd32"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
@@ -64,6 +64,7 @@ include include/snapshot.inc
 include include/webkitbrowser.inc
 include include/packager.inc
 include include/texttospeech.inc
+include include/maintenanceMgr.inc
 
 WPEFRAMEWORK_LOCATIONSYNC_URI ?= "http://jsonip.metrological.com/?target=wpe"
 
@@ -85,7 +86,6 @@ PACKAGECONFIG ?= " contentprotection \
     ${@bb.utils.contains('DISTRO_FEATURES', 'rdkshell',             'rdkshell', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'DAC-sec',              'ocicontainersec', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'wifi', 'wifimanager network', '', d)} \
-    ${@bb.utils.contains('DISTRO_FEATURES', 'enable_maintenance_manager', 'maintenancemanager', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'fireboltmediaplayer', 'fireboltmediaplayer', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'dlnasupport', ' dlna', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'flex2_rdk', ' hdmicecsource', ' ', d)} \
@@ -151,7 +151,6 @@ PACKAGECONFIG[securityagent]        = "-DPLUGIN_SECURITYAGENT=ON -DPLUGIN_SECURI
 PACKAGECONFIG[stateobserver]        = "-DPLUGIN_STATEOBSERVER=ON,-DPLUGIN_STATEOBSERVER=OFF,iarmbus iarmmgrs cjson,iarmbus cjson"
 PACKAGECONFIG[systemaudioplayer]    = "-DPLUGIN_SYSTEMAUDIOPLAYER=ON,,wpeframework-interfaces trower-base64 boost websocketpp wpeframework-clientlibraries openssl gstreamer1.0 gstreamer1.0-plugins-base,wpeframework-interfaces trower-base64 wpeframework-clientlibraries openssl gstreamer1.0 gstreamer1.0-plugins-base"
 PACKAGECONFIG[systemdconnector]     = "-DPLUGIN_SYSTEMDCONNECTOR=ON,-DPLUGIN_SYSTEMDCONNECTOR=OFF,"
-PACKAGECONFIG[maintenancemanager]   = "-DPLUGIN_MAINTENANCEMANAGER=ON,-DPLUGIN_MAINTENANCEMANAGER=OFF,iarmbus iarmmgrs rfc,iarmbus rfc"
 PACKAGECONFIG[systemservices]       = "-DPLUGIN_SYSTEMSERVICES=ON,-DPLUGIN_SYSTEMSERVICES=OFF,iarmbus iarmmgrs rfc devicesettings curl,tzcode iarmbus rfc devicesettings curl"
 PACKAGECONFIG[systimemgrsupport]    = "-DBUILD_ENABLE_SYSTIMEMGR_SUPPORT=ON,,systimemgrinetrface,"
 PACKAGECONFIG[telemetry]            = "-DPLUGIN_TELEMETRY=ON,,iarmbus iarmmgrs rfc rbus,iarmbus rfc rbus"
