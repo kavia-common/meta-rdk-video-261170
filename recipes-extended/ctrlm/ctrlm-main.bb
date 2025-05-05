@@ -10,6 +10,7 @@ DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " 
 RDEPENDS_${PN}_append = " devicesettings iarmbus"
 
 DEPENDS_append = " ctrlm-hal-irdb"
+RDEPENDS_${PN}_append = " ctrlm-hal-irdb"
 
 PROVIDES = "ctrlm"
 RPROVIDES_${PN} = "ctrlm"
@@ -23,9 +24,9 @@ SYSLOG-NG_LOGRATE_ctrlm = "medium"
 
 
 SRC_URI = "${CMF_GITHUB_ROOT}/control;protocol=${CMF_GIT_PROTOCOL};name=ctrlm-main"
-PV = "1.0.10"
+PV = "1.1.0"
 PR = "r0"
-SRCREV_pn-ctrlm-main = "5bdb9ed9c181126cd83f422a0daa088df671b691"
+SRCREV_pn-ctrlm-main = "99d9e3bda6e59542970eadcdcaaa825d6d5875e8"
 SRCREV_FORMAT = "ctrlm-main"
 
 EXTRA_OECMAKE_append = " -DGIT_BRANCH=develop"
@@ -178,11 +179,7 @@ BLE_ENABLED   = "${@bb.utils.contains('MACHINE_FEATURES', 'ble-rcu' ,'true', 'fa
 
 addtask ctrlm_config after do_configure before do_compile
 do_ctrlm_config() {
-    if [ "${RF4CE_ENABLED}" = false -a "${BLE_ENABLED}" = true ]; then
-        echo '{"network_rf4ce":{}}' > ${CTRLM_CONFIG_MAIN_SUB}
-    fi
-
-    if [ "${BLE_ENABLED}" = false -a "${RF4CE_ENABLED}" = true ]; then
+    if [ "${BLE_ENABLED}" = false ]; then
         echo '{"network_ble":{}}' > ${CTRLM_CONFIG_MAIN_SUB}
     fi
 }
@@ -200,7 +197,8 @@ do_install_append() {
     install -d ${D}${systemd_unitdir}/system
     install -m 0644 ${RECIPEDIR}/ctrlm-main.service ${D}${systemd_unitdir}/system/
 
-    if ${@bb.utils.contains('EXTRA_OECMAKE', '-DRF4CE_ENABLED=ON', 'true', 'false', d)}; then
+    #TODO still need to move the systemd logic to vendor layer
+    if [ "${RF4CE_ENABLED}" = "true" ]; then
        install -d ${D}${systemd_unitdir}/system/ctrlm-main.service.d/
        install -m 0644 ${RECIPEDIR}/1_rf4ce.conf ${D}${systemd_unitdir}/system/ctrlm-main.service.d/
     fi

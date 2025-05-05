@@ -9,9 +9,9 @@ DEPENDS = ""
 include ctrlm.inc
 
 SRC_URI = "${CMF_GITHUB_ROOT}/control;protocol=${CMF_GIT_PROTOCOL};name=ctrlm-headers"
-PV = "1.0.10"
+PV = "1.1.0"
 PR = "r0"
-SRCREV_pn-ctrlm-headers = "5bdb9ed9c181126cd83f422a0daa088df671b691"
+SRCREV_pn-ctrlm-headers = "99d9e3bda6e59542970eadcdcaaa825d6d5875e8"
 SRCREV_FORMAT = "ctrlm-headers"
 
 
@@ -59,10 +59,9 @@ do_install() {
     install -m 644 ${S}/src/asb/ctrlm_asb.h ${D}${includedir}/ctrlm_private
 
     # IRDB Support
-    install -m 644 ${S}/src/irdb/ctrlm_irdb_factory.h ${D}${includedir}/ctrlm_private
-    install -m 644 ${S}/src/irdb/ctrlm_irdb.h ${D}${includedir}
-    install -m 644 ${S}/src/ipc/ctrlm_ipc_iarm.h ${D}${includedir}
-    install -m 644 ${S}/src/irdb/ipc/ctrlm_irdb_ipc_iarm_thunder.h ${D}${includedir}/ctrlm_private
+    install -m 644 ${S}/src/irdb/ctrlm_irdb_interface.h ${D}${includedir}/ctrlm_private
+    install -m 644 ${S}/src/ipc/ctrlm_ipc_iarm.h ${D}${includedir}/ctrlm_private
+    install -m 644 ${S}/src/irdb/ctrlm_irdb_plugin.h ${D}${includedir}/ctrlm_private
 
     # Network Support
     install -m 644 ${S}/src/ctrlm.h ${D}${includedir}/ctrlm_private
