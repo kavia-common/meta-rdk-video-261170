@@ -16,7 +16,7 @@ SRCREV_sysintdevice = "${AUTOREV}"
 SRCREV_FORMAT = "sysintgeneric_sysintdevice"
 
 S = "${WORKDIR}/git/device"
-SYSLOG-NG_FILTER = " systemd dropbear gstreamer-cleanup card-provision-check dibbler rfc-config update-device-details ping-telemetry applications vitalprocess-info iptables mount_log swupdate reboot-reason messages rdnssd"
+SYSLOG-NG_FILTER = " systemd dropbear gstreamer-cleanup card-provision-check dibbler update-device-details ping-telemetry applications vitalprocess-info iptables mount_log swupdate reboot-reason messages rdnssd"
 inherit systemd syslog-ng-config-gen logrotate
 
 SYSLOG-NG_FILTER_append_client = " ConnectionStats systemd_timesyncd"
@@ -55,9 +55,6 @@ SYSLOG-NG_LOGRATE_card-provision-check = "low"
 SYSLOG-NG_SERVICE_dibbler = "dibbler.service"
 SYSLOG-NG_DESTINATION_dibbler = "dibbler.log"
 SYSLOG-NG_LOGRATE_dibbler = "medium"
-SYSLOG-NG_SERVICE_rfc-config = "rfc-config.service"
-SYSLOG-NG_DESTINATION_rfc-config = "rfcscript.log"
-SYSLOG-NG_LOGRATE_rfc-config = "low"
 SYSLOG-NG_SERVICE_update-device-details = "update-device-details.service"
 SYSLOG-NG_DESTINATION_update-device-details = "device_details.log"
 SYSLOG-NG_LOGRATE_update-device-details = "low"
@@ -134,7 +131,6 @@ do_install() {
                 install -D -m 0644 ${S}/../systemd_units/after_dumplog.conf ${D}${systemd_unitdir}/system/dcm-log.service.d/dcm-log.conf
             fi
 
-            install -m 0644 ${S}/../systemd_units/rfc-config.service ${D}${systemd_unitdir}/system
             install -m 0644 ${S}/../systemd_units/swupdate.service ${D}${systemd_unitdir}/system
 
             rm -rf ${D}${base_libdir}/rdk/StartDCM_maintaince.sh
@@ -462,7 +458,7 @@ do_install_append_rdktv() {
 }
 
 SYSTEMD_SERVICE_${PN} = "hosts.service"
-SYSTEMD_SERVICE_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_maintenance_manager', bb.utils.contains('DISTRO_FEATURES', 'whoami_enabled', 'dcm.path', 'dcm.service', d), 'dcm-log.service rfc-config.service swupdate.service', d)}"
+SYSTEMD_SERVICE_${PN} += "${@bb.utils.contains('DISTRO_FEATURES', 'enable_maintenance_manager', bb.utils.contains('DISTRO_FEATURES', 'whoami_enabled', 'dcm.path', 'dcm.service', d), 'dcm-log.service swupdate.service', d)}"
 SYSTEMD_SERVICE_${PN} += "log-rdk-start.service"
 SYSTEMD_SERVICE_${PN} += "build-time-setter.service"
 SYSTEMD_SERVICE_${PN} += "previous-log-backup.service"

@@ -8,7 +8,7 @@ PV = "3.0+git${SRCPV}"
 S = "${WORKDIR}/git"
 inherit cmake pkgconfig python3native syslog-ng-config-gen logrotate
 
-SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main \
+SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;nobranch=1 \
            file://0002-RDK-28534-Comcast-Security-Agent-changes.patch \
            file://index.html \
            file://thunder_acl.json \
@@ -33,8 +33,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            ${@bb.utils.contains('DISTRO_FEATURES', 'rdkshell_remove_graphics_subsystem','file://0001-rdkshell-remove-graphics-subsystem.patch','',d)} \
           "
 
-# Jul 25, 2025
-SRCREV = "c91d97e3c908bd0ec893afe2abe8229e84a40bfc"
+# Jul 30, 2025
+SRCREV = "c720bc21d229216a13bbc022d170c2bf76e8659a"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
