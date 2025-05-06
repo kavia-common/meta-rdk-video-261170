@@ -6,7 +6,7 @@ LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
 
-SRC_URI = "${CMF_GITHUB_ROOT}/xr-voice-sdk;protocol=${CMF_GIT_PROTOCOL};branch=develop;name=xr-voice-sdk-headers"
+SRC_URI = "${CMF_GITHUB_ROOT}/xr-voice-sdk;protocol=${CMF_GIT_PROTOCOL};name=xr-voice-sdk-headers"
 PV = "1.0.4"
 PR = "r0"
 SRCREV_pn-xr-voice-sdk-headers = "f29c4504849779fd8fa6a14784b91efbb18e8886"
