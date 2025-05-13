@@ -8,7 +8,7 @@ PV = "git${SRCPV}"
 
 SRC_URI = "git://github.com/rdkcentral/rdkv-halif-tvsettings.git;protocol=git;branch=develop"
 #Component tag
-SRCREV = "2.2.0"
+SRCREV = "2.2.2"
 
 S = "${WORKDIR}/git"
 
