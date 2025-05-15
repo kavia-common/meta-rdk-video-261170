@@ -1,20 +1,20 @@
-From bc38dd3a96c9982d287a5d463614d800e50ee609 Mon Sep 17 00:00:00 2001
-From: Adrian Muzyka <adrian.muzyka@consult.red>
-Date: Wed, 30 Oct 2024 10:22:07 +0000
+From 811674f500cdca992cb2bc87579c42e918c05ac8 Mon Sep 17 00:00:00 2001
+From: Adrian Muzyka <Adrian_Muzyka@comcast.com>
+Date: Thu, 15 May 2025 10:19:05 +0000
 Subject: [PATCH] RDK-51273: Add IAnalytics interface
 
 ---
- interfaces/IAnalytics.h | 39 +++++++++++++++++++++++++++++++++++++++
+ interfaces/IAnalytics.h | 41 +++++++++++++++++++++++++++++++++++++++++
  interfaces/Ids.h        |  4 +++-
- 2 files changed, 42 insertions(+), 1 deletion(-)
+ 2 files changed, 44 insertions(+), 1 deletion(-)
  create mode 100644 interfaces/IAnalytics.h
 
 diff --git a/interfaces/IAnalytics.h b/interfaces/IAnalytics.h
 new file mode 100644
-index 0000000..c33d8e0
+index 0000000..f88fc92
 --- /dev/null
 +++ b/interfaces/IAnalytics.h
-@@ -0,0 +1,39 @@
+@@ -0,0 +1,41 @@
 +#pragma once
 +
 +#include "Module.h"
@@ -41,6 +41,7 @@ index 0000000..c33d8e0
 +        // @param cetList: List of CETs
 +        // @param epochTimestamp: Epoch timestamp of the event
 +        // @param uptimeTimestamp: Uptime timestamp of the event
++	// @param appId: Durable App Id string
 +        // @param eventPayload: Payload of the event
 +
 +        virtual Core::hresult SendEvent(const string& eventName /* @in @text eventName*/,
@@ -50,6 +51,7 @@ index 0000000..c33d8e0
 +                                   IStringIterator* const& cetList /* @in @text cetList*/,
 +                                   const uint64_t epochTimestamp /* @in @text epochTimestamp*/,
 +                                   const uint64_t uptimeTimestamp /* @in @text uptimeTimestamp*/,
++				   const string& appId /* @in @text appId */,
 +                                   const string& eventPayload /* @in @text eventPayload*/ ) = 0;
 +    };
 +}
