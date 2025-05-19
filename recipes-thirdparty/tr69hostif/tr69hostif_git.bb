@@ -13,7 +13,7 @@ SRCREV_FORMAT = "default"
 
 S = "${WORKDIR}/git"
 
-DEPENDS = "iarmbus iarmmgrs e2fsprogs libsoup-2.4 libsyswrapper yajl \
+DEPENDS = "iarmbus iarmmgrs e2fsprogs libsoup libsyswrapper yajl \
            devicesettings procps glib-2.0 \
            storagemanager cjson libtinyxml2\
 	  "
@@ -65,7 +65,7 @@ DEPENDS += " rbus "
 LDFLAGS_append += " -lrbus "
 CXXFLAGS_append += " -I${includedir}/rbus "
 
-RDEPENDS_${PN} += "devicesettings bash"
+RDEPENDS_${PN} += "devicesettings bash libsoup"
 RDEPENDS_${PN} += "${PN}-conf"
 
 RDEPENDS_${PN}_append_client += " netsrvmgr"
