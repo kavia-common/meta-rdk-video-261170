@@ -5,12 +5,13 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-PV = "1.0-git${SRCPV}"
 
-SRCREV_xr-voice-sdk = "${AUTOREV}"
-SRCREV_FORMAT       = "xr-voice-sdk"
+SRC_URI = "${CMF_GITHUB_ROOT}/xr-voice-sdk;protocol=${CMF_GIT_PROTOCOL};branch=develop;name=xr-voice-sdk-headers"
+PV = "1.0.4"
+PR = "r0"
+SRCREV_pn-xr-voice-sdk-headers = "f29c4504849779fd8fa6a14784b91efbb18e8886"
+SRCREV_FORMAT = "xr-voice-sdk-headers"
 
-SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/xr-voice-sdk;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=xr-voice-sdk"
 
 S = "${WORKDIR}/git"
 

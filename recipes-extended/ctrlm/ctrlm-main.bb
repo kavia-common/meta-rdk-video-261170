@@ -18,8 +18,15 @@ SYSLOG-NG_SERVICE_ctrlm = "ctrlm-hal-rf4ce.service ctrlm-main.service"
 SYSLOG-NG_DESTINATION_ctrlm = "ctrlm_log.txt"
 SYSLOG-NG_LOGRATE_ctrlm = "medium"
 
-PV = "${RDK_RELEASE}+git${SRCPV}"
-SRC_URI        = "${CMF_GIT_ROOT}/rdk/components/generic/control;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=default"
+
+SRC_URI = "${CMF_GITHUB_ROOT}/control;protocol=${CMF_GIT_PROTOCOL};branch=develop;name=ctrlm-main"
+PV = "1.0.7"
+PR = "r0"
+SRCREV_pn-ctrlm-main = "6b94af708fc14a536868cb8f3d5002cf82059649"
+SRCREV_FORMAT = "ctrlm-main"
+
+EXTRA_OECMAKE_append = " -DGIT_BRANCH=develop"
+
 SRC_URI_append = " file://ctrlm-main.service"
 SRC_URI_append = " file://1_rf4ce.conf"
 SRC_URI_append = " file://ctrlm-hal-rf4ce.service"
@@ -171,7 +178,6 @@ EXTRA_OECMAKE_append = "${@ ' -DXRSR_SDT=ON' if (d.getVar('SUPPORT_VOICE_DEST_AL
 DEPENDS_append   = "${@ ' virtual-mic' if (d.getVar('SUPPORT_VOICE_DEST_ALSA',   expand=False) == "true") else ''}"
 
 EXTRA_OECMAKE_append = " -DCMAKE_SYSROOT=${RECIPE_SYSROOT}"
-EXTRA_OECMAKE_append = " -DGIT_BRANCH=${CMF_GIT_BRANCH}"
 EXTRA_OECMAKE_append = "${@bb.utils.contains('DISTRO_FEATURES', 'ctrlm_mic_tap', ' -DMIC_TAP=ON', '', d)}"
 
 RF4CE_ENABLED = "${@bb.utils.contains('MACHINE_FEATURES', 'rf4ce' ,'true', 'false', d)}"

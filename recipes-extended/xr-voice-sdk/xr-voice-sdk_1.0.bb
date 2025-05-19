@@ -5,12 +5,14 @@ SECTION = "console/utils"
 LICENSE = "Apache-2.0"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=175792518e4ac015ab6696d16c4f607e"
 
-PV = "1.0-git${SRCPV}"
 
-SRCREV_xr-voice-sdk = "${AUTOREV}"
-SRCREV_FORMAT       = "xr-voice-sdk"
+SRC_URI = "${CMF_GITHUB_ROOT}/xr-voice-sdk;protocol=${CMF_GIT_PROTOCOL};branch=develop;name=xr-voice-sdk"
+PV = "1.0.4"
+PR = "r0"
+SRCREV_pn-xr-voice-sdk = "f29c4504849779fd8fa6a14784b91efbb18e8886"
+SRCREV_FORMAT = "xr-voice-sdk"
 
-SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/xr-voice-sdk;protocol=${CMF_GIT_PROTOCOL};branch=${CMF_GIT_BRANCH};name=xr-voice-sdk"
+EXTRA_OECMAKE_append = " -DGIT_BRANCH=develop"
 
 S = "${WORKDIR}/git"
 
@@ -75,8 +77,6 @@ do_clean_oem_config() {
 
 EXTRA_OECMAKE_append = " -DCMAKE_SYSROOT=${RECIPE_SYSROOT}"
 EXTRA_OECMAKE_append = " -DSTAGING_BINDIR_NATIVE=${STAGING_BINDIR_NATIVE}"
-
-EXTRA_OECMAKE_append = " -DGIT_BRANCH=${CMF_GIT_BRANCH}"
 
 EXTRA_OECMAKE_append = "${@ ' -DHTTP_ENABLED=ON'    if (d.getVar('ENABLE_HTTP_SUPPORT', expand=False) == "1")  else ''}"
 EXTRA_OECMAKE_append = "${@ ' -DWS_ENABLED=ON -DWS_NOPOLL_PATCHES=ON' if (d.getVar('ENABLE_WS_SUPPORT',   expand=False) == "1")  else ''}"
