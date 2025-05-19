@@ -9,9 +9,9 @@ DEPENDS = ""
 include ctrlm.inc
 
 SRC_URI = "${CMF_GITHUB_ROOT}/control;protocol=${CMF_GIT_PROTOCOL};name=ctrlm-headers"
-PV = "1.0.9"
+PV = "1.0.10"
 PR = "r0"
-SRCREV_pn-ctrlm-headers = "e877c39d448391a8cc41a118cecb205ba47f8d40"
+SRCREV_pn-ctrlm-headers = "5bdb9ed9c181126cd83f422a0daa088df671b691"
 SRCREV_FORMAT = "ctrlm-headers"
 
 

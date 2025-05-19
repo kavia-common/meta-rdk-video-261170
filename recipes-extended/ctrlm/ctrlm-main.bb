@@ -23,9 +23,9 @@ SYSLOG-NG_LOGRATE_ctrlm = "medium"
 
 
 SRC_URI = "${CMF_GITHUB_ROOT}/control;protocol=${CMF_GIT_PROTOCOL};name=ctrlm-main"
-PV = "1.0.9"
+PV = "1.0.10"
 PR = "r0"
-SRCREV_pn-ctrlm-main = "e877c39d448391a8cc41a118cecb205ba47f8d40"
+SRCREV_pn-ctrlm-main = "5bdb9ed9c181126cd83f422a0daa088df671b691"
 SRCREV_FORMAT = "ctrlm-main"
 
 EXTRA_OECMAKE_append = " -DGIT_BRANCH=develop"
