@@ -5,8 +5,11 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 SECTION = "base"
 DEPENDS = "sqlite3 curl rdkversion jansson glib-2.0 systemd iarmbus iarmmgrs breakpad util-linux devicesettings nopoll rfc libarchive safec-common-wrapper gperf-native xr-voice-sdk libsyswrapper"
 
+
 DEPENDS_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' safec', " ", d)}"
 RDEPENDS_${PN}_append = " devicesettings iarmbus"
+
+DEPENDS_append = " ctrlm-hal-irdb"
 
 PROVIDES = "ctrlm"
 RPROVIDES_${PN} = "ctrlm"
@@ -64,13 +67,6 @@ EXTRA_OECMAKE_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' -DUS
 #EXTRA_OECMAKE_append = " -DMEM_DEBUG=ON"
 #EXTRA_OECMAKE_append = " -DANSI_CODES_DISABLED=ON"
 
-# Default to HDMI / CEC discovery for IRDB
-# Options: NONE / HDMI / CEC / ALL
-IRDB_DISCOVERY_DEFAULT = "ALL"
-IRDB_DISCOVERY ??= "${IRDB_DISCOVERY_DEFAULT}"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('IRDB_DISCOVERY', 'ALL', ' -DIRDB_HDMI_DISCOVERY=ON -DIRDB_CEC_DISCOVERY=ON', '', d)}"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('IRDB_DISCOVERY', 'HDMI', ' -DIRDB_HDMI_DISCOVERY=ON', '', d)}"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('IRDB_DISCOVERY', 'CEC', ' -DIRDB_CEC_DISCOVERY=ON', '', d)}"
 
 # Thunder Dependency
 THUNDER             ??= "false"
@@ -132,9 +128,6 @@ EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH', 'true', ' -DAUTH_ENABLED=ON
 AUTH_ACTIVATION_STATUS ?= "false"
 EXTRA_OECMAKE_append = "${@bb.utils.contains('AUTH_ACTIVATION_STATUS', 'true', ' -DAUTH_ACTIVATION_STATUS=ON', '', d)}"
 
-
-IRDB ??= "false"
-EXTRA_OECMAKE_append = "${@bb.utils.contains('IRDB', 'true', ' -DIRDB=ON', '', d)}"
 
 RF4CE_PACKET_ANALYSIS ??= "false"
 EXTRA_OECMAKE_append = "${@bb.utils.contains('RF4CE_PACKET_ANALYSIS', 'true', ' -DRF4CE_PACKET_ANALYSIS=ON', '', d)}"
