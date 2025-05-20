@@ -14,19 +14,17 @@ NETWORKMANAGER_STUN_PORT ?= "19302"
 NETWORKMANAGER_LOGLEVEL ?= "3"
 
 PR = "r0"
-PV = "0.15.0"
+PV = "0.17.0"
 S = "${WORKDIR}/git"
 
 SRC_URI = "git://github.com/rdkcentral/networkmanager.git;protocol=https;branch=main"
 
-# Apr 24, 2025
-SRCREV = "a5b1f0769ea80ee7a345c8f3db1b1d4f8d16658d"
+# Apr 28, 2025
+SRCREV = "c6ec56a8ea32794f4f7b4bca87a6de0c66672703"
 
 DEPENDS = " openssl rdk-logger zlib boost curl glib-2.0 wpeframework wpeframework-interfaces wpeframework-tools-native libsoup-2.4 gupnp gssdp telemetry ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', ' iarmbus iarmmgrs ', d)} "
 RDEPENDS_${PN} += " wpeframework rdk-logger curl ${@bb.utils.contains('DISTRO_FEATURES', 'ENABLE_NETWORKMANAGER', ' networkmanager ', ' iarmbus iarmmgrs ', d)} "
-
 inherit cmake pkgconfig python3native
-
 # Specify any options you want to pass to cmake using EXTRA_OECMAKE:
 EXTRA_OECMAKE += " \
                 -DCMAKE_SYSROOT=${STAGING_DIR_HOST} \
@@ -44,26 +42,22 @@ EXTRA_OECMAKE += " \
                 -DENABLE_ROUTER_DISCOVERY_TOOL=ON \
                 -DUSE_TELEMETRY=ON \
                 "
-
 # Configure Logging for the Router Discovery Tool
 inherit syslog-ng-config-gen logrotate
 SYSLOG-NG_FILTER = "routerDiscovery"
 SYSLOG-NG_SERVICE_routerDiscovery = "routerDiscovery@wlan0.service routerDiscovery@eth0.service"
 SYSLOG-NG_DESTINATION_routerDiscovery = "routerInfo.log"
 SYSLOG-NG_LOGRATE_routerDiscovery = "low"
-
 LOGROTATE_NAME="routerDiscovery"
 LOGROTATE_LOGNAME_routerDiscovery="routerInfo.log"
 LOGROTATE_SIZE_routerDiscovery="512000"
 LOGROTATE_ROTATION_routerDiscovery="3"
 LOGROTATE_SIZE_MEM_routerDiscovery="512000"
 LOGROTATE_ROTATION_MEM_routerDiscovery="3"
-
 #Restrict debian package renaming
 DEBIAN_NOAUTONAME_${PN} = "1"
 DEBIAN_NOAUTONAME_${PN}-dev = "1"
 DEBIAN_NOAUTONAME_${PN}-dbg = "1"
-
 # Configure RootFS stuff
 FILES_${PN} += "${bindir}/* "
 FILES_${PN} += "${libdir}/* "
@@ -71,3 +65,5 @@ FILES_${PN} += "${sysconfdir}/* "
 FILES_${PN} += "${systemd_unitdir}/system/* "
 FILES_${PN} += "${base_libdir}/rdk/*"
 FILES_${PN}-dev += "${includedir}/*"
+
+### End Of File ###
