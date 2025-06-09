@@ -10,8 +10,8 @@ SRCREV_hdmicec = "${AUTOREV}"
 SRCREV_FORMAT = "hdmicec"
 
 
-DEPENDS = "glib-2.0 dbus iarmbus devicesettings hdmicecheader virtual/hdmicec-hal iarmmgrs-hal-headers"
-RDEPENDS_${PN} = " devicesettings"
+DEPENDS = "glib-2.0 dbus iarmbus devicesettings hdmicecheader virtual/hdmicec-hal iarmmgrs-hal-headers telemetry"
+RDEPENDS_${PN} = " devicesettings telemetry"
 
 DEPENDS += "safec-common-wrapper"
 
