@@ -49,6 +49,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r4.4/0001-RDK-56460-Fix-camel-case.patch \
            file://r4.4/0001-PlayerInfo-changes-to-list-AV1-codec.patch\
            file://r4.4/0001-DELIA-68125-Update-interface-to-have-representative-.patch \
+           file://r4.4/0001-RDKEMW-2565_ReleaseVersion_and_ChipSet.patch \
            "
 #
 # Oct 17, 2023
