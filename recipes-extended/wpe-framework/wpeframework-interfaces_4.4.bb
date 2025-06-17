@@ -51,6 +51,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r4.4/0001-DELIA-68125-Update-interface-to-have-representative-.patch \
            file://r4.4/0001-RDKEMW-2565_ReleaseVersion_and_ChipSet.patch \
            file://r4.4/0001-DELIA-68186-Update-interface-to-have-closeSessionRes.patch \
+           file://r4.4/0001-DELIA-68254-Update-the-interface-for-handling-the-sp.patch \
            "
 #
 # Oct 17, 2023
