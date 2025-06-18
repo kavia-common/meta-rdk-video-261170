@@ -14,7 +14,7 @@ Environment="XDG_DATA_HOME=/opt/QT/home"
 Environment="LD_PRELOAD=/usr/lib/libwayland-client.so.0:/usr/lib/libwayland-egl.so.0"
 Environment="RDKSHELL_EASTER_EGG_FILE=/etc/rdkshell_eastereggs.conf"
 ExecStart=-/usr/bin/WPEFramework -b
-ExecStartPre=/bin/sh -c '/lib/rdk/updatePreviousRebootInfo.sh; if [ -f /lib/rdk/logMilestone.sh ];then sh /lib/rdk/logMilestone.sh "WPE_FRAMEWORK_START"; fi;'
+ExecStartPre=/bin/sh -c  'if [ -f /lib/rdk/logMilestone.sh ];then sh /lib/rdk/logMilestone.sh "WPE_FRAMEWORK_START"; fi;'
 ExecStop=/bin/kill $MAINPID
 ExecStartPost=/bin/touch /tmp/wpeframeworkstarted
 Restart=always
