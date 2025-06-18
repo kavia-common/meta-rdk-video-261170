@@ -1,0 +1,26 @@
+From 90aa158ba9f5d50ac7600822e4867eea0795551d Mon Sep 17 00:00:00 2001
+From: vjoshi718 <vidhathri_joshi@comcast.com>
+Date: Fri, 18 Apr 2025 06:30:08 +0000
+Subject: [PATCH] PlayerInfo changes to list AV1 codec
+
+---
+ interfaces/IPlayerInfo.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/interfaces/IPlayerInfo.h b/interfaces/IPlayerInfo.h
+index 0356cd0..6c091c4 100644
+--- a/interfaces/IPlayerInfo.h
++++ b/interfaces/IPlayerInfo.h
+@@ -56,7 +56,8 @@ namespace Exchange {
+             VIDEO_MPEG4,
+             VIDEO_VP8,
+             VIDEO_VP9,
+-            VIDEO_VP10
++            VIDEO_VP10,
++	    VIDEO_AV1
+         };
+ 
+         enum PlaybackResolution : uint8_t {
+-- 
+2.25.1
+

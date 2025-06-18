@@ -46,6 +46,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r4.4/0001-set-challengesize-out-buffer.patch \
            file://r4.4/0001-RDK-56378-diff-between-spec-version-14-and-30.patch \
            file://r4.4/0001-RDK-56460-Fix-camel-case.patch \
+           file://r4.4/0001-PlayerInfo-changes-to-list-AV1-codec.patch\
            "
 #
 # Oct 17, 2023
