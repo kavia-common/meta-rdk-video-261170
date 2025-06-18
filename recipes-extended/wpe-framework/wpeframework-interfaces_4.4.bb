@@ -43,6 +43,7 @@ SRC_URI = "git://github.com/rdkcentral/ThunderInterfaces.git;protocol=git;branch
            file://r4.4/0002-DELIA-66976-specially-for-comcast-bring-back-the-old.patch \
            file://0001-RDKV-48604-User-Settings-Ids.patch \
            file://r4.4/0001-DELIA-66805-Supported-Resolution-Failure.patch \
+           file://r4.4/RDK-56578.patch \
            file://r4.4/0001-set-challengesize-out-buffer.patch \
            file://r4.4/0001-RDK-56378-diff-between-spec-version-14-and-30.patch \
            file://r4.4/0001-RDK-56460-Fix-camel-case.patch \

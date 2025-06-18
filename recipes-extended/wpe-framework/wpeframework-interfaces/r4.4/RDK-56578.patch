@@ -1,0 +1,12 @@
+diff -upr a/jsonrpc/DeviceInfo.json b/jsonrpc/DeviceInfo.json
+--- a/jsonrpc/DeviceInfo.json	2025-04-26 03:23:34.926094492 +0300
++++ b/jsonrpc/DeviceInfo.json	2025-04-26 03:25:08.461483122 +0300
+@@ -333,7 +333,7 @@
+     "devicetype": {
+       "type": "string",
+       "enum": [
+-        "tv",
++        "IpTv",
+         "IpStb",
+         "QamIpStb"
+       ],
