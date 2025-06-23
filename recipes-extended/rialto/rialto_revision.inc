@@ -7,6 +7,6 @@
 #
 # Please contact DL-Rialto@sky.uk if you want to change this file or in case of problems
 
-RIALTO_VERSION ?= "v0.10.0"
+RIALTO_VERSION ?= "v0.11.0"
 RIALTO_OCDM_VERSION ?= "v0.9.0"
-RIALTO_GSTREAMER_VERSION ?= "v0.9.6"
+RIALTO_GSTREAMER_VERSION ?= "v0.10.0"
