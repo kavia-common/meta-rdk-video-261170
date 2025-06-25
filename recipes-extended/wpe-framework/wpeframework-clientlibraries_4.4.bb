@@ -23,9 +23,9 @@ SRC_URI = "git://github.com/rdkcentral/ThunderClientLibraries.git;protocol=git;b
            file://0001-reconnect-if-connection-establishment-is-failed.patch \
            file://0001-check-_session-has-a-valid-pointer.patch \
            file://0001-DELIA-64727-Prealloc-secure-memory-before-decrypt.patch \
-           file://0001-error-handling-if-session-is-not-valid.patch \
            file://0001-Add-vault-platform-case.patch \
            file://r4.4/RDK-55149.patch \
+           file://0001-error-handling-if-invalid-external-input.patch \
           "
 
 # Oct 17, 2023
