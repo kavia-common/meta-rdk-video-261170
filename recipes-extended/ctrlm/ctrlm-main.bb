@@ -24,12 +24,12 @@ SYSLOG-NG_LOGRATE_ctrlm = "medium"
 
 
 SRC_URI = "${CMF_GITHUB_ROOT}/control;protocol=${CMF_GIT_PROTOCOL};name=ctrlm-main"
-PV = "1.1.0"
+PV = "1.1.1"
 PR = "r0"
-SRCREV_pn-ctrlm-main = "99d9e3bda6e59542970eadcdcaaa825d6d5875e8"
+SRCREV_pn-ctrlm-main = "577fc2b835930b9698bcc17bf554424858ce4275"
 SRCREV_FORMAT = "ctrlm-main"
 
-EXTRA_OECMAKE_append = " -DGIT_BRANCH=develop"
+EXTRA_OECMAKE_append = " -DGIT_BRANCH=develop_v1.1.1"
 
 SRC_URI_append = " file://ctrlm-main.service"
 SRC_URI_append = " file://1_rf4ce.conf"
@@ -67,6 +67,13 @@ EXTRA_OECMAKE_append = " ${@bb.utils.contains('DISTRO_FEATURES', 'safec', ' -DUS
 
 #EXTRA_OECMAKE_append = " -DMEM_DEBUG=ON"
 #EXTRA_OECMAKE_append = " -DANSI_CODES_DISABLED=ON"
+
+
+#####################################
+## RDK-V ONLY config
+EXTRA_OECMAKE_append = " -DUSE_IARM_POWER_MANAGER=ON"
+EXTRA_OECMAKE_append = " -DUSE_DEPRECATED_HDMI_INPUT_PLUGIN=ON"
+#####################################
 
 
 # Thunder Dependency
