@@ -16,11 +16,11 @@ RDEPENDS_${PN} += "devicesettings"
 
 NO_RECOMMENDATIONS = "1"
 
-AAMP_RELEASE_TAG_NAME ?= "7.4.1.0"
+AAMP_RELEASE_TAG_NAME ?= "2.6.0"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk sky-llama-g2' , '-DENABLE_PTS_RESTAMP=1', '', d)}"
 CXXFLAGS_append += "${@bb.utils.contains_any('ENV_PRODUCT', 'skyxione-uk sky-llama-uk skyxione-alpaca-it sky-llama-it sky-llama-g2' , '-DENABLE_USE_SINGLE_PIPELINE=1', '', d)}"
 
-SRC_URI = "${CMF_GIT_ROOT}/rdk/components/generic/aamp;protocol=${CMF_GIT_PROTOCOL};branch=${AAMP_RELEASE_TAG_NAME};nobranch=1;name=aamp"
+SRC_URI = "${CMF_GITHUB_ROOT}/aamp;protocol=${CMF_GIT_PROTOCOL};branch=${AAMP_RELEASE_TAG_NAME};nobranch=1;name=aamp"
 
 S = "${WORKDIR}/git/"
 
