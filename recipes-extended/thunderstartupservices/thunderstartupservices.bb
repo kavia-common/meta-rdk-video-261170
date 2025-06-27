@@ -16,6 +16,7 @@ SERVICES_COMMON = "\
     wpeframework-authservice.service \
     wpeframework-bluetooth.service \
     wpeframework-cloudstore.service \
+    wpeframework-cryptography.service \
     wpeframework-deviceprovisioning.service \
     wpeframework-displayinfo.service \
     wpeframework-systemmode.service \

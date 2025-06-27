@@ -33,8 +33,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            ${@bb.utils.contains('DISTRO_FEATURES', 'rdkshell_remove_graphics_subsystem','file://0001-rdkshell-remove-graphics-subsystem.patch','',d)} \
           "
 
-# Jun 25, 2025
-SRCREV = "df402c6c3e6cb3f881f6654aa0bc4e5801e8da5d"
+# Jun 27, 2025
+SRCREV = "7a71f44d294fb7e2699e1d84e38c88f2eaca00fa"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
@@ -76,7 +76,7 @@ PACKAGECONFIG ?= " contentprotection \
     ${WPE_SNAPSHOT} \
     activitymonitor avinput continuewatching datacapture devicediagnostics \
     displaysettings framerate hdcpprofile hdmicec hdmiinput loggingpreferences \
-    screencapture securityagent stateobserver \
+    screencapture securityagent stateobserver cryptography \
     systemservices timer userpreferences warehouse monitor locationsync texttospeech persistent_store sharedstorage airplayservice messenger systemmode migrationpreparer \
     ${@bb.utils.contains('DISTRO_FEATURES', 'bluetooth', 'bluetoothcontrol', '', d)} \
     ${@bb.utils.contains('DISTRO_FEATURES', 'opencdm',              'opencdmi', '', d)} \
@@ -191,6 +191,8 @@ PACKAGECONFIG[rialtoservermanager]  = "-DPLUGIN_RIALTOSERVERMANAGER=ON,-DPLUGIN_
 PACKAGECONFIG[systemmode]           = "-DPLUGIN_SYSTEMMODE=ON,-DPLUGIN_SYSTEMMODE=OFF,"
 PACKAGECONFIG[migrationpreparer]    = "-DPLUGIN_MIGRATIONPREPARER=ON,-DPLUGIN_MIGRATIONPREPARER=OFF,"
 PACKAGECONFIG[contentprotection]    = "-DPLUGIN_CONTENTPROTECTION=ON,-DPLUGIN_CONTENTPROTECTION=OFF,"
+PACKAGECONFIG[cryptography]         = "-DPLUGIN_CRYPTOGRAPHY=ON,,wpeframework-interfaces, wpeframework-interfaces"
+
 # ----------------------------------------------------------------------------
 
 MONITOR_PLUGIN_ARGS                ?= " \
