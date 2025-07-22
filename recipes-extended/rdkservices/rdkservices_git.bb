@@ -33,8 +33,8 @@ SRC_URI = "git://github.com/rdkcentral/rdkservices.git;protocol=git;branch=main 
            ${@bb.utils.contains('DISTRO_FEATURES', 'rdkshell_remove_graphics_subsystem','file://0001-rdkshell-remove-graphics-subsystem.patch','',d)} \
           "
 
-# Jul 8, 2025
-SRCREV = "265c76cdbc791b286f7ad4e997602186d1f520a8"
+# Jul 25, 2025
+SRCREV = "c91d97e3c908bd0ec893afe2abe8229e84a40bfc"
 
 SRC_URI_append_kirkstone = " file://0001-fix-openssl-3.0-deprecated-apis.patch"
 TOOLCHAIN = "gcc"
